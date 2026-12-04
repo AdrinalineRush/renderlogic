@@ -1,0 +1,86 @@
+name: Daily website traffic
+'on':
+  schedule:
+    - cron: '45 3 * * *'
+  workflow_dispatch:
+    inputs:
+      pairing_code:
+        description: 'Optional code sent to the private bot chat'
+        required: false
+        type: string
+permissions: {}
+concurrency:
+  group: daily-website-traffic
+  cancel-in-progress: false
+jobs:
+  traffic:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Deliver private traffic report
+        env:
+          BOT_TOKEN: ${{ secrets.RENDERLOGIC_BOT }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_ANALYTICS_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAIRING_CODE: ${{ inputs.pairing_code }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node --input-type=module <<'JS'
+          const {BOT_TOKEN,VERCEL_TOKEN,CHAT_ID,PAIRING_CODE,EVENT_NAME}=process.env;
+          const request=async(url,label,opts={})=>{
+            let r;
+            try {r=await fetch(url,{...opts,redirect:'error',signal:AbortSignal.timeout(12000)});}
+            catch {throw Error(label+' request failed');}
+            if(!r.ok) throw Error(label+' returned HTTP '+r.status);
+            try {return await r.json();} catch {throw Error(label+' returned invalid JSON');}
+          };
+          const telegram=async(method,body)=>{
+            const r=await request('https://api.telegram.org/bot'+BOT_TOKEN+'/'+method,'Telegram '+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+            if(!r.ok) throw Error('Telegram rejected request');
+            return r.result;
+          };
+          const send=async(id,text)=>{
+            const r=await telegram('sendMessage',{chat_id:id,text,link_preview_options:{is_disabled:true}});
+            if(String(r?.chat?.id)!==String(id)||r?.chat?.type!=='private') throw Error('Unexpected Telegram destination');
+          };
+          const rows=async(site,by,since,until)=>{
+            const url=new URL('https://api.vercel.com/v1/query/web-analytics/visits/aggregate');
+            for(const [k,v] of Object.entries({projectId:site,slug:'adrinalinerushs-projects',by,since,until,limit:10})) url.searchParams.set(k,String(v));
+            const r=await request(url,'Vercel '+site+' '+by,{headers:{Authorization:'Bearer '+VERCEL_TOKEN}});
+            if(!Array.isArray(r.data)||r.data.some(x=>!Number.isFinite(x.visitors)||!Number.isFinite(x.pageviews))) throw Error('Unexpected analytics data for '+site);
+            return r.data;
+          };
+          const list=(data,key,valid)=>data.filter(x=>typeof x[key]==='string'&&valid(x[key])).sort((a,b)=>b.visitors-a.visitors).slice(0,3).map(x=>x[key]+' ('+x.visitors+')').join(', ')||'none';
+          const paths=new Set(['/','/about','/film-making','/software-lab','/contact','/parayu','/blog','/blog/color-grading-psychological-thrillers','/blog/local-ai-dictation-privacy','/blog/pacing-and-rhythm-ensemble-film-editing']);
+          const main=async()=>{
+            if(!PAIRING_CODE&&!CHAT_ID){console.log('No paired chat; no report sent');return;}
+            if(!BOT_TOKEN) throw Error('Missing RENDERLOGIC_BOT');
+            const bot=await telegram('getMe',{});
+            if(bot?.username?.toLowerCase()!=='renderlogictestbot') throw Error('Wrong Telegram bot');
+            if(PAIRING_CODE){
+              if(EVENT_NAME!=='workflow_dispatch'||!/^rl-[a-f0-9]{16,32}$/.test(PAIRING_CODE)) throw Error('Invalid pairing request');
+              const updates=await telegram('getUpdates',{limit:100,timeout:0});
+              const ids=new Set(updates.map(u=>u.message).filter(m=>m?.chat?.type==='private'&&m.from?.id===m.chat.id&&m.date>Date.now()/1000-1800&&m.text===PAIRING_CODE).map(m=>m.chat.id));
+              if(ids.size!==1) throw Error('No unique recent pairing message was found');
+              const [id]=ids;
+              await send(id,'RenderLogic traffic report: save this private chat ID in GitHub as TELEGRAM_CHAT_ID: '+id);
+              console.log('Private pairing reply delivered');
+              return;
+            }
+            if(!/^[1-9][0-9]{3,15}$/.test(CHAT_ID)||!VERCEL_TOKEN) throw Error('Missing Vercel token or invalid chat ID');
+            const chat=await telegram('getChat',{chat_id:CHAT_ID});
+            if(chat?.type!=='private'||String(chat.id)!==CHAT_ID) throw Error('Recipient is not the paired private chat');
+            const now=new Date();
+            const end=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())-1;
+            const day=end-86400000+1;
+            const sections=await Promise.all([['achuvijayan','achuvijayan.com'],['renderlogic','renderlogic.in']].map(async([site,label])=>{
+              const [totals,pages,countries]=await Promise.all(['day','requestPath','country'].map(by=>rows(site,by,day,end)));
+              if(totals.length>1) throw Error('Unexpected day aggregation');
+              return label+' — '+(totals[0]?.visitors??0)+' visitors · '+(totals[0]?.pageviews??0)+' page views\nTop pages: '+list(pages,'requestPath',x=>paths.has(x.replace(/\/$/,'')||'/'))+'\nTop countries: '+list(countries,'country',x=>/^[A-Z]{2}$/.test(x));
+            }));
+            await send(CHAT_ID,'Website traffic · '+new Date(day).toISOString().slice(0,10)+' (UTC)\n\n'+sections.join('\n\n'));
+            console.log('Private traffic report delivered');
+          };
+          try{await main();}catch(error){console.error(error.message);process.exitCode=1;}
+          JS
