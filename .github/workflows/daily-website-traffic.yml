@@ -46,7 +46,7 @@ jobs:
           };
           const rows=async(site,by,since,until)=>{
             const url=new URL('https://api.vercel.com/v1/query/web-analytics/visits/aggregate');
-            for(const [k,v] of Object.entries({projectId:site,slug:'adrinalinerushs-projects',by,since,until,limit:10})) url.searchParams.set(k,String(v));
+            for(const [k,v] of Object.entries({projectId:({achuvijayan:'prj_m2CcpRINEJDye9knb1fziYYhnaGK',renderlogic:'prj_PzxPxBLa3ovF4cjUsZhda27fcQsD'})[site],slug:'adrinalinerushs-projects',by,since,until,limit:10})) url.searchParams.set(k,String(v));
             const r=await request(url,'Vercel '+site+' '+by,{headers:{Authorization:'Bearer '+VERCEL_TOKEN}});
             if(!Array.isArray(r.data)||r.data.some(x=>!Number.isFinite(x.visitors)||!Number.isFinite(x.pageviews))) throw Error('Unexpected analytics data for '+site);
             return r.data;
@@ -58,6 +58,13 @@ jobs:
             if(!BOT_TOKEN) throw Error('Missing RENDERLOGIC_BOT');
             const bot=await telegram('getMe',{});
             if(bot?.username?.toLowerCase()!=='renderlogictestbot') throw Error('Wrong Telegram bot');
+            if(PAIRING_CODE==='delivery-test' && EVENT_NAME==='workflow_dispatch'){
+              if(!/^[1-9][0-9]{3,15}$/.test(CHAT_ID))throw Error('Private chat ID is missing');
+              const target=await telegram('getChat',{chat_id:CHAT_ID});
+              if(target?.type!=='private'||String(target.id)!==CHAT_ID)throw Error('Unexpected recipient');
+              await send(CHAT_ID,'RenderLogic: Telegram delivery test passed.');
+              console.log('Telegram delivery test passed');return;
+            }
             if(PAIRING_CODE){
               if(EVENT_NAME!=='workflow_dispatch'||!/^rl-[a-f0-9]{16,32}$/.test(PAIRING_CODE)) throw Error('Invalid pairing request');
               const updates=await telegram('getUpdates',{limit:100,timeout:0});
