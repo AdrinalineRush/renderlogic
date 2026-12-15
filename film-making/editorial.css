@@ -14,6 +14,33 @@ html:not(.dark) body.films-editorial .seo-media-card.glass-card{background:trans
 @media(max-width:1020px){.films-editorial .seo-media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.films-editorial .film-lead{grid-template-columns:minmax(0,1fr)}.film-lead figure{max-width:400px}.films-editorial .seo-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.films-editorial .film-campaigns .seo-media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.films-editorial .film-campaigns .seo-media-card img{aspect-ratio:16/9;object-fit:cover}
-@media(max-width:520px){.films-editorial .film-campaigns .seo-media-grid{grid-template-columns:minmax(0,1fr)}}
+/* AI filmmaking portfolio: preserve the original vertical and widescreen framing. */
+.ai-film-overline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;border-bottom:1px solid var(--rl-rule);padding-bottom:.8rem}
+.ai-film-overline,.ai-film-meta,.ai-film-process li>span{color:var(--rl-muted);font:600 .72rem/1.35 var(--font-mono),monospace;letter-spacing:.08em;text-transform:uppercase}
+.film-ai-portfolio .ai-film-intro{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:1.5rem;align-items:end;margin:clamp(2rem,6vw,5rem) 0 clamp(2rem,5vw,4rem)}
+.film-ai-portfolio .ai-film-intro h2{font-size:clamp(3rem,8.5vw,7.2rem);line-height:.94;max-width:none;margin:0}
+.ai-film-intro h2 span{color:var(--rl-lime)}
+.ai-film-intro p{max-width:42ch}
+.film-ai-portfolio .ai-film-process{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:0 0 clamp(2rem,6vw,4.5rem)}
+.ai-film-process li{padding:clamp(.9rem,2.1vw,1.4rem);border:1px solid var(--rl-rule);border-radius:.7rem}
+.ai-film-process li h3{margin:.65rem 0 .45rem;color:var(--rl-paper);font-size:1.18rem}
+.ai-film-process li p{font-size:.9rem;line-height:1.55}
+.ai-film-gallery{display:grid;grid-template-columns:minmax(0,.53fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.8rem);align-items:start}
+.ai-film-work{min-width:0;grid-column:2}
+.ai-film-portrait{grid-column:1;grid-row:span 2;margin-top:clamp(0px,9vw,155px);width:100%;max-width:330px;justify-self:center}
+.ai-film-screen{overflow:hidden;background:#081012;border:1px solid var(--rl-rule);border-radius:.75rem}
+.ai-film-portrait .ai-film-screen{border:.42rem solid #2a3430;border-radius:1.35rem}
+.ai-film-screen video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.ai-film-portrait video{aspect-ratio:9/16}
+.ai-film-credit{display:flex;align-items:start;justify-content:space-between;gap:.7rem;margin:.9rem 0 0}
+.ai-film-credit h3{font-size:clamp(1.1rem,2.2vw,1.65rem);margin:.35rem 0}
+.ai-film-credit p{font-size:.85rem}
+.ai-film-watch{flex:none;padding:.45rem .68rem;border:1px solid var(--rl-rule);border-radius:2rem;font-size:.76rem}
+.ai-film-watch:hover{border-color:var(--rl-lime);color:var(--rl-lime)}
+.ai-film-source{margin-top:clamp(1.6rem,4vw,3rem)}
+.ai-film-source a{text-decoration:underline;text-underline-offset:.16em}
+@media(max-width:680px){
+.film-ai-portfolio .ai-film-intro,.film-ai-portfolio .ai-film-process,.ai-film-gallery{grid-template-columns:minmax(0,1fr)}
+.ai-film-work,.ai-film-portrait{grid-column:auto;grid-row:auto;margin-top:0}
+.ai-film-portrait{max-width:255px}
+}
