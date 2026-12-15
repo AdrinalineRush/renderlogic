@@ -98,3 +98,35 @@ body.rl-software-page .bg-glow-container { display:none; }
     .rl-software-page .rl-product-list,.rl-software-page main .seo-grid,.rl-software-page main .seo-grid.two,.rl-software-page .rl-detail-design > .container > .rl-product-flow ol { grid-template-columns:minmax(0,1fr); }
     .rl-software-page .rl-product-hero { margin-bottom:2rem; }
 }
+
+/* Static RL Records crop demonstration, not a capture of the app interface. */
+.rl-records-demo { min-width: 0; margin: 0; }
+.rl-records-deck {
+    container-type: inline-size;
+    background: #070c0e;
+    color: #eaf0ed;
+    padding: clamp(.65rem, 2vw, 1rem);
+    border: 1px solid #2c3d3c;
+    border-radius: .65rem;
+}
+.rl-records-deck-top, .rl-records-timeline, .rl-records-monitors > div > span {
+    color: #afbfba;
+    font: 600 .7rem/1.2 ui-monospace, monospace;
+    letter-spacing: .075em;
+}
+.rl-records-deck-top { display: flex; justify-content: space-between; padding: 0 0 .65rem; border-bottom: 1px solid #263736; }
+.rl-records-deck-top i { display: inline-block; width: .42rem; height: .42rem; margin-inline-end: .25rem; background: #d6fd40; border-radius: 50%; vertical-align: .08em; }
+.rl-records-monitors { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); align-items: center; gap: clamp(.55rem, 3cqi, 1rem); padding-block: .75rem; }
+.rl-records-monitors > div { min-width: 0; }
+.rl-records-monitors > div > span { display: block; margin-top: .4rem; }
+.rl-records-monitor-image { overflow: hidden; position: relative; border-radius: .25rem; isolation: isolate; }
+.rl-records-source .rl-records-monitor-image { aspect-ratio: 16 / 9; }
+.rl-records-output .rl-records-monitor-image { aspect-ratio: 9 / 16; }
+.rl-records-monitor-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 56% center; }
+.rl-records-crop { position: absolute; inset: 0 auto 0 56%; width: 31.64%; transform: translateX(-50%); border: 1px solid #d6fd40; box-shadow: 0 0 0 600px #070c0e73; }
+.rl-records-timeline { display: flex; gap: .65rem; align-items: center; padding: .5rem 0 0; border-top: 1px solid #263736; }
+.rl-records-timeline > div { flex: 1; min-width: 0; height: .42rem; border-radius: 2px; background: linear-gradient(90deg, #2b3d37 0 37%, #d6fd40 37% 39%, #1b2929 39%); }
+.rl-records-demo figcaption { margin-top: .6rem; color: var(--quiet); font-size: .76rem; }
+@container (max-width: 290px) {
+    .rl-records-deck-top, .rl-records-timeline, .rl-records-monitors > div > span { letter-spacing: .025em; font-size: .6rem; }
+}
