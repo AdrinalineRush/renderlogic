@@ -1,0 +1,8 @@
+.studio-editorial .seo-hero{padding:clamp(2rem,6vw,6rem) 0;margin-bottom:clamp(2rem,4vw,4rem);border-bottom:1px solid var(--rl-rule)}
+.studio-editorial .seo-hero h1{max-width:12ch}
+.studio-editorial .seo-hero .seo-lede{font-size:clamp(1.08rem,2vw,1.45rem)}
+.studio-editorial .studio-index{font:600 .76rem/1.5 var(--font-mono),monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--rl-lime);margin-bottom:.8rem}
+.studio-editorial .seo-section:first-of-type{border-top:0;padding-top:0}
+.studio-editorial .seo-card li{margin:.38rem 0}
+
+.studio-editorial .studio-team-group{margin-top:1.8rem}.studio-editorial .studio-team-group h4{font-size:1.05rem;margin:0 0 .45rem}

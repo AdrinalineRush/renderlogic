@@ -5,6 +5,10 @@ document.addEventListener('DOMContentLoaded', () => {
         window.gtag('event', name, { send_to: analyticsId, ...parameters });
     };
 
+    try {
+        if (localStorage.getItem('rl-theme') !== 'light') document.documentElement.classList.add('dark');
+    } catch (error) {}
+
     const themeToggle = document.getElementById('theme-toggle-btn');
     themeToggle?.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');

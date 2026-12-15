@@ -274,3 +274,187 @@
     }
 }
 
+
+
+/* Shared editorial shell for canonical pages. Section-specific layouts follow. */
+html:has(.seo-main) {
+    --primary: #4b6514;
+    --bg-main: #f4f6ee;
+    --surface-1: #fff;
+    --text-main: #111b17;
+    --text-muted: #4a5a51;
+    --border-color: #d3dcd1;
+    --gradient-primary: linear-gradient(#d6fd40, #d6fd40);
+}
+html.dark:has(.seo-main), html:has(.rl-missing) {
+    --primary: #d6fd40;
+    --bg-main: #071112;
+    --surface-1: #0e1b1a;
+    --bg-card: #10201e;
+    --bg-glass: #10201e;
+    --bg-subtle: #0b1717;
+    --text-main: #f3f7f0;
+    --text-muted: #b1c0b8;
+    --border-color: #2b3b37;
+}
+body:has(.seo-main) {
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+body:has(.seo-main) .bg-glow-container { display: none; }
+body:has(.seo-main) .header {
+    background: var(--bg-main);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: none;
+    backdrop-filter: none;
+}
+body:has(.seo-main) .header .logo > span { color: var(--text-main); -webkit-text-fill-color: currentColor; background: none; }
+body:has(.seo-main) .header .nav-link { color: var(--text-muted); }
+body:has(.seo-main) .header .nav-link:is(:hover,:focus-visible,[aria-current]) { color: var(--primary); }
+body:has(.seo-main) .header .nav-link::after { background: var(--primary); }
+body:has(.seo-main) .header .btn-nav {
+    background: #d6fd40;
+    border: 1px solid #d6fd40;
+    color: #10170b;
+    box-shadow: none;
+    border-radius: 8px;
+}
+body:has(.seo-main) .footer {
+    background: var(--bg-main);
+    color: var(--text-muted);
+    border-color: var(--border-color);
+}
+body:has(.seo-main) :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+.rl-contact .seo-main .container, .rl-legacy .seo-main .container {
+    max-width: 1190px;
+}
+.rl-contact .contact-intro {
+    padding: clamp(22px, 4vw, 68px) 0 clamp(18px, 3vw, 48px);
+}
+.rl-contact .contact-intro h1, .rl-missing h1, .rl-legacy h1 {
+    font-family: 'Barlow Condensed', 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: clamp(4rem, 10vw, 8.8rem);
+    line-height: .87;
+    letter-spacing: -.035em;
+    margin-top: .24em;
+}
+.rl-contact .seo-main .badge, .rl-legacy .seo-main .badge, .rl-missing .seo-main .badge,
+.rl-contact .contact-kicker {
+    background: none;
+    color: var(--primary);
+    border: 0;
+    padding: 0;
+    font: 600 .78rem/1.4 ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+}
+.rl-contact .glass-card, .rl-missing .glass-card, .rl-legacy .glass-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: none;
+    transform: none;
+}
+.rl-contact .contact-panel { gap: 10px; }
+.rl-contact .contact-panel a:hover { border-color: var(--primary); }
+.rl-contact .contact-panel strong {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+}
+.rl-contact .contact-panel .contact-arrow { display: inline; color: var(--primary); margin: 0; }
+.rl-contact .contact-composer {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 6vw, 88px);
+    align-items: start;
+}
+.rl-contact .contact-form { width: 100%; max-width: none; margin: 0; }
+.rl-contact .contact-form :is(input,select,textarea) {
+    background: var(--bg-main);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+}
+.rl-contact .contact-form .btn-primary, .rl-legacy .btn-primary, .rl-missing .btn-primary {
+    background: #d6fd40;
+    color: #10170b;
+    box-shadow: none;
+    border-radius: 8px;
+    border-color: #d6fd40;
+}
+.rl-missing .seo-main { min-height: 100svh; display: grid; align-items: center; padding: 48px 0; }
+.rl-missing .seo-callout { margin: 0 auto; max-width: 860px; }
+.rl-missing h1 { font-size: clamp(3.7rem, 9vw, 7rem); margin-bottom: 24px; }
+@media (max-width: 780px) {
+    body:has(.seo-main) .header .nav { background: var(--bg-main); }
+    .rl-contact .contact-composer { grid-template-columns: 1fr; }
+}
+
+
+/* Keep the studio mark legible on the cinematic shell. */
+html.dark body:has(.seo-main) .logo-mark-night,
+:is(.astra-editorial,.rl-software-page,.journal) .logo-mark-night {
+    content: url('/assets/logo-mark-white.png');
+    object-fit: contain;
+}
+:is(.astra-editorial,.rl-software-page,.journal) { color-scheme: dark; }
+
+
+/* Editorial baseline for Films and Studio. */
+body.astra-editorial{--rl-night:#071112;--rl-paper:#eff3eb;--rl-muted:#aab5ae;--rl-rule:#283533;--rl-lime:#d2ff39;--text-main:var(--rl-paper);--text-muted:var(--rl-muted);--text-color:var(--rl-paper);--border-color:var(--rl-rule);--bg-card:#111b1b;--bg-subtle:#0f1819;background:var(--rl-night);color:var(--rl-paper)}
+.astra-editorial::before,.astra-editorial .bg-glow-container{display:none}
+.astra-editorial .header,.astra-editorial .footer{background:var(--rl-night);color:var(--rl-paper);border-color:var(--rl-rule)}
+.astra-editorial .logo-render,.astra-editorial .logo-logic{color:var(--rl-paper);-webkit-text-fill-color:var(--rl-paper);background:none}
+.astra-editorial .nav-link.active,.astra-editorial .breadcrumbs a:hover{color:var(--rl-lime)}
+.astra-editorial .nav-link.active::after{background:var(--rl-lime)}
+.astra-editorial .btn{border-radius:.28rem;white-space:normal;text-align:center}
+.astra-editorial .btn-primary{border:1px solid var(--rl-lime);background:var(--rl-lime);color:#0d1813;box-shadow:none}
+.astra-editorial .btn-secondary,.astra-editorial .btn-nav{border:1px solid #536259;background:transparent;color:var(--rl-paper)}
+.astra-editorial .seo-main{padding-top:clamp(6rem,12vw,9rem)}
+.astra-editorial .seo-hero,.astra-editorial .seo-section{max-width:none}
+.astra-editorial .seo-hero h1{font-family:var(--font-heading);font-size:clamp(2.8rem,7.4vw,7.4rem);font-weight:650;line-height:.98;letter-spacing:-.066em;text-wrap:balance;margin:.6rem 0 1.25rem}
+.astra-editorial .seo-lede{max-width:60ch;color:var(--rl-muted)}
+.astra-editorial .seo-section{padding-block:clamp(2.2rem,5vw,5rem);margin:0;border-top:1px solid var(--rl-rule)}
+.astra-editorial .seo-section h2{font-weight:650;letter-spacing:-.048em;line-height:1.05;text-wrap:balance}
+.astra-editorial .badge{color:var(--rl-lime);background:none;border:none;border-radius:0;padding:0;letter-spacing:.09em;font:600 .74rem/1.4 var(--font-mono),monospace;text-transform:uppercase}
+.astra-editorial .glass-card{color:var(--rl-paper);background:#0f1819;border:1px solid var(--rl-rule);border-radius:.45rem;box-shadow:none;backdrop-filter:none}
+.astra-editorial .seo-card{border-width:1px 0 0;background:none;border-radius:0;padding:1.2rem .15rem 1.3rem}
+.astra-editorial .seo-table-wrap{overflow-x:auto}
+.astra-editorial .seo-table{background:transparent}
+.astra-editorial .seo-table :is(td,th){border-color:var(--rl-rule);color:var(--rl-muted)}
+.astra-editorial .seo-table th,.astra-editorial .seo-table td:first-child{color:var(--rl-paper)}
+.astra-editorial .seo-callout{border-left:3px solid var(--rl-lime)}
+.astra-editorial a:focus-visible,.astra-editorial button:focus-visible{outline:2px solid var(--rl-lime);outline-offset:3px}
+@media(max-width:768px){.astra-editorial .footer-links{max-width:100%;flex-wrap:wrap;justify-content:center;gap:.7rem 1rem}.astra-editorial .seo-hero h1{overflow-wrap:anywhere}}
+
+
+/* Honor the existing theme control without sacrificing the default cinematic treatment. */
+html:not(.dark) body.astra-editorial {
+    --rl-night: #f4f6ee; --rl-paper: #111b17; --rl-muted: #4a5a51;
+    --rl-rule: #d3dcd1; --rl-lime: #4b6514;
+    --bg-card: #fff; --bg-subtle: #eaf1e6; color-scheme: light;
+}
+html:not(.dark) body.astra-editorial .glass-card:not(.seo-card) { background: #fff; }
+html:not(.dark) body.astra-editorial .btn-primary { color: #f7faf1; }
+html:not(.dark) body.rl-software-page {
+    --ground: #f4f6ee; --panel: #fff; --raised: #eaf1e6; --ink: #111b17;
+    --quiet: #41534a; --faint: #506458; --line: #cbd8ce; --signal: #4b6514;
+    color-scheme: light;
+}
+html:not(.dark) body.rl-software-page :is(.rl-workflow-map,.rl-explorer-feature:has(.rl-release-live)) {
+    background: #e8f0e5; border-color: var(--line);
+}
+html:not(.dark) body.rl-software-page main .btn-primary,
+html:not(.dark) body.rl-software-page main .btn-primary:hover { color: #fff; background: #4b6514; }
+html:not(.dark) body.journal {
+    --paper: #111b17; --ink: #f4f6ee; --ink-raised: #fff;
+    --muted: #43564a; --lime: #4b6514; --rule: #cbd8ce; color-scheme: light;
+}
+html:not(.dark) body.journal .logo-mark-day { display: block; }
+html:not(.dark) body.journal .logo-mark-night { display: none; }
