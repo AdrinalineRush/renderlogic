@@ -205,7 +205,10 @@
     </script>
 
     <!-- Style Sheet -->
+    <link rel="preload" as="image" href="/assets/homepage/kerala-shoot.webp" fetchpriority="high">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&amp;family=DM+Sans:wght@400;500;600;650;750&amp;display=swap">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/home.css">
     <link rel="stylesheet" href="/software-lab/product-pages.css">
     <link rel="stylesheet" href="/software-lab/software-explorer.css">
   <script defer src="/_vercel/insights/script.js"></script>
@@ -280,88 +283,75 @@
 
     <main class="main-content-area" id="main-content">
 
-        <!-- ==========================================
-             TAB 0: HOME LANDING PAGE (50/50 Dual Mood)
-             ========================================== -->
-        <section id="tab-home" class="tab-content active">
-            <div class="container">
-                <!-- Hero Dual Intro -->
-                <div class="split-hero">
-                    <span class="badge">RenderLogic Studio</span>
-                    <h1 class="font-giant hero-title">Where Cinematic Craft<br><span class="gradient-text">Meets Software Logic.</span></h1>
-                    <p class="hero-subtitle" style="margin-top: 18px;">Led by Achu Vijayan — filmmaker, editor, certified DaVinci Resolve colorist, and software engineer. RenderLogic bridges the gap between premium feature film production and local, private AI software engineering.</p>
-                </div>
+        <section id="tab-home" class="tab-content active" aria-labelledby="home-heading">
+            <div class="cinema">
+                <img class="cinema-backdrop" src="/assets/homepage/kerala-shoot.webp" width="1550" height="775"
+                    fetchpriority="high" alt="">
+                <header class="cinema-header">
+                    <a class="cinema-logo" href="/" aria-label="RenderLogic home">
+                        <img src="/assets/logo-mark-white.png" width="336" height="256" alt="">RenderLogic
+                    </a>
+                    <button class="cinema-menu" type="button" aria-controls="cinema-nav" aria-expanded="false">Menu</button>
+                    <nav id="cinema-nav" aria-label="Primary navigation">
+                        <a href="/film-making/" data-tab-target="tab-creative">Films</a>
+                        <a href="/software-lab/" data-tab-target="tab-software">Software</a>
+                        <a href="/about/" data-tab-target="tab-collaborators">Studio</a>
+                    </nav>
+                    <a class="cinema-contact" href="/contact/" data-tab-target="tab-contact">Get in touch <span aria-hidden="true">↗</span></a>
+                </header>
 
-                <!-- 50/50 Split Showcase -->
-                <div class="split-showcase-grid">
-                    <!-- Left: Media & Post-Production -->
-                    <div class="split-card glass-card creative-mood" data-tab-link="tab-creative">
-                        <div class="split-card-glow"></div>
-                        <div>
-                            <div class="split-card-header">
-                                <span class="split-tag">Media Production</span>
-                                <h3>Cinematic Post-Production</h3>
-                            </div>
-                            <div class="split-card-body">
-                                <p>Decade-long feature film editing, directing, and certified DaVinci Resolve color grading for theatrical features, commercials, and brand campaigns.</p>
-                                <ul class="split-bullets">
-                                    <li>🎬 <strong>Feature Films</strong>: Director and editor of acclaimed Malayalam feature films (<em>Vichithram</em>, <em>Charles Enterprises</em>).</li>
-                                    <li>🎨 <strong>Resolve Colorist</strong>: Certified DaVinci Resolve color grader crafting premium visual treatments.</li>
-                                    <li>🎭 <strong>Theatrical Productions</strong>: Co-producer & designated partner of Joy Movie Productions on the award-winning feature (<em>Aattam</em>, winner of multiple national awards).</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="split-card-footer" style="margin-top: 20px;">
-                            <button class="btn btn-primary" data-tab-target="tab-creative" style="width: 100%;">Explore Film Making</button>
-                        </div>
-                    </div>
-
-                    <!-- Right: Software & Coding -->
-                    <div class="split-card glass-card software-mood" data-tab-link="tab-software">
-                        <div class="split-card-glow"></div>
-                        <div>
-                            <div class="split-card-header">
-                                <span class="split-tag font-mono">Software & Coding</span>
-                                <h3>AI Software Development</h3>
-                            </div>
-                            <div class="split-card-body">
-                                <p>Building high-performance, offline-first artificial intelligence desktop utilities, system translation inputs, and local compilation tool suites.</p>
-                                <ul class="split-bullets font-mono">
-                                    <li>🧠 <strong>Private Inference</strong>: 100% offline text translation models running natively on basic computer hardware.</li>
-                                    <li>🌐 <strong>Lipi Voice Intelligence</strong>: Offline AI voice typing and translation client (<a href="https://www.heylipi.com" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">heylipi.com</a>) with on-device speech AI.</li>
-                                    <li>⚡ <strong>Compiler Pipelines</strong>: Local audio-video media compositing utilities (RenderMagic Director).</li>
-                                 </ul>
-                            </div>
-                        </div>
-                        <div class="split-card-footer" style="margin-top: 20px;">
-                            <button class="btn btn-primary btn-purple" data-tab-target="tab-software" style="width: 100%;">Explore Software Lab</button>
-                        </div>
+                <div class="cinema-intro">
+                    <h1 id="home-heading">Where Cinematic Craft<br>Meets Software Logic.</h1>
+                    <div class="cinema-actions">
+                        <a href="/film-making/" data-tab-target="tab-creative">Explore films <span aria-hidden="true">↗</span></a>
+                        <a href="/software-lab/" data-tab-target="tab-software">Software lab</a>
                     </div>
                 </div>
 
-                <!-- Shared Trust / Certifications Banner -->
-                <div class="unified-highlight-banner glass-card">
-                    <div class="banner-stat">
-                        <span class="stat-num">10+</span>
-                        <span class="stat-label">Years Film Experience</span>
+                <section class="film-showcase" aria-label="Selected films" aria-roledescription="carousel">
+                    <div class="film-fan">
+                        <button type="button" data-film="vichithram" data-year="2022" data-role="Direction &amp; editing">
+                            <img src="/assets/homepage/vichithram.webp" alt="Vichithram" width="576" height="1024" draggable="false">
+                        </button>
+                        <button type="button" data-film="charles-enterprises" data-year="2023" data-role="Editing &amp; VFX">
+                            <img src="/assets/homepage/charles-enterprises.webp" alt="Charles Enterprises" width="768" height="1024" draggable="false">
+                        </button>
+                        <button type="button" data-film="aaram" data-year="2026" data-role="Visual effects">
+                            <img src="/assets/homepage/aaram.webp" alt="Aaram" width="458" height="669" draggable="false">
+                        </button>
+                        <button type="button" data-film="white" data-year="2016" data-role="Editing">
+                            <img src="/assets/homepage/white.webp" alt="White" width="768" height="1024" draggable="false">
+                        </button>
+                        <button type="button" data-film="mukundan-unni" data-year="2022" data-role="Co-production">
+                            <img src="/assets/homepage/mukundan-unni.webp" alt="Mukundan Unni Associates" width="261" height="382" draggable="false">
+                        </button>
+                        <button type="button" data-film="aattam" data-year="2024" data-role="Co-production">
+                            <img src="/assets/homepage/aattam.webp" alt="Aattam" width="702" height="1024" draggable="false">
+                        </button>
                     </div>
-                    <div class="banner-divider"></div>
-                    <div class="banner-stat">
-                        <span class="stat-num">FE 049</span>
-                        <span class="stat-label">FEFKA Member ID</span>
+                    <div class="film-credit" aria-live="polite" aria-atomic="true">
+                        <span class="film-role">2022 / Direction &amp; editing</span>
+                        <button class="film-title" type="button" aria-haspopup="dialog">Vichithram</button>
                     </div>
-                    <div class="banner-divider"></div>
-                    <div class="banner-stat">
-                        <span class="stat-num">100%</span>
-                        <span class="stat-label">Offline Local AI</span>
+                    <div class="film-arrows">
+                        <button type="button" aria-label="Previous film" data-step="-1">←</button>
+                        <button type="button" aria-label="Next film" data-step="1">→</button>
                     </div>
-                    <div class="banner-divider"></div>
-                    <div class="banner-stat">
-                        <span class="stat-num">2K+</span>
-                        <span class="stat-label">Lipi Installs</span>
-                    </div>
-                </div>
+                </section>
             </div>
+
+            <dialog class="film-detail" aria-labelledby="film-detail-title">
+                <form method="dialog"><button aria-label="Close film details" autofocus>×</button></form>
+                <div class="film-detail-body">
+                    <img alt="">
+                    <div>
+                        <span class="film-role"></span>
+                        <h2 id="film-detail-title"></h2>
+                        <p></p>
+                        <a href="/film-making/" data-tab-target="tab-creative">All film work <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </dialog>
         </section>
 
         <!-- ==========================================
@@ -479,7 +469,7 @@
                         </div>
 
                         <!-- Card: Aaram -->
-                        <div class="portfolio-card vertical-poster-card glass-card">
+                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-aaram">
                             <div class="vertical-poster-thumbnail">
                                 <img src="assets/aaram.jpg" alt="Aaram Malayalam film poster" width="458" height="669" loading="lazy" decoding="async" class="vertical-poster-img" />
                                 <span class="portfolio-badge">Theatrical Release</span>
@@ -494,7 +484,7 @@
                         </div>
 
                         <!-- Card 1: Aattam -->
-                        <div class="portfolio-card vertical-poster-card glass-card">
+                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-aattam">
                             <div class="vertical-poster-thumbnail">
                                 <img src="assets/aattam.jpg" alt="Aattam Malayalam film poster" width="702" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
                                 <span class="portfolio-badge">3× National Award Winner</span>
@@ -509,7 +499,7 @@
                         </div>
 
                         <!-- Card 2: Charles Enterprises -->
-                        <div class="portfolio-card vertical-poster-card glass-card">
+                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-charles-enterprises">
                             <div class="vertical-poster-thumbnail">
                                 <img src="assets/charles_enterprises.jpg" alt="Charles Enterprises Malayalam film poster" width="768" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
                                 <span class="portfolio-badge">Satirical Drama</span>
@@ -526,7 +516,7 @@
                         </div>
 
                         <!-- Card 3: Vichithram -->
-                        <div class="portfolio-card vertical-poster-card glass-card">
+                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-vichithram">
                             <div class="vertical-poster-thumbnail">
                                 <img src="assets/vichithram.jpg" alt="Vichithram Malayalam mystery thriller film poster" width="576" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
                                 <span class="portfolio-badge">Directorial Debut</span>
@@ -544,7 +534,7 @@
                         </div>
 
                         <!-- Card 4: Mukundan Unni Associates -->
-                        <div class="portfolio-card vertical-poster-card glass-card">
+                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-mukundan-unni">
                             <div class="vertical-poster-thumbnail">
                                 <img src="assets/mukundan_unni.jpg" alt="Mukundan Unni Associates Malayalam film poster" width="261" height="382" loading="lazy" decoding="async" class="vertical-poster-img" />
                                 <span class="portfolio-badge">Critically Acclaimed Hit</span>
@@ -591,7 +581,7 @@
                         </div>
 
                         <!-- Card 7: White -->
-                        <div class="portfolio-card vertical-poster-card glass-card">
+                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-white">
                             <div class="vertical-poster-thumbnail">
                                 <img src="assets/white.jpg" alt="White Malayalam film poster" width="768" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
                                 <span class="portfolio-badge">Romantic Drama</span>
@@ -1309,6 +1299,10 @@
                 <a href="/software-lab/" data-tab-target="tab-software">Software Lab</a>
                 <a href="/about/" data-tab-target="tab-collaborators">About</a>
                 <a href="/blog/" data-tab-target="tab-blogs">Blog</a>
+                <a href="#documentation" data-tab-target="tab-documentation">Documentation</a>
+                <a href="#support" data-tab-target="tab-support">Help Center</a>
+                <a href="#affiliate" data-tab-target="tab-affiliate">Affiliate Program</a>
+                <a href="#mediakit" data-tab-target="tab-mediakit">Media Kit</a>
                 <a href="/contact/" data-tab-target="tab-contact">Contact</a>
                 <a href="https://www.instagram.com/achuvijayan/" target="_blank" rel="me noopener">Instagram</a>
                 <a href="https://www.linkedin.com/in/achuvijayan/" target="_blank" rel="me noopener">LinkedIn</a>
@@ -1318,5 +1312,6 @@
 
     <!-- Interactive Logic -->
     <script src="script.js" defer></script>
+    <script src="/home.js" defer></script>
 </body>
 </html>

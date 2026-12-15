@@ -114,20 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Split showcase cards click triggers
-    const splitCards = document.querySelectorAll('.split-card');
-    splitCards.forEach(card => {
-        card.addEventListener('click', (e) => {
-            // If the user clicked the actual button inside, let its own listener handle it
-            if (e.target.tagName === 'BUTTON') return;
-            
-            const targetTabId = card.getAttribute('data-tab-link');
-            switchTab(targetTabId);
-            const cleanHash = targetTabId.replace('tab-', '');
-            history.pushState({ tab: targetTabId }, '', `#${cleanHash}`);
-        });
-    });
-
     // Mobile resources dropdown click toggle handler
     const resourcesTrigger = document.getElementById('nav-resources-trigger');
     const resourcesDropdown = document.getElementById('resources-dropdown');

@@ -1,0 +1,478 @@
+/* The landing page has its own header over the cinema image. */
+body:has(#tab-home.active) {
+    background: #040c0e;
+}
+
+body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
+    display: none;
+}
+
+.main-content-area:has(#tab-home.active) {
+    padding: 0;
+    min-height: 0;
+}
+
+#tab-home {
+    --accent: #d6fd40;
+    --gutter: max(4.8vw, (100vw - 1780px) / 2);
+    --poster-height: min(25vw, 35svh, 390px);
+    --poster-bottom: clamp(30px, 4.8svh, 70px);
+    padding: 0;
+    transform: none;
+    animation: none;
+    font: 500 clamp(14px, 1.32vw, 19px)/1.35 "DM Sans", sans-serif;
+    color: #f8faf7;
+    background: #040c0e;
+}
+
+#tab-home button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: transparent;
+}
+
+#tab-home :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.cinema {
+    position: relative;
+    isolation: isolate;
+    height: max(560px, 100svh);
+    overflow: hidden;
+}
+
+.cinema-backdrop, .cinema::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 83%;
+    z-index: -2;
+    object-fit: cover;
+    object-position: 52% 50%;
+    mask-image: linear-gradient(#000 65%, #000b 79%, transparent);
+}
+
+.cinema::before {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(#020c1485, transparent 24%, transparent 66%, #040c0e55),
+        linear-gradient(90deg, #020d1180, transparent 66%);
+}
+
+.cinema-header {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    height: clamp(72px, 10.6svh, 114px);
+    margin-inline: var(--gutter);
+}
+
+.cinema-logo, .cinema-contact, .cinema-actions a, #cinema-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: .55em;
+}
+
+.cinema-logo {
+    font-size: clamp(21px, 2.25vw, 34px);
+    font-weight: 750;
+    letter-spacing: -.066em;
+    gap: .33em;
+}
+
+.cinema-logo img {
+    width: 1.3em;
+    height: auto;
+    filter: brightness(0) invert(1);
+}
+
+#cinema-nav {
+    gap: 3.75vw;
+}
+
+#cinema-nav a {
+    padding-block: 12px;
+}
+
+#cinema-nav a:hover, .film-title:hover {
+    color: var(--accent);
+}
+
+.cinema-menu {
+    display: none;
+}
+
+.cinema-contact, .cinema-actions a {
+    padding: .85em 1.35em;
+    font-weight: 650;
+    letter-spacing: -.02em;
+    border-radius: 7px;
+    border: 1px solid #ffffff63;
+    background: #ffffff19;
+    backdrop-filter: blur(15px);
+}
+
+.cinema-contact:hover, .cinema-actions a:hover {
+    background: #ffffff32;
+    transform: translateY(-2px);
+}
+
+.cinema-intro {
+    position: absolute;
+    left: var(--gutter);
+    top: 36%;
+    transform: translateY(-50%);
+}
+
+#home-heading {
+    font: 600 min(6.72vw, 9.6svh, 132px)/.99 "Barlow Condensed", "Arial Narrow", sans-serif;
+    letter-spacing: -.027em;
+    text-shadow: 0 3px 16px #03171940;
+}
+
+.cinema-actions {
+    display: flex;
+    gap: clamp(12px, 1.15vw, 20px);
+    margin-top: clamp(24px, 4svh, 48px);
+    font-size: clamp(15px, 1.5vw, 21px);
+}
+
+.cinema-actions a {
+    background: #0e171b57;
+}
+
+.cinema-actions a:first-child {
+    background: var(--accent);
+    border-color: transparent;
+    color: #11140a;
+}
+
+.cinema-actions a:first-child:hover {
+    filter: brightness(1.1);
+}
+
+/* The width of each poster follows its original aspect ratio. */
+.film-fan {
+    position: absolute;
+    bottom: var(--poster-bottom);
+    left: 52%;
+    transform: translateX(-50%);
+    height: var(--poster-height);
+    width: 58%;
+    isolation: isolate;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+}
+
+.film-fan button {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    transform-origin: 50% 86%;
+    transform: translateX(-50%) rotate(-3deg);
+    box-shadow: 0 2.2vw 2.85vw -1vw #000a, 0 .3vw 1.7vw #0006;
+    will-change: transform, opacity;
+}
+
+.film-fan button:not(:first-child) {
+    opacity: 0;
+}
+
+.film-fan img {
+    display: block;
+    height: 100%;
+    width: auto;
+    pointer-events: none;
+    filter: brightness(var(--brightness, 1));
+}
+
+.film-fan button:hover img {
+    filter: none;
+}
+
+.film-credit, .film-arrows {
+    position: absolute;
+    bottom: max(36px, 6.2%);
+    z-index: 1;
+}
+
+.film-credit {
+    display: grid;
+    justify-items: start;
+    gap: .55em;
+    left: var(--gutter);
+    max-width: 19vw;
+}
+
+.film-role {
+    font: 500 clamp(10px, 1vw, 15px)/1.4 ui-monospace, monospace;
+    color: #d1d7d8;
+    text-transform: uppercase;
+    letter-spacing: .045em;
+}
+
+#tab-home .film-title {
+    font-size: clamp(18px, 2.25vw, 36px);
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+    text-align: left;
+    text-wrap: balance;
+}
+
+.film-title::after {
+    content: "\00a0↗";
+    color: var(--accent);
+    font-weight: 400;
+}
+
+.film-arrows {
+    display: flex;
+    gap: max(10px, 1vw);
+    right: var(--gutter);
+}
+
+#tab-home .film-arrows button, #tab-home .film-detail button {
+    display: grid;
+    place-items: center;
+    width: clamp(46px, 5vw, 72px);
+    aspect-ratio: 1;
+    border: 1px solid #ffffff8f;
+    border-radius: 50%;
+    background: #ffffff08;
+    font: 400 clamp(24px, 2.9vw, 42px)/1 Arial, sans-serif;
+    transition: background .18s, color .18s, transform .18s;
+}
+
+#tab-home .film-arrows button:active {
+    transform: scale(.92);
+}
+
+@media (hover: hover) {
+    #tab-home .film-arrows button:hover, #tab-home .film-detail button:hover {
+        background: var(--accent);
+        color: #091409;
+        border-color: var(--accent);
+    }
+}
+
+.film-detail {
+    margin: auto;
+    background: #0b171a;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    color: #fff;
+    width: min(900px, 92vw);
+    max-height: 92svh;
+    overscroll-behavior: contain;
+}
+
+.film-detail::backdrop {
+    background: #02090be0;
+    backdrop-filter: blur(10px);
+}
+
+#tab-home .film-detail button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 44px;
+    background: #091417e0;
+    font-size: 26px;
+}
+
+.film-detail-body {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    align-items: center;
+    gap: 5%;
+    padding: clamp(25px, 5vw, 64px);
+}
+
+.film-detail-body img {
+    width: 100%;
+    max-height: 68svh;
+    object-fit: contain;
+}
+
+.film-detail-body h2 {
+    font: 600 clamp(34px, 4vw, 58px)/1 "Barlow Condensed", sans-serif;
+    margin: 12px 0 18px;
+}
+
+.film-detail-body p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #d1d7d8;
+    margin-bottom: 24px;
+}
+
+.film-detail-body a {
+    color: var(--accent);
+}
+
+body:has(#tab-home.active) .footer {
+    margin: 0;
+    background: #040c0e;
+    border-color: #ffffff21;
+    font-family: "DM Sans", sans-serif;
+}
+
+body:has(#tab-home.active) .footer :is(a, p) {
+    color: #b6c4c6;
+}
+
+body:has(#tab-home.active) .footer a:hover {
+    color: #d6fd40;
+}
+
+.footer-container {
+    gap: 32px;
+}
+
+@media (max-width: 1050px) {
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 840px) and (orientation: portrait), (max-width: 700px) {
+    #tab-home {
+        --gutter: 5.5vw;
+        --poster-height: min(48vw, 31svh, 320px);
+        --poster-bottom: clamp(112px, 15svh, 148px);
+    }
+
+    .cinema {
+        height: max(620px, 100svh);
+    }
+
+    .cinema-backdrop, .cinema::before {
+        height: 72%;
+        object-position: 68% 50%;
+        mask-image: linear-gradient(#000 53%, #000c 72%, transparent);
+    }
+
+    .cinema::before {
+        background: linear-gradient(#03121899, transparent 21%, transparent 34%, #0410138a 50%, #020c0fe3 90%);
+    }
+
+    .cinema-header {
+        height: 74px;
+        gap: 12px;
+    }
+
+    .cinema-logo {
+        font-size: clamp(17px, 4.6vw, 24px);
+    }
+
+    .cinema-contact {
+        font-size: 12px;
+        padding: .8em 1em;
+    }
+
+    .cinema-menu {
+        display: block;
+        margin-left: auto;
+        min-height: 44px;
+    }
+
+    #cinema-nav {
+        display: none;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        width: min(290px, 89vw);
+        padding: 10px 24px;
+        background: #0b171afa;
+        border-radius: 10px;
+        border: 1px solid #ffffff36;
+        box-shadow: 0 14px 45px #0006;
+    }
+
+    .cinema-menu[aria-expanded="true"] + #cinema-nav {
+        display: grid;
+        gap: 0;
+    }
+
+    .cinema-intro {
+        top: auto;
+        transform: none;
+        bottom: calc(var(--poster-height) + var(--poster-bottom) + 7svh);
+    }
+
+    #home-heading {
+        font-size: min(11.1vw, 8.5svh);
+    }
+
+    .cinema-actions {
+        margin-top: clamp(18px, 4.9vw, 32px);
+        font-size: clamp(13px, 3.35vw, 17px);
+    }
+
+    .film-fan {
+        left: 50%;
+        width: 96%;
+    }
+
+    .film-credit, .film-arrows {
+        bottom: clamp(20px, 4.4svh, 43px);
+    }
+
+    .film-credit {
+        max-width: 56vw;
+        gap: 4px;
+    }
+
+    #tab-home .film-title {
+        font-size: clamp(17px, 5vw, 24px);
+    }
+
+    .film-role {
+        font-size: clamp(9px, 2.45vw, 12px);
+    }
+
+    .film-arrows {
+        gap: 8px;
+    }
+
+    .film-detail-body {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 30px 24px;
+    }
+
+    .film-detail-body img {
+        height: 37svh;
+    }
+}
+
+@media (max-width: 365px) {
+    .cinema-contact span {
+        display: none;
+    }
+
+    .cinema-header {
+        gap: 8px;
+    }
+
+    .cinema-actions a {
+        padding-inline: 1.1em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tab-home * {
+        transition: none;
+    }
+}
