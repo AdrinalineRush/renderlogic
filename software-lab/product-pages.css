@@ -30,3 +30,8 @@
 @media (max-width: 800px) {
     .rl-product-hero { grid-template-columns: minmax(0, 1fr); }
 }
+
+.rl-product--my-creative-mouse { --rl-product-accent: #4858a5; --rl-product-wash: rgba(73, 90, 186, 0.09); }
+.rl-product--blackout { --rl-product-accent: #4e5668; --rl-product-wash: rgba(78, 86, 104, 0.09); }
+.dark .rl-product--my-creative-mouse { --rl-product-accent: #adbaff; }
+.dark .rl-product--blackout { --rl-product-accent: #c5cada; }
