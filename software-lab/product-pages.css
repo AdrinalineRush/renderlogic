@@ -35,3 +35,11 @@
 .rl-product--blackout { --rl-product-accent: #4e5668; --rl-product-wash: rgba(78, 86, 104, 0.09); }
 .dark .rl-product--my-creative-mouse { --rl-product-accent: #adbaff; }
 .dark .rl-product--blackout { --rl-product-accent: #c5cada; }
+
+.rl-product--tracker { --rl-product-accent: #395e97; --rl-product-wash: rgba(74, 115, 188, 0.1); }
+.dark .rl-product--tracker { --rl-product-accent: #a8c8ff; }
+.rl-flagship { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(1.2rem, 4vw, 3rem); padding: clamp(1.4rem, 4vw, 2.8rem); margin: 2rem 0 3rem; background: var(--gradient-glass); }
+.rl-flagship h2, .rl-flagship h3 { margin: .75rem 0 .6rem; font: 750 clamp(1.7rem, 4vw, 2.8rem)/1.1 var(--font-heading); }
+.rl-flagship p { max-width: 63ch; color: var(--text-muted); }
+.rl-flagship-actions { display: flex; flex-wrap: wrap; gap: .65rem; justify-content: start; }
+@media (max-width: 940px) { .rl-flagship { grid-template-columns: minmax(0, 1fr); } }
