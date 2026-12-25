@@ -40,12 +40,13 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/software-lab/">Software Lab</a><span aria-hidden="true">/</span><span aria-current="page">RL Guides</span></nav>
         <header class="rl-product-hero">
             <div class="seo-hero rl-detail-copy">
-                <span class="badge badge-accent">In active development</span>
+                <span class="badge badge-accent">Public beta</span>
                 <p class="rl-product-kicker">DaVinci Resolve editing utility · RenderLogic Software Lab</p>
                 <h1>RL Guides</h1>
                 <p class="rl-product-tagline">Frame vertical video with the interface in view.</p>
                 <p class="seo-lede">Preview social-platform interface overlays inside DaVinci Resolve while framing vertical edits for Instagram Reels, Facebook Reels, TikTok and YouTube Shorts.</p>
-                <div class="seo-actions"><a class="btn btn-secondary" href="#features">Explore features</a></div>
+                <div class="seo-actions"><a class="btn btn-primary" href="/downloads/RL-Guides-Native-v0.6.0-macOS.pkg" download data-cta="rl_guides_download">Download for Mac</a><a class="btn btn-secondary" href="#install">How to install</a></div>
+                <p class="rl-product-note">Version 0.6.0 · macOS 12 or later · Apple silicon and Intel · Tested in DaVinci Resolve Studio 21</p>
             </div>
             <aside class="rl-product-flow glass-card" aria-labelledby="workflow-title">
                 <div class="rl-product-flow-top">
@@ -61,13 +62,23 @@
             <figure class="rl-preview rl-product-approved-visual"><img src="/assets/software-previews/rl-guides-workflow.webp" alt="Workflow illustration showing a clean vertical edit beside the same frame with representative social interface controls and a safe framing guide" width="1600" height="960" loading="lazy" decoding="async"><figcaption><span>Workflow illustration · Representative interface positions</span><a href="/assets/software-previews/rl-guides-workflow.webp" aria-label="View the RL Guides visual full size">View full size</a></figcaption></figure>
         </section>
         <section class="seo-section" id="features" aria-labelledby="features-heading">
-            <h2 id="features-heading">Features in development</h2>
-            <div class="seo-grid two"><article class="seo-card glass-card"><h3>Platform previews</h3><p>Switch between the four social-platform interface templates directly in the viewer.</p></article>
-<article class="seo-card glass-card"><h3>Viewer-side controls</h3><p>A compact native OpenFX toolbar makes switching between platform previews quick.</p></article>
-<article class="seo-card glass-card"><h3>Vertical editing workflow</h3><p>Preview the space occupied by captions, engagement buttons and other interface elements before placing titles and graphics.</p></article>
-<article class="seo-card glass-card"><h3>Non-destructive preview design</h3><p>The prototype is designed to draw in the viewer rather than modify the source footage. Export parity and viewer resizing are still being validated.</p></article>
+            <h2 id="features-heading">What’s included</h2>
+            <div class="seo-grid two"><article class="seo-card glass-card"><h3>Platform previews</h3><p>Switch between Instagram Reels, Instagram Stories, TikTok, YouTube Shorts and Facebook Reels directly in the viewer.</p></article>
+<article class="seo-card glass-card"><h3>Safe zones</h3><p>Use our estimate for organic posts, the published ad specs from Meta and YouTube, or your own margins.</p></article>
+<article class="seo-card glass-card"><h3>Composition guides</h3><p>Stack 12 guides, from thirds to the golden spiral, and add crop frames or a custom grid.</p></article>
+<article class="seo-card glass-card"><h3>Never in your export</h3><p>Guides are drawn only in the viewer. They are not rendered into your video.</p></article>
 </div>
-            <p class="rl-product-note">Early macOS prototype tested in DaVinci Resolve Studio. Platform layouts vary by device, app version and account. Public release and downloads are not available.</p>
+            <p class="rl-product-note">Platform layouts vary by device, app version and account, so treat the previews as a guide. RL Guides is not affiliated with Blackmagic Design, Meta, TikTok, Google or YouTube.</p>
+        </section>
+        <section class="seo-section" id="install" aria-labelledby="install-heading">
+            <h2 id="install-heading">Install RL Guides</h2>
+            <ol class="rl-install-steps">
+                <li>Quit DaVinci Resolve, open the downloaded installer and follow the steps.</li>
+                <li>Reopen Resolve and add an adjustment clip above your edit, or select a clip.</li>
+                <li>Apply <strong>Effects → Open FX → Filters → RenderLogic → RL Guides</strong>.</li>
+                <li>Turn on <strong>View → Viewer Overlay → Open FX Overlay</strong> to see the guides.</li>
+            </ol>
+            <p class="rl-product-note">To uninstall, quit Resolve and delete “RL Guides Native.ofx.bundle” from /Library/OFX/Plugins. Questions? <a href="mailto:contact@renderlogic.in?subject=RL%20Guides">Email us</a>.</p>
         </section>
         <section class="seo-section" aria-labelledby="other-software">
             <h2 id="other-software">More from the Software Lab</h2>
