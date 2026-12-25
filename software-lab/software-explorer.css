@@ -46,3 +46,11 @@
 @media (max-width: 768px) {
     body:has(#tab-software.active) .footer-links { max-width: 100%; flex-wrap: wrap; justify-content: center; gap: .7rem 1rem; }
 }
+
+/* Concise development listings: no unverified product imagery. */
+.rl-explorer-card.rl-explorer-card--brief { grid-column: 1 / -1; grid-template-columns: minmax(0,.85fr) minmax(0,1.4fr); grid-template-rows: auto; align-items: center; gap: clamp(.7rem,2vw,1.6rem); }
+.rl-explorer-card--brief h3, .rl-explorer-card--brief h4 { margin-bottom: 0; }
+.rl-explorer-card--brief p { margin-top: 0; }
+@media (max-width: 640px) {
+    .rl-explorer-card.rl-explorer-card--brief { grid-template-columns: minmax(0,1fr); }
+}
