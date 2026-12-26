@@ -14,6 +14,21 @@
       "source": "/software-lab/vfx-studio-tracker/",
       "destination": "/software-lab/rl-shotops/",
       "permanent": true
+    },
+    {
+      "source": "/software-lab/blackout",
+      "destination": "/software-lab/",
+      "permanent": true
+    },
+    {
+      "source": "/software-lab/blackout/",
+      "destination": "/software-lab/",
+      "permanent": true
+    },
+    {
+      "source": "/software-lab/blackout/index.html",
+      "destination": "/software-lab/",
+      "permanent": true
     }
   ],
   "rewrites": [

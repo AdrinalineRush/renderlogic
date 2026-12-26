@@ -1,6 +1,6 @@
-/* The landing page has its own header over the cinema image. */
+/* Clean brand-led homepage; real film posters remain the interactive media. */
 body:has(#tab-home.active) {
-    background: #040c0e;
+    background: #071112;
 }
 
 body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
@@ -13,16 +13,16 @@ body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
 }
 
 #tab-home {
-    --accent: #d6fd40;
+    --accent: #d2ff39;
     --gutter: max(4.8vw, (100vw - 1780px) / 2);
     --poster-height: min(25vw, 35svh, 390px);
     --poster-bottom: clamp(30px, 4.8svh, 70px);
     padding: 0;
     transform: none;
     animation: none;
-    font: 500 clamp(14px, 1.32vw, 19px)/1.35 "DM Sans", sans-serif;
+    font: 500 clamp(14px, 1.32vw, 19px)/1.35 "Inter", sans-serif;
     color: #f8faf7;
-    background: #040c0e;
+    background: #071112;
 }
 
 #tab-home button {
@@ -115,8 +115,7 @@ body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
     letter-spacing: -.02em;
     border-radius: 7px;
     border: 1px solid #ffffff63;
-    background: #ffffff19;
-    backdrop-filter: blur(15px);
+    background: #0b1718;
 }
 
 .cinema-contact:hover, .cinema-actions a:hover {
@@ -132,9 +131,8 @@ body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
 }
 
 #home-heading {
-    font: 600 min(6.72vw, 9.6svh, 132px)/.99 "Barlow Condensed", "Arial Narrow", sans-serif;
-    letter-spacing: -.027em;
-    text-shadow: 0 3px 16px #03171940;
+    font: 630 min(5.9vw, 8.7svh, 104px)/.99 var(--font-heading, "Outfit"), sans-serif;
+    letter-spacing: -.055em;
 }
 
 .cinema-actions {
@@ -322,7 +320,7 @@ body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
 
 body:has(#tab-home.active) .footer {
     margin: 0;
-    background: #040c0e;
+    background: #071112;
     border-color: #ffffff21;
     font-family: "DM Sans", sans-serif;
 }
@@ -412,7 +410,7 @@ body:has(#tab-home.active) .footer a:hover {
     }
 
     #home-heading {
-        font-size: min(11.1vw, 8.5svh);
+        font-size: min(8.9vw, 7.3svh);
     }
 
     .cinema-actions {
