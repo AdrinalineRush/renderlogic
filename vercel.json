@@ -4,6 +4,16 @@
       "source": "/boom",
       "destination": "/boom/",
       "permanent": false
+    },
+    {
+      "source": "/software-lab/vfx-studio-tracker",
+      "destination": "/software-lab/rl-shotops/",
+      "permanent": true
+    },
+    {
+      "source": "/software-lab/vfx-studio-tracker/",
+      "destination": "/software-lab/rl-shotops/",
+      "permanent": true
     }
   ],
   "rewrites": [
