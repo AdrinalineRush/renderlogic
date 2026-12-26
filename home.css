@@ -1,6 +1,6 @@
-/* The landing page has its own header over the cinema image. */
+/* Brand-led landing page with real production posters, no stock backdrop. */
 body:has(#tab-home.active) {
-    background: #040c0e;
+    background: #101114;
 }
 
 body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
@@ -13,7 +13,7 @@ body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
 }
 
 #tab-home {
-    --accent: #d6fd40;
+    --accent: #76b6ff;
     --gutter: max(4.8vw, (100vw - 1780px) / 2);
     --poster-height: min(25vw, 35svh, 390px);
     --poster-bottom: clamp(30px, 4.8svh, 70px);
@@ -22,7 +22,7 @@ body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
     animation: none;
     font: 500 clamp(14px, 1.32vw, 19px)/1.35 "DM Sans", sans-serif;
     color: #f8faf7;
-    background: #040c0e;
+    background: #101114;
 }
 
 #tab-home button {
@@ -45,22 +45,12 @@ body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
     overflow: hidden;
 }
 
-.cinema-backdrop, .cinema::before {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 83%;
-    z-index: -2;
-    object-fit: cover;
-    object-position: 52% 50%;
-    mask-image: linear-gradient(#000 65%, #000b 79%, transparent);
-}
-
 .cinema::before {
     content: "";
+    position: absolute;
+    inset: 0;
     z-index: -1;
-    background: linear-gradient(#020c1485, transparent 24%, transparent 66%, #040c0e55),
-        linear-gradient(90deg, #020d1180, transparent 66%);
+    background: linear-gradient(180deg, #17191e 0%, #101114 68%);
 }
 
 .cinema-header {
@@ -151,7 +141,7 @@ body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
 .cinema-actions a:first-child {
     background: var(--accent);
     border-color: transparent;
-    color: #11140a;
+    color: #101114;
 }
 
 .cinema-actions a:first-child:hover {
@@ -322,7 +312,7 @@ body:has(#tab-home.active) :is(#main-header, .bg-glow-container) {
 
 body:has(#tab-home.active) .footer {
     margin: 0;
-    background: #040c0e;
+    background: #101114;
     border-color: #ffffff21;
     font-family: "DM Sans", sans-serif;
 }
@@ -357,15 +347,6 @@ body:has(#tab-home.active) .footer a:hover {
         height: max(620px, 100svh);
     }
 
-    .cinema-backdrop, .cinema::before {
-        height: 72%;
-        object-position: 68% 50%;
-        mask-image: linear-gradient(#000 53%, #000c 72%, transparent);
-    }
-
-    .cinema::before {
-        background: linear-gradient(#03121899, transparent 21%, transparent 34%, #0410138a 50%, #020c0fe3 90%);
-    }
 
     .cinema-header {
         height: 74px;
