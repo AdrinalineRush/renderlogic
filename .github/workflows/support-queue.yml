@@ -1,0 +1,23 @@
+name: Support delivery queue
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+permissions: {}
+concurrency:
+  group: support-delivery-queue
+  cancel-in-progress: false
+jobs:
+  process:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Process pending mail and clear expired sessions
+        env:
+          SUPPORT_QUEUE_TOKEN: ${{ secrets.SUPPORT_QUEUE_TOKEN }}
+        run: |
+          test -n "$SUPPORT_QUEUE_TOKEN"
+          curl --silent --show-error --fail --max-time 55 \
+            --request POST --header "Authorization: Bearer $SUPPORT_QUEUE_TOKEN" \
+            https://www.renderlogic.in/api/support/queue | jq -e '.ok == true'

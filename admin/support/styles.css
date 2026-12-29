@@ -152,7 +152,7 @@ svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; s
 .body { margin: 14px 0; color: #e3e6eb; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
 .delivery { display: block; }
 [data-mail="failed"] { color: var(--pink); }
-[data-mail="disabled"], [data-mail="queued"] { color: var(--amber); }
+[data-mail="uncertain"], [data-mail="disabled"], [data-mail="queued"] { color: var(--amber); }
 [data-mail="sent"] { color: var(--green); }
 #events { margin: 20px 0; }
 .event { margin: 14px 0; padding: 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--lift); }

@@ -4,7 +4,7 @@ const byId = (id) => document.getElementById(id);
 const statuses = { open: 'Open', in_progress: 'In progress', waiting: 'Waiting', resolved: 'Resolved', closed: 'Closed' };
 const priorities = { low: 'Low', normal: 'Normal', high: 'High', urgent: 'Urgent' };
 const categories = { support: 'Software support', demo: 'Demo request', film: 'Film', vfx: 'VFX', development: 'Development', general: 'General' };
-const mailStates = { sent: 'sent', queued: 'queued', failed: 'failed', disabled: 'unavailable' };
+const mailStates = { sent: 'sent', queued: 'queued', uncertain: 'acceptance unknown. Check Zoho before resending.', failed: 'failed', disabled: 'unavailable' };
 const pageSize = 30;
 const narrow = matchMedia('(max-width: 840px)');
 const workspace = byId('workspace');
@@ -253,6 +253,7 @@ function makeRow(item) {
   button.append(first,el('strong','',item.subject),meta);
   const flags = [];
   if (item.priority === 'high' || item.priority === 'urgent') flags.push(priorities[item.priority] + ' priority');
+  if (item.emailStatus === 'uncertain') flags.push('Check confirmation in Zoho');
   if (item.emailStatus === 'failed') flags.push('Confirmation failed');
   if (flags.length) button.append(el('span',item.priority === 'urgent' ? 'flag urgent' : 'flag', flags.join(' · ')));
   button.addEventListener('click', () => {
@@ -471,10 +472,10 @@ async function save(change, kind) {
       byId('status').value = choice.status;
       byId('priority').value = choice.priority;
     }
-    const messages = { sent:'Email sent.', queued:'Reply saved. Email queued.', failed:'Reply saved. Email failed.', disabled:'Reply saved. Email is unavailable.' };
+    const messages = { sent:'Email sent.', queued:'Reply saved. Email queued.', uncertain:'Reply saved. Check Zoho before resending.', failed:'Reply saved. Email failed.', disabled:'Reply saved. Email is unavailable.' };
     if (kind === 'reply') {
       const latest = result.events.filter(e => e.kind === 'reply').sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt))[0];
-      notice(alert,messages[latest?.emailStatus] || 'Reply saved. Check the email status in the history.', ['failed','disabled'].includes(latest?.emailStatus));
+      notice(alert,messages[latest?.emailStatus] || 'Reply saved. Check the email status in the history.', ['failed','disabled','uncertain'].includes(latest?.emailStatus));
     } else notice(alert,kind === 'change' ? 'Ticket updated.' : 'Private note saved.');
     loadRows(true);
   } catch (error) {
@@ -577,6 +578,7 @@ byId('mail-form').addEventListener('submit', async event => {
     if (serial !== mailRequest) return;
     notice('mail-result','Zoho accepted the test email. Settings saved. Queued emails will retry automatically.');
     await loadMail();
+    loadRows(true);
   } catch (error) {
     if (serial !== mailRequest) return;
     // Never display a provider response that could echo a credential.

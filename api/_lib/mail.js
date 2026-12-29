@@ -1,0 +1,121 @@
+'use strict';
+
+const sender = { name: 'RenderLogic Support', address: 'contact@renderlogic.in' };
+const tokenPrefix = 'Zoho-enczapikey';
+
+function mailError(message, retryable = false, uncertain = false) {
+  // The provider's error body and fetch errors can contain credentials or personal data.
+  return Object.assign(new Error(message), { retryable, uncertain });
+}
+
+function normalizeConfig(config) {
+  const raw = config?.token;
+  const region = typeof config?.region === 'string' ? config.region.trim().toLowerCase() : '';
+  if (
+    !['in', 'com', 'eu'].includes(region) ||
+    typeof raw !== 'string' ||
+    raw.length > 2048 ||
+    /[\r\n]/.test(raw)
+  ) {
+    throw mailError('Check the Zoho region and Send Mail Token.');
+  }
+
+  // Zoho shows some tokens with the legacy ZeptoMail authorization prefix included.
+  const token = raw.trim().replace(/^(?:authorization:\s*)?Zoho-enczapikey(?:\s+|$)/i, '');
+  if (!/^[\x21-\x7e]+$/.test(token) || /^authorization:/i.test(token)) {
+    throw mailError('Check the Zoho Send Mail Token.');
+  }
+  return { token, region };
+}
+
+function buildMessage(message) {
+  const { kind, to, id, body } = message || {};
+  let subject, textbody;
+  if (kind === 'test') {
+    subject = 'RenderLogic Support email test';
+    textbody =
+      'This test email was requested from the RenderLogic support inbox to verify outgoing mail.';
+  } else {
+    if (
+      !['confirmation', 'reply'].includes(kind) ||
+      typeof id !== 'string' ||
+      !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/.test(id) ||
+      typeof to !== 'string' ||
+      to.length > 254 ||
+      /[\x00-\x1f\x7f<>,;:"\\]/.test(to) ||
+      !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(to)
+    ) {
+      throw mailError('Invalid support email details.');
+    }
+    if (kind === 'confirmation') {
+      subject = '[' + id + '] We received your support request';
+      textbody =
+        'Thanks for contacting RenderLogic. Your ticket ID is ' +
+        id +
+        '.\n\nOur team will review your request and reply by email. Please keep the ticket ID in the subject if you follow up.\n\nRenderLogic Support';
+    } else {
+      if (typeof body !== 'string' || !body.trim() || body.length > 4000) {
+        throw mailError('Invalid support reply.');
+      }
+      subject = '[' + id + '] A reply from RenderLogic Support';
+      textbody = body;
+    }
+  }
+
+  return {
+    from: sender,
+    reply_to: [sender],
+    to: [{ email_address: { address: kind === 'test' ? sender.address : to } }],
+    subject,
+    textbody,
+    track_clicks: false,
+    track_opens: false,
+  };
+}
+
+async function sendMail(config, message) {
+  const { token, region } = normalizeConfig(config);
+  const payload = buildMessage(message);
+  const uncertain = () => mailError('Email acceptance could not be confirmed.', false, true);
+  let response;
+  try {
+    response = await fetch('https://cpaas.zoho.' + region + '/v1.1/email', {
+      method: 'POST',
+      redirect: 'manual',
+      signal: AbortSignal.timeout(8000),
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: tokenPrefix + ' ' + token,
+      },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    // A timeout may occur after acceptance. Never automatically resend in that case.
+    throw uncertain();
+  }
+
+  if (!response.ok) {
+    response.body?.cancel().catch(() => {});
+    throw mailError('Zoho did not accept the email.', response.status === 429 || response.status >= 500);
+  }
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw uncertain();
+  }
+  if (
+    response.status !== 201 ||
+    result?.error ||
+    !Array.isArray(result?.data) ||
+    result.data.length !== 1 ||
+    result.data[0]?.code !== 'EM_104'
+  ) {
+    throw uncertain();
+  }
+  return true;
+}
+
+module.exports = { normalizeConfig, sendMail };

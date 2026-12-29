@@ -117,6 +117,7 @@
         const emailMessages = {
             sent: 'We sent a confirmation email to ' + email + '.',
             queued: 'Your confirmation email to ' + email + ' is queued.',
+            uncertain: 'Your ticket is saved. We couldn’t verify the confirmation email. Keep this ID for follow-up.',
             failed: 'Your ticket is saved. We couldn’t send a confirmation email.',
             disabled: 'Your ticket is saved. Email confirmations are currently unavailable.'
         };

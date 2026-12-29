@@ -33,12 +33,47 @@
   ],
   "rewrites": [
     {
+      "source": "/api/support/:endpoint*",
+      "destination": "/api/support?endpoint=:endpoint*"
+    },
+    {
       "source": "/boom/",
       "destination": "https://boom-black.vercel.app/"
     },
     {
       "source": "/boom/:path*",
       "destination": "https://boom-black.vercel.app/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin/support/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
     }
   ]
 }
