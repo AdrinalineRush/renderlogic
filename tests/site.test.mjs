@@ -194,6 +194,7 @@ test('the software directory matches the published catalogue and keeps the demo 
     assert.deepEqual(destinations, products.map(item => item.url));
     assert.equal(tags.find(t => t['data-cta'] === 'shotops_enquiry').href, '/contact/?type=demo&product=rl-shotops');
     assert.match(tags.find(t => t['data-cta'] === 'rl_guides_download').href, /^\/downloads\/RL-Guides-.*\.pkg$/);
+    assert.ok(tags.filter(t => t.tag === 'a').every(t => t.href), 'Each link needs a crawlable destination');
     const screens = tags.filter(t => t.class?.split(' ').includes('app-view'));
     const controls = tags.filter(t => t['aria-pressed']);
     assert.equal(controls.length, screens.length);
