@@ -25,6 +25,7 @@ let ticket;
 let mode = 'note';
 let saving = false;
 let checking = false;
+let partnerships;
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -69,6 +70,7 @@ function lock(message = '') {
   csrfToken = '';
   clearPreview();
   closeMail();
+  partnerships?.reset();
   drafts.clear();
   ticket = undefined;
   saving = false;
@@ -129,7 +131,8 @@ function unlock(session) {
   syncFilters();
   setEmpty('Select a ticket', 'Choose a request from the inbox to view the conversation.');
   loadRows();
-  byId('query').focus();
+  partnerships?.openFromLink();
+  byId(partnerships?.active ? 'open-partnerships' : 'query').focus();
 }
 
 async function checkSession() {
@@ -163,7 +166,7 @@ byId('login').addEventListener('submit', async (event) => {
 });
 
 byId('logout').addEventListener('click', async () => {
-  if (saving || (hasUnsaved() && !confirm('Sign out and discard unsaved changes?'))) return;
+  if (saving || partnerships?.saving || (hasUnsaved() && !confirm('Sign out and discard unsaved changes?'))) return;
   byId('logout').disabled = true;
   try {
     await request('/session', 'DELETE');
@@ -235,6 +238,7 @@ byId('query').addEventListener('input', () => {
 byId('previous').addEventListener('click', () => { offset = Math.max(0,offset-pageSize); loadRows(); });
 byId('next').addEventListener('click', () => { offset += pageSize; loadRows(); });
 byId('refresh').addEventListener('click', () => {
+  if (partnerships?.active) return partnerships.refresh();
   loadRows(true);
   if (ticket && !routingChanged()) loadTicket(ticket.id, { preserveMode: true });
 });
@@ -413,7 +417,7 @@ function routingChanged() {
 }
 
 function hasUnsaved() {
-  return Boolean(csrfToken && (drafts.size || routingChanged() || saving));
+  return Boolean(csrfToken && (drafts.size || routingChanged() || saving || partnerships?.hasUnsaved()));
 }
 
 function syncControls() {
@@ -605,5 +609,8 @@ document.addEventListener('visibilitychange',() => {
 setInterval(() => {
   if (csrfToken && !document.hidden && !verifying) checkSession();
 }, 60000);
+if (typeof createPartnershipRegister === 'function') {
+  partnerships = createPartnershipRegister({ byId, el, request, notice, timeAt });
+}
 notice('login-message','Checking session…');
 checkSession();

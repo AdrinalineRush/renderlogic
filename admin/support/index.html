@@ -10,6 +10,8 @@
   <title>Support inbox · RenderLogic</title>
   <link rel="icon" href="/assets/logo-day.png">
   <link rel="stylesheet" href="/admin/support/styles.css">
+  <link rel="stylesheet" href="/admin/support/partnerships.css">
+  <script src="/admin/support/partnerships.js" defer></script>
   <script src="/admin/support/app.js" defer></script>
 </head>
 <body>
@@ -45,12 +47,16 @@
       <header class="topbar">
         <div class="brand"><img src="/assets/logo-mark-white.png" alt="" width="32" height="32">RenderLogic</div>
         <h1 id="inbox-title">Support inbox</h1>
+        <div id="desk-switch" role="group" aria-label="Choose register" hidden>
+          <button id="ticket-inbox" aria-controls="tickets" aria-pressed="true">Support tickets</button>
+          <button id="open-partnerships" aria-controls="partnerships" aria-pressed="false">Film partnerships</button>
+        </div>
         <button id="refresh" aria-label="Refresh inbox" title="Refresh inbox"><svg aria-hidden="true"><use href="#refresh-icon"/></svg></button>
         <button id="settings" aria-label="Email settings" title="Email settings"><svg aria-hidden="true"><use href="#mail-icon"/></svg><span>Email settings</span></button>
         <button id="logout">Sign out</button>
       </header>
       <p class="notice" id="session-message" role="alert"></p>
-      <div class="panels">
+      <div class="panels" id="tickets">
         <nav class="filters" aria-label="Filter by ticket status">
           <h2>Inbox</h2>
           <div id="filters"></div>
@@ -108,8 +114,95 @@
           </article>
         </section>
       </div>
+      <section id="partnerships" aria-labelledby="partnership-title" hidden>
+        <div class="register">
+          <div class="register-heading">
+            <div>
+              <h2 id="partnership-title">Film partnerships</h2>
+              <p>Ask each caller “How did you first hear about us?” Use “Unknown” when unsure.</p>
+            </div>
+            <button id="add-lead" class="primary">Log an enquiry</button>
+          </div>
+          <p class="notice" id="register-status" role="status"></p>
+          <section class="week" aria-labelledby="week-title">
+            <h3 id="week-title">Last 7 days · India time</h3>
+            <dl id="lead-totals">
+              <div><dt>Enquiries</dt><dd id="lead-enquiries">—</dd></div>
+              <div><dt>Newly qualified</dt><dd id="lead-qualified">—</dd></div>
+              <div><dt>Discussions scheduled</dt><dd id="lead-scheduled">—</dd></div>
+            </dl>
+            <p id="lead-intake-counts"></p>
+            <p id="film-metrics"></p>
+            <details>
+              <summary>Weekly activity by source</summary>
+              <table aria-label="Seven-day activity by discovery source">
+                <thead><tr><th scope="col">Source</th><th scope="col">New</th><th scope="col">Qualified</th><th scope="col">Scheduled</th></tr></thead>
+                <tbody id="lead-rollup"></tbody>
+              </table>
+              <p>Counts use the first date each stage was recorded and the latest source. Scheduled discussions may not have taken place. Deleted and expired records are excluded.</p>
+            </details>
+          </section>
+          <div class="register-tools">
+            <h3>Enquiries <span id="lead-count" role="status"></span></h3>
+            <input type="search" id="lead-search" placeholder="Search name or city" aria-label="Search by name, city or enquiry ID" autocomplete="off" spellcheck="false" maxlength="100">
+            <select id="lead-filter" aria-label="Filter by partnership stage"><option value="">All stages</option></select>
+          </div>
+          <div id="lead-list"></div>
+          <p class="register-help">Records expire 90 days after creation or the last stage or source change. Open an enquiry to change its stage, correct attribution or delete it.</p>
+        </div>
+      </section>
     </section>
   </main>
+  <dialog class="lead-modal" id="lead-detail" aria-labelledby="lead-name">
+    <div class="mail-heading">
+      <h2 id="lead-name"></h2>
+      <button type="button" id="close-lead" autofocus>Close</button>
+    </div>
+    <p class="lead-caption" id="lead-id"></p>
+    <dl id="lead-facts"></dl>
+    <form id="edit-lead" method="post" autocomplete="off">
+      <div class="lead-fields">
+        <label>Stage<select id="lead-stage"></select></label>
+        <label>How they found us<select id="lead-source"></select></label>
+      </div>
+      <div class="lead-actions">
+        <button type="button" class="danger" id="delete-lead">Delete enquiry</button>
+        <button class="primary" id="save-lead" disabled>Save changes</button>
+      </div>
+    </form>
+    <div id="remove-lead" hidden>
+      <p>Delete this private enquiry permanently? This also removes it from the weekly counts.</p>
+      <div class="lead-actions">
+        <button id="keep-lead">Keep enquiry</button>
+        <button class="danger" id="confirm-delete-lead">Permanently delete</button>
+      </div>
+    </div>
+    <p class="notice" role="status" id="lead-status"></p>
+  </dialog>
+  <dialog class="lead-modal" id="intake" aria-labelledby="intake-title">
+    <div class="mail-heading">
+      <h2 id="intake-title">Log a direct enquiry</h2>
+      <button id="cancel-intake">Cancel</button>
+    </div>
+    <p class="lead-caption">For an inbound call or message. Saving creates a private record without sending an email. Leave out financial documents, budget amounts and identity numbers.</p>
+    <form id="new-lead" method="post" autocomplete="off" spellcheck="false">
+      <div class="lead-fields">
+        <label>Name<input name="name" minlength="2" maxlength="100" required autofocus></label>
+        <label>City or country<input name="location" minlength="2" maxlength="100" required></label>
+        <label>Preferred contact<select name="method"><option value="call">Phone call</option><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select></label>
+        <label><span id="contact-label">Phone with country code</span><input name="contact" type="tel" placeholder="+91 …" maxlength="32" required></label>
+        <label>Role<select name="role" required><option value="">Choose a role</option></select></label>
+        <label>How they found us<select name="source"></select></label>
+        <label class="lead-wide">Language or project interest<textarea name="interest" rows="2" minlength="2" maxlength="300" required></textarea></label>
+        <label>Preferred time and zone (optional)<input name="time" maxlength="100"></label>
+        <label>Company or background (optional)<input name="background" maxlength="150"></label>
+      </div>
+      <label class="lead-check"><input name="privateBudget" type="checkbox">They prefer to discuss budget privately.</label>
+      <label class="lead-check"><input name="consent" type="checkbox" required>They agreed to storing these details for follow-up. I explained that records expire 90 days after creation or the last stage or source change.</label>
+      <p class="notice" role="status" id="intake-status"></p>
+      <button class="primary" id="save-intake">Save enquiry</button>
+    </form>
+  </dialog>
   <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="recipient">
     <h2 id="confirm-title">Send this email?</h2>
     <p id="recipient"></p>
