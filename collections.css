@@ -141,6 +141,8 @@ dialog::backdrop { background: #050706e8; backdrop-filter: blur(8px); }
 }
 @media (max-width: 900px) {
     .bar { gap: 18px; min-height: 76px; flex-wrap: wrap; }
+    .preparing .menu[hidden] + nav { display: none; }
+    .preparing .menu[hidden] { display: block !important; visibility: hidden; }
     .menu { display: block; margin-left: auto; min-height: 44px; font-weight: 550; }
     .bar nav { order: 1; width: 100%; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; }
     .menu:not([hidden]) + nav {

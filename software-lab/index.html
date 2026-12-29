@@ -142,7 +142,14 @@
     </script>
     <link rel="preload" as="image" href="/software-lab/rl-shotops/saltglass/coast-1200.webp" fetchpriority="high">
 
-    <script>try{if(localStorage.getItem('rl-theme')!=='light')document.documentElement.classList.add('dark');}catch(e){document.documentElement.classList.add('dark');}</script>
+    <script>
+        const root = document.documentElement;
+        try { root.classList.toggle('dark', localStorage.getItem('rl-theme') !== 'light'); }
+        catch { root.classList.add('dark'); }
+        // Reserve the enhanced layout until deferred scripts run. Restore fallbacks if they fail.
+        root.classList.add('preparing');
+        document.addEventListener('DOMContentLoaded', () => root.classList.remove('preparing'), { once: true });
+    </script>
     <link rel="preload" href="/assets/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/collections.css">
     <link rel="stylesheet" href="/software-lab/lab.css">

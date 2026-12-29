@@ -42,7 +42,9 @@
     padding: 6px var(--gutter) 12px;
     gap: var(--gap);
 }
-.enhanced .reel { scrollbar-width: none; }
+.preparing #filmography, .preparing .screen video:not(:first-child) { display: none; }
+.preparing #selected-work .section-top > .actions[hidden] { display: flex !important; visibility: hidden; }
+.preparing .reel, .enhanced .reel { scrollbar-width: none; }
 .enhanced .reel::-webkit-scrollbar { display: none; }
 .poster {
     flex: 0 0 auto;

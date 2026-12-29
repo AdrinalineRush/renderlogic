@@ -135,9 +135,11 @@ figcaption > span { margin-right: auto; }
 .enlargement.large img { max-width: none; max-height: none; }
 .enlargement.large { min-width: max-content; }
 figcaption { font-size: 14px; gap: 4px 22px; justify-content: space-between; padding: 8px 20px; flex-wrap: wrap; }
+.preparing .app-view:not(:first-child) { display: none; }
+.preparing .screen-options[hidden] { display: flex !important; visibility: hidden; }
 /* Keep every screenshot available if scripts are blocked. */
-#rl-shotops:has(.screen-options[hidden]) { grid-template-rows: auto 1fr; }
-.workstation:has(.screen-options[hidden]) { display: grid; gap: 18px; }
+:root:not(.preparing) #rl-shotops:has(.screen-options[hidden]) { grid-template-rows: auto 1fr; }
+:root:not(.preparing) .workstation:has(.screen-options[hidden]) { display: grid; gap: 18px; }
 @media (prefers-reduced-motion: no-preference) {
     .app-view { animation: arrive .32s ease-out; }
 }
