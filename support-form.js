@@ -11,8 +11,8 @@
     const categories = {
         support: ['Software support', 'Submit ticket', 'Include the app version, your operating system and what happened.'],
         demo: ['Product demo', 'Request a demo', 'Tell us about your workflow and what you’d like to see.'],
-        film: ['Film editing and directing', 'Send inquiry', 'Share the runtime, language, current cut and key dates.'],
-        vfx: ['Colour grading and VFX', 'Send inquiry', 'Describe the shots, delivery format and timeline.'],
+        film: ['Film direction, commercials and editing', 'Send brief', 'Tell us who will watch, where the film will run and when it needs to launch. Include the runtime, language and what’s already filmed, if known.'],
+        vfx: ['Colour grading and VFX', 'Send brief', 'Share the runtime or shot count, what needs finishing, the delivery format and your deadline.'],
         development: ['Custom software development', 'Send inquiry', 'Describe the task, target platform and any requirements.'],
         general: ['General inquiry', 'Send inquiry', 'Tell us what you need help with.']
     };

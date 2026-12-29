@@ -26,6 +26,11 @@ h3 { font-size: clamp(26px,2.22vw,42px); letter-spacing: -.048em; }
 .sequence .text-link { margin-top: auto; }
 p a { color: var(--ink); text-decoration: underline; text-underline-offset: .19em; }
 .aside h2 { margin: .4em 0; }
+.remote-review { margin-top: 1.2em; border-block: 1px solid var(--line); }
+.remote-review summary { padding: 16px 0; cursor: pointer; font-size: clamp(16px,1.15vw,20px); }
+.remote-review summary::marker { color: var(--accent); }
+.remote-review summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.remote-review .fine { margin: 0 0 16px; }
 .direct { flex-wrap: wrap; gap: 0 26px; padding-block: 1.2em; }
 .fine, .counter { color: var(--mute); font-size: clamp(14px,.98vw,17px); line-height: 1.58; }
 .aside .fine { max-width: 49ch; }

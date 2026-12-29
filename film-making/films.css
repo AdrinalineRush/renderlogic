@@ -26,6 +26,8 @@
 .lead .kicker { color: #d4dcd9; }
 .lead h1 { margin: .17em 0 .21em -.045em; }
 .lead .copy { color: #c7cecb; max-width: min(25em, 44vw); }
+.lead .copy a, .screen figcaption a { color: var(--ink); text-decoration: underline var(--edge); text-underline-offset: .2em; }
+.lead .copy a:hover, .screen figcaption a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .lead .actions { margin-top: clamp(24px, 2.4vw, 44px); }
 #selected-work { padding-block: clamp(38px, 3.25vw, 70px) 0; }
 #selected-work h2 { font-size: clamp(36px, 3.25vw, 56px); }
@@ -79,7 +81,8 @@ tr + tr, tbody { border-top: 1px solid var(--line); }
 .story:not(:empty) { margin-top: 16px; }
 .campaigns, #services { display: grid; grid-template-columns: 34% 59%; align-items: center; justify-content: space-between; }
 :is(.playlist, #services) .copy { margin-top: 22px; max-width: 30em; }
-.tracks { margin-block: clamp(24px, 2.7vw, 54px) 18px; }
+.playlist .actions { margin-top: 24px; gap: 10px clamp(14px, 1.5vw, 26px); font-size: clamp(14px, 1.1vw, 17px); }
+.tracks { margin-top: clamp(24px, 2.7vw, 54px); }
 .tracks a {
     display: grid;
     grid-template-columns: 18px 1fr auto;
@@ -95,6 +98,7 @@ tr + tr, tbody { border-top: 1px solid var(--line); }
 .tracks a:not([aria-current]):not(:hover) svg { fill: transparent; stroke: currentColor; stroke-width: 1.6; }
 .tracks svg { width: 18px; }
 .screen video { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: black; object-fit: contain; }
+.screen figcaption { margin-top: 12px; color: var(--mute); font-size: clamp(14px, 1vw, 16px); text-wrap: pretty; }
 #services { align-items: start; }
 .service-list details { border-top: 1px solid var(--line); }
 .service-list details:last-child { border-bottom: 1px solid var(--line); }
@@ -104,6 +108,7 @@ tr + tr, tbody { border-top: 1px solid var(--line); }
 .service-list details[open] summary::after { content: '−'; }
 .service-list details > div { padding: 0 36px 24px 0; }
 .service-list details p { color: var(--mute); max-width: 59ch; line-height: 1.6; }
+.service-list details p + p { margin-top: 1em; }
 @media (prefers-reduced-motion: no-preference) {
     .reel { scroll-behavior: smooth; }
     .backdrop { animation: settle 1.6s cubic-bezier(.16,.7,.25,1); }
@@ -129,8 +134,8 @@ tr + tr, tbody { border-top: 1px solid var(--line); }
     .campaigns, #services { grid-template-columns: 1fr; gap: 26px; }
     .campaigns { gap: 0; }
     .playlist { display: contents; }
-    .playlist .copy { margin-bottom: 24px; }
-    .screen { grid-row: 3; }
+    .playlist .actions { margin-block: 20px 26px; }
+    .screen { grid-row: 4; }
     .tracks { margin-block: 12px; }
     .tracks a:first-child { border-top: none; }
     .poster { width: 27.5vw; }
