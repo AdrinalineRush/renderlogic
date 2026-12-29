@@ -17,7 +17,7 @@
     letter-spacing: -.035em;
     text-wrap: balance;
 }
-.support-intro p:last-child {
+.support-intro p:not(.contact-kicker) {
     color: var(--text-muted);
     line-height: 1.6;
     font-size: clamp(1rem, 1.3vw, 1.15rem);
@@ -144,7 +144,7 @@
     .support-layout .ticket-panel { grid-area: auto; }
     .support-intro { padding-top: 0; }
     .support-intro h1 { font-size: clamp(2.6rem, 7vw, 3.7rem); margin-block: .65rem .85rem; }
-    .support-intro p:last-child { max-width: 62ch; }
+    .support-intro p:not(.contact-kicker) { max-width: 62ch; }
 }
 @container ticket (max-width: 460px) {
     .ticket-row { display: block; }
@@ -153,3 +153,17 @@
     .ticket-reference strong { font-size: 1rem; }
     .ticket-reference button { font-size: .8rem; padding-inline: .65rem; }
 }
+
+.contact-routes { margin-top: 1.4rem; }
+.contact-routes a {
+    display: flex;
+    gap: .8rem;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid currentColor;
+    font-weight: 600;
+    font-size: .96rem;
+    padding: .85rem 0;
+}
+.contact-routes a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+#project { scroll-margin-top: 110px; }

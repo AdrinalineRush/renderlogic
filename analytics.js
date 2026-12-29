@@ -1,5 +1,7 @@
 // Public pages only. No admin traffic, preview deployments or free-text form data.
 (() => {
+    // Partnership traffic uses the separate first-party aggregate counter.
+    if (document.body?.dataset?.filmSite === 'studio') return;
     if (location.hostname !== 'www.renderlogic.in' || window.rlTrack) return;
     const canonical = document.querySelector('link[rel="canonical"]')?.href;
     if (!canonical || !canonical.startsWith(location.origin + '/') || /^\/(admin|api)(?:\/|$)/.test(location.pathname)) return;

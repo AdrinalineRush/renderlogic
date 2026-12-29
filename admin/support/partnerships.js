@@ -223,6 +223,7 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
       [methods[item.method], contactLink(item)], ['City or country', item.location],
       ['Preferred time', item.time], ['Role', roles[item.role]], ['Background', item.background],
       ['Received via', item.emailStatus === 'manual' ? 'Direct enquiry' : 'Website form'],
+      ['Original website source', sources[item.websiteSource]],
       ['Interest', item.interest], ['Budget', item.privateBudget && 'Discuss privately'],
       ['First qualified', item.qualifiedAt && timeAt(item.qualifiedAt)],
       ['First scheduled', item.scheduledAt && timeAt(item.scheduledAt)],

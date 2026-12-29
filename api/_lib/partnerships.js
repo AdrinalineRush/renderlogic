@@ -53,7 +53,9 @@ function partnerships(db, mail) {
     const input = validate(body);
     const key = (manual ? 'manual:' : 'form:') + body.requestId.toLowerCase();
     const id = 'FP-' + digest(key).slice(0, 16).toUpperCase();
-    const hash = digest(JSON.stringify(input));
+    // An opt-out change after a lost response must not create a second enquiry.
+    // A replay never overwrites the original record, including its attribution.
+    const hash = digest(JSON.stringify(manual ? input : { ...input, source: undefined }));
     const path = 'partnerships/' + id;
     const notice = job(id, 'partnership');
     const saved = await retry(async () => {
@@ -75,6 +77,7 @@ function partnerships(db, mail) {
         id,
         hash,
         stage: 'new',
+        websiteSource: manual ? null : input.source,
         createdAt: now.toISOString(),
         updatedAt: now.toISOString(),
         qualifiedAt: null,

@@ -60,6 +60,7 @@ test('provider test inbox receives only the fixed internal reference and private
   const [lead] = await list(request, await login(request));
   assert.equal(lead.id, id);
   assert.equal(lead.stage, 'new');
+  assert.equal(lead.websiteSource, 'portfolio');
   assert.equal(lead.emailStatus, 'sent');
   assert.equal(lead.qualifiedAt, null);
   assert.equal(lead.scheduledAt, null);
@@ -129,6 +130,17 @@ test('concurrent submissions persist once and a changed replay cannot replace th
   assert.deepEqual(await db.query('deliveries'), []);
 });
 
+test('opting out of attribution after a lost response returns the original receipt', async () => {
+  const { request, mail, db } = createService({ configured: true });
+  const body = inquiry({ source: 'linkedin' });
+  const saved = await request('POST', form, { body });
+  const retry = await request('POST', form, { body: { ...body, source: 'unknown' } });
+  assert.equal(retry.status, 200);
+  assert.equal(retry.body.id, saved.body.id);
+  assert.equal(mail.length, 1);
+  assert.equal((await db.query('partnerships')).length, 1);
+});
+
 test('throttling normalizes contact details, respects IP limits and preserves retries', async t => {
   const { request } = createService();
   const body = inquiry({ method: 'whatsapp', contact: '+1 (202) 555-0100' });
@@ -170,6 +182,7 @@ test('the register is private, edits need CSRF, manual entries need consent and 
   const [saved] = await list(request, headers);
   assert.equal(saved.contact, '+12025550101');
   assert.equal(saved.source, 'justdial');
+  assert.equal(saved.websiteSource, null);
   assert.equal(saved.consent, true);
   assert.deepEqual(mail, []);
   assert.deepEqual(await db.query('deliveries'), []);
@@ -191,6 +204,7 @@ test('first stage timestamps persist, stale edits and deletions fail, deletion c
   assert.deepEqual(edits.map(r => r.status).sort(), [200, 409]);
   let lead = edits.find(r => r.status === 200).body.lead;
   assert.equal((await remove(initial)).status, 409);
+  assert.equal(edits.find(r => r.status === 200).body.lead.websiteSource, 'unknown');
   assert.equal((await request('DELETE', path, { headers })).status, 400);
   let qualifiedAt, scheduledAt;
   for (const stage of ['qualified', 'scheduled', 'proposal', 'agreed', 'closed', 'qualified', 'scheduled']) {

@@ -146,7 +146,15 @@ test('local links, page fragments, scripts, images, downloads and CSS resources 
     }
     for (const [path, { tags, scripts }] of pages) {
         for (const tag of [...tags, ...scripts]) {
-            for (const key of ['href', 'src', 'poster', 'data-src', 'action']) if (key in tag) check(path, tag[key]);
+            for (const key of ['href', 'src', 'poster', 'data-src']) if (key in tag) check(path, tag[key]);
+            if (tag.action === '/api/support/partnerships') {
+                assert.equal(tag.tag, 'form');
+                assert.equal(tag.method, 'post');
+                assert.ok(JSON.parse(read('/vercel.json')).rewrites.some(rule =>
+                    rule.source === '/api/support/:endpoint*' && rule.destination === '/api/support?endpoint=:endpoint*'));
+                check(path, '/api/support.js');
+                assert.ok(read('/api/_lib/service.js').includes("path === '/partnerships'"));
+            } else if ('action' in tag) check(path, tag.action);
             if (['og:image', 'twitter:image'].includes(tag.property || tag.name)) check(path, tag.content);
             for (const key of ['srcset', 'data-srcset', 'imagesrcset']) {
                 if (!tag[key]) continue;
@@ -199,4 +207,17 @@ test('the software directory matches the published catalogue and keeps the demo 
     const controls = tags.filter(t => t['aria-pressed']);
     assert.equal(controls.length, screens.length);
     assert.equal(controls.filter(t => t['aria-pressed'] === 'true').length, 1);
+});
+
+test('film partnerships use a private form, direct contacts and a separate studio services path', () => {
+    const { tags, scripts } = pages.get('/film-making/partnerships/');
+    const form = tags.find(t => t.tag === 'form');
+    assert.equal(form.method, 'post');
+    assert.equal(form.action, '/api/support/partnerships');
+    assert.ok(!scripts.some(t => t.src?.includes('visit-alerts')));
+    const links = tags.filter(t => t.tag === 'a').map(t => t.href);
+    assert.ok(links.includes('https://www.achuvijayan.com/film-partnerships/'));
+    assert.ok(links.includes('/contact/?type=film'));
+    assert.ok(links.includes('tel:+919447127173'));
+    assert.ok(links.some(link => link.startsWith('https://wa.me/919447127173?text=')));
 });

@@ -3,14 +3,14 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.renderlogic.in/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image>
       <image:loc>https://www.renderlogic.in/assets/og-banner.png</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.renderlogic.in/about/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.renderlogic.in/blog/</loc>
@@ -60,7 +60,7 @@
   </url>
   <url>
     <loc>https://www.renderlogic.in/contact/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.renderlogic.in/film-making/</loc>
@@ -89,6 +89,10 @@
     <image:image>
       <image:loc>https://www.renderlogic.in/assets/homepage/charles-enterprises.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/film-making/partnerships/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.renderlogic.in/film-making/vichithram/</loc>
