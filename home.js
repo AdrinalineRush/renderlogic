@@ -29,6 +29,51 @@
         }
     });
 
+    const time = home.querySelector('#studio-time');
+    const clock = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const updateClock = () => {
+        const now = new Date();
+        time.dateTime = now.toISOString();
+        time.textContent = clock.format(now) + ' IST';
+    };
+    const play = home.querySelector('.sequence-play');
+    const range = home.querySelector('#film-range');
+    const counter = home.querySelector('.counter b');
+    let timer, clockTimer;
+    function playback(active) {
+        clearInterval(timer);
+        timer = null;
+        play.setAttribute('aria-pressed', String(active));
+        play.setAttribute('aria-label', active ? 'Pause film carousel' : 'Play film carousel');
+        credit.setAttribute('aria-live', active ? 'off' : 'polite');
+        if (active) preparePosters();
+        if (active) timer = setInterval(() => moveTo(selected + 1), 4800);
+    }
+    play.addEventListener('click', () => playback(!timer));
+    range.addEventListener('input', () => {
+        playback(false);
+        moveTo(selected + relativeSlot(Number(range.value) - 1, selected));
+    });
+    range.addEventListener('change', () => window.rlTrack?.('film_select', { film: posters[wrap(selected)].dataset.film }));
+    const visibility = () => {
+        clearInterval(clockTimer);
+        if (document.hidden || !home.classList.contains('active')) return playback(false);
+        updateClock();
+        if (!reducedMotion.matches) clockTimer = setInterval(updateClock, 1000);
+    };
+    visibility();
+    document.addEventListener('visibilitychange', visibility);
+    new MutationObserver(visibility).observe(home, { attributes: true, attributeFilter: ['class'] });
+    reducedMotion.addEventListener('change', () => { playback(false); visibility(); });
+    const bars = home.querySelectorAll('.reel-bars button');
+    const reelNote = home.querySelector('.reel-note');
+    bars.forEach((button, index) => button.addEventListener('click', () => {
+        bars.forEach(bar => bar.setAttribute('aria-pressed', String(bar === button)));
+        reelNote.querySelector('b').textContent = 'Reel ' + (index + 1);
+        reelNote.querySelector('span').textContent = button.dataset.work;
+        window.rlTrack?.('reel_select', { reel: index + 1 });
+    }));
+
     const count = posters.length;
     let selected = 0;
     let position = 0;
@@ -52,7 +97,7 @@
             const distance = Math.abs(slot);
             const opacity = Math.min(1, Math.max(0, (2.85 - distance) / .75));
             const drop = 1.1 * distance + .74 * distance * distance;
-            const angle = -3 + 10.5 * slot;
+            const angle = -2 + 10 * slot;
             const scale = 1 - .049 * distance;
 
             poster.style.zIndex = String(Math.round(1000 - distance * 300));
@@ -68,16 +113,34 @@
         const current = posters[wrap(selected)];
         title.textContent = current.querySelector('img').alt;
         role.textContent = `${current.dataset.year} / ${current.dataset.role}`;
+        range.value = wrap(selected) + 1;
+        range.setAttribute('aria-valuetext', title.textContent + ', ' + range.value + ' of ' + count);
+        range.parentElement.style.setProperty('--progress', (wrap(selected) / (count - 1)) * 100 + '%');
+        counter.textContent = range.value.padStart(2, '0');
+        home.style.setProperty('--scene', current.dataset.tone);
         posters.forEach((poster, index) => {
             const active = poster === current;
-            poster.inert = Math.abs(relativeSlot(index, selected)) > 2;
+            const nearby = Math.abs(relativeSlot(index, selected)) <= 2;
+            poster.inert = !nearby;
+            poster.tabIndex = active ? 0 : -1;
             poster.setAttribute('aria-pressed', String(active));
             const action = active ? 'Open' : 'Show';
             poster.setAttribute('aria-label', action + ' ' + poster.querySelector('img').alt);
         });
     }
 
+    // Defer the seven offstage posters until the first interaction, including a drag.
+    function preparePosters() {
+        for (const image of fan.querySelectorAll('img[data-src]')) {
+            image.classList.add('loading');
+            image.addEventListener('load', () => image.classList.remove('loading'), { once: true });
+            image.src = image.dataset.src;
+            delete image.dataset.src;
+        }
+    }
+
     function moveTo(target) {
+        preparePosters();
         cancelAnimationFrame(frame);
         const start = position;
         const distance = target - start;
@@ -93,7 +156,7 @@
             }
         }
 
-        if (reducedMotion.matches || Math.abs(distance) < .001) {
+        if (reducedMotion.matches || Math.abs(distance) > 2 || Math.abs(distance) < .001) {
             position = selected;
             paint();
             return;
@@ -112,11 +175,22 @@
 
     function showFilm() {
         const current = posters[wrap(selected)];
-        const source = document.getElementById('credit-' + current.dataset.film);
-        dialog.querySelector('img').src = source.querySelector('img').src;
+        playback(false);
+        const link = dialog.querySelector('a');
+        const id = current.dataset.film;
+        const routes = {
+            vichithram: ['/film-making/vichithram/', 'Inside Vichithram'],
+            aaram: ['/film-making/aaram/', 'See the VFX breakdown'],
+            aattam: ['/blog/pacing-and-rhythm-ensemble-film-editing/', 'Read the editing essay']
+        };
+        const [href, label] = routes[id] || ['/film-making/', 'All film work'];
+        link.href = href;
+        link.textContent = label + ' ↗';
+        dialog.querySelector('img').src = current.querySelector('img').src;
         dialog.querySelector('h2').textContent = title.textContent;
         dialog.querySelector('.film-role').textContent = role.textContent;
-        dialog.querySelector('p').textContent = source.querySelector('.portfolio-desc').textContent;
+        dialog.querySelector('p').textContent = current.dataset.synopsis;
+        window.rlTrack?.('film_view', { film: id });
         dialog.showModal();
         dialog.scrollTop = 0;
     }
@@ -134,24 +208,32 @@
     posters.forEach((poster, index) => {
         poster.addEventListener('click', event => {
             if (dragged && event.detail) return;
+            playback(false);
             const distance = relativeSlot(index, selected);
             if (distance === 0) showFilm();
             else moveTo(selected + distance);
         });
     });
     home.querySelectorAll('[data-step]').forEach(button => {
-        button.addEventListener('click', () => moveTo(selected + Number(button.dataset.step)));
+        button.addEventListener('click', () => {
+            playback(false);
+            moveTo(selected + Number(button.dataset.step));
+        });
     });
     document.addEventListener('keydown', event => {
         if (!home.classList.contains('active') || dialog.open || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.target === range || event.target.closest('input, textarea, select')) return;
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
+        playback(false);
         moveTo(selected + (event.key === 'ArrowRight' ? 1 : -1));
         if (fan.contains(event.target)) posters[wrap(selected)].focus({ preventScroll: true });
     });
 
     fan.addEventListener('pointerdown', event => {
         if (!event.isPrimary || event.button !== 0) return;
+        playback(false);
+        preparePosters();
         dragged = false;
         drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     });
@@ -193,7 +275,7 @@
 
     const layout = new ResizeObserver(() => {
         if (!fan.offsetHeight) return;
-        spacing = Math.min(fan.offsetWidth * .132, fan.offsetHeight * .31);
+        spacing = Math.min(fan.offsetWidth * .143, fan.offsetHeight * .266);
         paint();
     });
     updateCredit();

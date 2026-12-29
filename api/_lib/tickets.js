@@ -34,7 +34,8 @@ function validate(b) {
   const { category, product = '' } = b;
   if (!['support', 'demo', 'film', 'vfx', 'development', 'general'].includes(category))
     fail(400, 'Select a request type.');
-  if (['support', 'demo'].includes(category) ? !products.includes(product) : product !== '')
+  const required = ['support', 'demo'].includes(category);
+  if (product === '' ? required : (!required && category !== 'general') || !products.includes(product))
     fail(400, 'Check the product selection.');
   return {
     name,

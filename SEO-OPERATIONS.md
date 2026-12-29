@@ -1,80 +1,47 @@
-# RenderLogic SEO and visibility operations
+# RenderLogic search and audience measurement
 
-The site code now provides canonical topic pages, structured data, descriptive metadata, crawlable internal links, an XML sitemap, image dimensions and alt text, analytics events, and a real 404 page. Search visibility still depends on deployment, indexing, content quality, reputation, and ongoing measurement.
+## Release checks
 
-## 1. Deploy and verify the production host
+Run `node --test` in this checkout. Public templates must have a unique title, description, single primary heading, valid structured data, internal links, a self-referencing canonical URL, and one deferred analytics script. Add an accurate date of the last significant edit to each entry in [the sitemap](https://www.renderlogic.in/sitemap.xml). Use the www host. Keep redirects, admin pages and API endpoints out of the sitemap.
 
-- Keep `https://www.renderlogic.in/` as the only preferred host.
-- Preserve the existing permanent redirect from `https://renderlogic.in/` to `https://www.renderlogic.in/` and confirm it returns HTTP `301` or `308`, not `200` on both hosts.
-- Make sure every URL in `sitemap.xml` returns HTTP `200` with its matching canonical tag.
-- Make sure missing URLs return a real HTTP `404` and render `404.html`; do not rewrite every unknown path to the home page.
-- Keep HTTPS enabled and redirect HTTP requests to HTTPS.
-- Configure long-lived caching for versioned or stable images, CSS, and JavaScript while keeping HTML and `sitemap.xml` revalidatable.
+After deployment, check the canonical pages for HTTP 200 and the retired Parayu URL for a permanent redirect to HeyLipi. Confirm missing URLs return 404. Check a film enquiry, a product enquiry, a support request and a demo request using the in-memory mail and database fixture before release. Keep live customer data out of test reports.
 
-## 2. Google Search Console
+## Measurement
 
-1. Verify a Domain property for `renderlogic.in` so both host variants are covered.
-2. Submit `https://www.renderlogic.in/sitemap.xml` in the Sitemaps report.
-3. Inspect the home page and each new canonical page with URL Inspection after deployment.
-4. Request indexing for the core pages first: home, Film Making, Software Lab, Parayu, About, Blog, and Contact.
-5. Review Pages, Core Web Vitals, HTTPS, structured-data enhancements, and manual actions weekly for the first month.
-6. Compare the submitted sitemap URL count with indexed canonical URLs; investigate redirects, soft 404s, duplicates, and “crawled—currently not indexed” pages.
+The public site uses GA4 stream `G-XNH281S53R`, Vercel Web Analytics and the local copy of web-vitals 6.2.3. Filter reports to www.renderlogic.in. The public archive is a separate, network-restricted demo. Measure the clicks into it and completed demo requests. Its workspace stays free of third-party analytics. Traffic privacy controls, Do Not Track and Global Privacy Control suppress the public analytics scripts. Admin and API traffic is excluded.
 
-Google treats a sitemap as a discovery hint rather than an indexing guarantee. It recommends absolute canonical URLs and accurate `lastmod` values, and ignores `priority` and `changefreq`: [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+| Event | What it measures |
+| --- | --- |
+| generate_lead | Confirmed demo, film, VFX or development request |
+| general_inquiry, product_inquiry | General question, with or without a selected product |
+| support_ticket | Confirmed software support request |
+| contact_click | Phone or email link opened |
+| download_click | Download link clicked. Completion and installation are unknown |
+| demo_open | Click into the Aaram archive or ShotOps walkthrough |
+| film_view, film_select, reel_select | Film details opened, timeline selection committed, reel breakdown selected |
+| cta_click, outbound_click | Named action or destination domain |
+| web_vital | LCP, INP or CLS with a value and rating |
 
-## 3. Google Analytics 4
+Use the confirmed event as the outcome, even when an earlier click event is present. In Analytics, verify events in Realtime or DebugView for this stream. Use event-scoped dimensions for inquiry_type, product, cta_name, demo, metric_name and metric_rating. Treat metric_value as a number. Do not register ticket IDs, email, names or free text. The older Telegram digest is manually disabled and has a legacy path list. It is unsuitable as a traffic baseline.
 
-The site records the existing GA4 property `G-XNH281S53R` and adds these useful events:
+## First 90 days
 
-- `view_section` for home-page SPA sections
-- `generate_lead` when an email inquiry is prepared
-- `contact_click` for email and phone intent
-- `contact_copy` when the address is copied
-- `outbound_click` for external destinations
-- `cta_click` for important landing-page calls to action
+1. In [Search Console](https://search.google.com/search-console/), check the domain property and sitemap. Use URL Inspection on the new studio, tutorial and product pages. Compare discovery, indexing and the selected canonical URL. Record daily impressions, clicks, click-through rate and position by page, search term, device and country.
+2. Use the first 28 complete days of consistent measurement as the baseline. Split brand terms from generic queries, including variants of RenderLogic, Achu Vijayan and the product names. Keep the same filters in future reports. Exclude staff and tests. Compare the last 28 complete days at day 90 with the baseline, annotating releases, holidays and campaigns.
+3. Review film and demo enquiries separately. Count sessions with a relevant confirmed request divided by eligible sessions on the corresponding landing pages. Report raw counts as well as rates. Review commercial relevance privately in the inbox. A support ticket or an unqualified click does not indicate a sale.
+4. Review mobile performance at the 75th percentile by page type. Investigate slow hero media, layout shifts or slow interactions. Use Search Console field reports where available. A local Lighthouse run is a diagnostic.
+5. Treat 25% more non-brand clicks and 20% relative improvement in qualified enquiry rates as evaluation targets. When volumes are small, extend the observation window before drawing conclusions.
 
-In GA4, open **Admin → Data Streams → Web → Enhanced measurement → Page views** and enable page changes based on browser history. Then use DebugView to verify each home-page tab produces one page view—not zero and not two. Google recommends browser-history measurement for SPAs: [GA4 SPA measurement](https://developers.google.com/analytics/devguides/collection/ga4/single-page-applications).
+## Distribution queue
 
-Create conversions/key events for qualified `generate_lead` activity only after verifying the mail-client workflow. Do not count every navigation click as a lead.
+Use approved public footage and credits only. Keep each campaign focused on one task. Pick the source for the actual publisher and use lower-case slugs for campaign parameters.
 
-## 4. Bing and other search surfaces
+| Audience | Suggested piece | Landing page |
+| --- | --- | --- |
+| Producers and VFX supervisors | Follow three phone inserts through 170 frames of Aaram | [Production story](https://www.renderlogic.in/film-making/aaram/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=aaram_breakdown) |
+| Resolve editors | Check a vertical caption against the Reels and Shorts controls | [Calculator](https://www.renderlogic.in/blog/davinci-resolve-safe-zones/?utm_source=youtube&utm_medium=organic_social&utm_campaign=resolve_safe_zones) |
+| Directors and editors | How the timing of a reaction changes suspense | [Vichithram](https://www.renderlogic.in/film-making/vichithram/?utm_source=instagram&utm_medium=organic_social&utm_campaign=vichithram_edit) |
 
-- Add the domain to Bing Webmaster Tools and import the verified Google Search Console property when convenient.
-- Submit the same canonical sitemap URL.
-- Confirm that Bing sees the permanent host redirect and the same canonical URLs as Google.
-- Keep RenderLogic's name, legal name, location, website, email, phone, and social-profile links consistent across owned profiles.
+Use the same canonical story links in approved credits, interviews and collaborator profiles where relevant. Check referral sessions and qualified enquiries before expanding distribution. Never apply campaign tags to internal navigation.
 
-## 5. Local and entity visibility
-
-- If RenderLogic is eligible for a Google Business Profile, use the accurate customer-facing address or service area and the same name, phone, site, and category everywhere. Do not create a location that customers cannot actually visit.
-- Link the RenderLogic site from Achu Vijayan's owned LinkedIn and Instagram profiles, and link those profiles back to the About page.
-- Add the canonical Film Making or About URL to accurate film-credit, festival, guild, production-company, interview, and press profiles that RenderLogic or Achu controls.
-- Cross-link `heylipi.com` and the RenderLogic software lab page with descriptive anchor text.
-
-## 6. Content program
-
-Publish only material with first-hand experience or clear subject expertise. A practical cadence is one substantial page or article every two to four weeks.
-
-High-value future topics:
-
-- individual film case studies with verified role, production context, and original stills or behind-the-scenes material
-- a dedicated DaVinci Resolve color-grading service page with workflow, deliverables, and an approved reel
-- AI filmmaking campaign case studies with client permission and measurable production outcomes
-- Lipi platform-specific setup, troubleshooting, privacy, and comparison pages
-- RenderMagic Director product documentation once the feature set and availability are public
-
-Every new indexable page should have one clear search intent, unique title and description, useful original text, internal links, a self-referencing canonical, accurate structured data, and an entry in `sitemap.xml` with a truthful `lastmod`.
-
-## 7. Monthly measurement
-
-Track outcomes, not just impressions:
-
-- non-branded clicks and queries by landing page
-- indexed canonical pages versus submitted sitemap pages
-- click-through rate for pages with stable rankings
-- film, software, and Lipi inquiries by landing page
-- branded searches for RenderLogic, Achu Vijayan, and Lipi
-- referring domains from relevant film, technology, press, guild, and partner sites
-- Core Web Vitals and mobile usability
-
-SEO cannot guarantee first position or immediate indexing. Google's own starter guide emphasizes people-first content, crawlable links, descriptive URLs, unique titles, useful snippets, and ongoing iteration: [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide).
+[Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [Search performance metrics](https://support.google.com/webmasters/answer/7576553?hl=en) · [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals)

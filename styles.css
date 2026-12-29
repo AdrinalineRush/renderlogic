@@ -1,3 +1,8 @@
+/* Self-hosted Latin subsets. See assets/fonts for individual OFL licences. */
+@font-face { font-family: Inter; font-weight: 100 900; font-display: swap; src: url('/assets/fonts/inter.woff2') format('woff2'); }
+@font-face { font-family: Outfit; font-weight: 100 900; font-display: swap; src: url('/assets/fonts/outfit.woff2') format('woff2'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url('/assets/fonts/barlow-condensed.woff2') format('woff2'); }
+
 /* ==========================================================================
    RenderLogic Premium SPA Stylesheet
    Theme: Cinema Meets Code (Dark Cinematic Obsidian, Cyan/Purple Neon Accents)

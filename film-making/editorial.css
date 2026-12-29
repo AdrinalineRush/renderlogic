@@ -44,3 +44,57 @@ html:not(.dark) body.films-editorial .seo-media-card.glass-card{background:trans
 .ai-film-work,.ai-film-portrait{grid-column:auto;grid-row:auto;margin-top:0}
 .ai-film-portrait{max-width:255px}
 }
+
+.films-editorial :is(.film-link, .seo-table a) {
+    color: var(--rl-lime);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.films-editorial :is(.film-link, .seo-table a):hover { color: var(--rl-paper); }
+.films-editorial :is(.seo-media-copy, .seo-card) .film-link {
+    display: inline-block;
+    padding-block: .55rem;
+    font-size: .9rem;
+    font-weight: 600;
+}
+.films-editorial .seo-actions .film-link {
+    align-self: center;
+    padding: .5rem;
+}
+.films-editorial section[id] { scroll-margin-top: 5rem; }
+.films-editorial .film-story p { max-width: 72ch; }
+.films-editorial .film-story h2 { max-width: 24ch; }
+
+.film-reels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+}
+.film-reels dl { margin: 0; }
+.film-reels dl div {
+    display: grid;
+    grid-template-columns: 7ch 1fr 3ch;
+    align-items: center;
+    gap: 1rem;
+    padding-block: .45rem;
+    font: 600 .84rem/1.6 var(--font-mono), monospace;
+}
+.film-reels dt { color: var(--rl-muted); }
+.film-reels dd { margin: 0; text-align: end; }
+.film-reels dl div::before {
+    content: "";
+    grid-area: 1 / 2;
+    height: .36rem;
+    border-radius: .15rem;
+    background: linear-gradient(to right, var(--rl-lime) calc(var(--shots) / 48 * 100%), var(--rl-rule) 0);
+}
+@media (max-width: 760px) {
+    .film-reels { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep the existing role colours legible against the light poster grid. */
+html:not(.dark) .films-editorial .role-badge.editor { color: #6238ba; }
+html:not(.dark) .films-editorial .role-badge.vfx { color: #075986; }
+html:not(.dark) .films-editorial .role-badge.producer { color: #05645a; }
+html:not(.dark) .films-editorial .role-badge.director { color: #9e2846; }

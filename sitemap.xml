@@ -3,106 +3,161 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.renderlogic.in/</loc>
-    <lastmod>2026-08-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://www.renderlogic.in/assets/og-banner.png</image:loc>
-      <image:title>RenderLogic film post-production and offline AI software</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/film-making/</loc>
-    <lastmod>2026-08-13</lastmod>
-    <image:image>
-      <image:loc>https://www.renderlogic.in/assets/vichithram.jpg</image:loc>
-      <image:title>Vichithram film poster — directed and edited by Achu Vijayan</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/software-lab/</loc>
-    <lastmod>2026-08-13</lastmod>
-    <image:image>
-      <image:loc>https://www.renderlogic.in/assets/home.png</image:loc>
-      <image:title>Lipi offline AI voice intelligence dashboard</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/parayu/</loc>
-    <lastmod>2026-10-14</lastmod>
-    <image:image>
-      <image:loc>https://www.renderlogic.in/assets/home.png</image:loc>
-      <image:title>Lipi offline AI voice intelligence dashboard</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://www.renderlogic.in/about/</loc>
-    <lastmod>2026-08-13</lastmod>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/contact/</loc>
-    <lastmod>2026-08-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://www.renderlogic.in/blog/</loc>
-    <lastmod>2026-08-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://www.renderlogic.in/blog/pacing-and-rhythm-ensemble-film-editing/</loc>
-    <lastmod>2026-08-13</lastmod>
+    <loc>https://www.renderlogic.in/blog/an-invitation-to-build-with-renderlogic/</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
-      <image:loc>https://www.renderlogic.in/assets/aattam.jpg</image:loc>
-      <image:title>Aattam Malayalam ensemble drama film poster</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/blog/local-ai-dictation-privacy/</loc>
-    <lastmod>2026-08-13</lastmod>
-    <image:image>
-      <image:loc>https://www.renderlogic.in/assets/home.png</image:loc>
-      <image:title>Parayu local AI dictation dashboard</image:title>
+      <image:loc>https://www.renderlogic.in/software-lab/rl-shotops/saltglass/overview.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.renderlogic.in/blog/color-grading-psychological-thrillers/</loc>
-    <lastmod>2026-08-13</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://www.renderlogic.in/assets/vichithram.jpg</image:loc>
-      <image:title>Vichithram Malayalam mystery thriller film poster</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/blog/davinci-resolve-safe-zones/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/software-previews/rl-guides-workflow.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/blog/local-ai-dictation-privacy/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/home.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/blog/pacing-and-rhythm-ensemble-film-editing/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/aattam.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/blog/when-the-cut-changes/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/software-lab/rl-shotops/saltglass/shot-list.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/contact/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/film-making/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/homepage/vichithram.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/film-making/aaram/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/homepage/aaram.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/film-making/colour-grading-vfx/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/homepage/boom-bang.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/film-making/editing/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/homepage/charles-enterprises.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/film-making/vichithram/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/homepage/vichithram.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/software-lab/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/software-previews/shotops-12-shot-list.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/software-lab/rl-color-grade/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/software-previews/rl-color-grade-app.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/software-lab/rl-guides/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/software-previews/rl-guides-workflow.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/software-lab/rl-records/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/homepage/kerala-shoot.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/software-lab/rl-shotops/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/software-lab/rl-shotops/saltglass/grid.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/software-lab/rl-shotops/experience/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/software-previews/shotops-12-shot-list.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/software-lab/rl-studio-ai/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/software-previews/rl-studio-ai-app.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.renderlogic.in/software-lab/rl-unmix/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/software-previews/rl-unmix-aaram-trailer-mixer.png</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://www.renderlogic.in/software-lab/rl-upscale/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/software-lab/rl-unmix/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/software-lab/rl-records/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/software-lab/rl-color-grade/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/software-lab/rl-shotops/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/blog/when-the-cut-changes/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/blog/an-invitation-to-build-with-renderlogic/</loc>
-    <lastmod>2026-12-15</lastmod>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/software-lab/rl-guides/</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://www.renderlogic.in/software-lab/rl-studio-ai/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <image:image>
+      <image:loc>https://www.renderlogic.in/assets/software-previews/rl-upscale-mac.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

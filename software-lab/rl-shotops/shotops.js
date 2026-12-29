@@ -1,5 +1,6 @@
 const preview = document.querySelector('.product-preview');
 const previewImage = preview.querySelector('img');
+const gridSources = previewImage.srcset;
 const enlarge = document.querySelector('.enlarge');
 const views = document.querySelectorAll('.switcher a');
 const viewName = document.querySelector('#view-name');
@@ -12,6 +13,8 @@ views.forEach((view) => {
     if (view.hasAttribute('aria-current')) return;
     views.forEach((other) => other.removeAttribute('aria-current'));
     view.setAttribute('aria-current', 'true');
+    // Switch responsive previews together while the lightbox always opens the original.
+    previewImage.srcset = view.dataset.srcset || gridSources;
     preview.href = enlarge.href = previewImage.src = view.href;
     previewImage.alt = view.dataset.alt;
     const title = view.textContent.trim();

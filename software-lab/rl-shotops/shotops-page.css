@@ -90,7 +90,7 @@ main p strong { color:var(--ink); font-weight:550; font-variant-numeric:tabular-
     position:absolute; pointer-events:none; z-index:-1; inset:-2px 0 -280px;
     background:linear-gradient(180deg,transparent 57%,var(--paper) 100%),
       radial-gradient(ellipse 36% 49% at 50% 39%,rgba(1,8,12,.66),rgba(1,6,12,.35) 72%,transparent),
-      url("saltglass/coast.webp") calc(10.3% - 4vw) 58% / cover no-repeat #041015;
+      var(--backplate-image, url("saltglass/coast.webp")) calc(10.3% - 4vw) 58% / cover no-repeat #041015;
 }
 .wordmark { display:block; margin:0 auto; width:clamp(330px,27vw,440px); max-width:94%; height:auto }
 .masthead h1 span { display:block; font-size:clamp(.76rem,.98vw,1rem); letter-spacing:.21em; color:#eef3f7; font-weight:550; text-transform:uppercase; margin:6px 0 0 .21em; line-height:1.4 }
@@ -175,6 +175,8 @@ main p strong { color:var(--ink); font-weight:550; font-variant-numeric:tabular-
 .poster img { width:100%; height:auto; display:block; box-shadow:0 24px 66px #0e0505aa; border-radius:4px }
 .case .kicker { color:#f6c4a8 }
 .case .kicker span::after { display:none }
+.case .story-link { text-decoration:underline; text-underline-offset:.22em }
+.case .story-link:hover { color:var(--signal) }
 .watch { font-size:.83rem; color:var(--quiet); font-weight:500; margin-top:.35rem }
 .studio { padding-block:var(--space) }
 .studio h2 { font-size:clamp(2.28rem,3.5vw,3.55rem) }
@@ -259,13 +261,14 @@ html:has(dialog[open]) { overflow:hidden }
     .primary,.outline,.text-link { font-size:.9rem }
 }
 @media(max-width:600px) {
+    .backplate { --backplate-image:url("saltglass/coast-1200.webp") }
     .wrap,.container { width:calc(100% - 40px) }
     main { padding-top:70px }
     .masthead { padding:32px 14px 134px }
     .wordmark { width:min(78vw,315px) }
     .masthead h1 span { font-size:clamp(.61rem,2.65vw,.72rem); letter-spacing:.17em; margin-top:3px }
     .masthead p { font-size:clamp(1.04rem,4.52vw,1.26rem); max-width:32ch; margin-top:19px }
-    .backplate { bottom:-98px; background-position:center,center,4% bottom; background-size:auto,auto,auto 77%; background-repeat:no-repeat; background-image:linear-gradient(180deg,#031116 23%,transparent 41%,transparent 67%,var(--paper) 100%),linear-gradient(#01080c99 22%,transparent 69%),url("saltglass/coast.webp") }
+    .backplate { bottom:-98px; background-position:center,center,4% bottom; background-size:auto,auto,auto 77%; background-repeat:no-repeat; background-image:linear-gradient(180deg,#031116 23%,transparent 41%,transparent 67%,var(--paper) 100%),linear-gradient(#01080c99 22%,transparent 69%),var(--backplate-image) }
     .actions { gap:9px; margin-top:22px }
     .primary,.outline { min-height:45px; font-size:.85rem; padding:0 13px; gap:7px }
     .actions .icon { width:16px; height:16px }

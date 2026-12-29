@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
     <meta name="color-scheme" content="light dark">
     
     <!-- SEO Meta Tags -->
-    <meta name="description" content="RenderLogic is Achu Vijayan’s Kerala film post-production and software studio. Explore RL ShotOps, RL Studio AI, HeyLipi and RL Guides.">
+    <meta name="description" content="Explore film editing, colour grading and VFX from Achu Vijayan’s studio in Kerala. See the films, try ShotOps and download RL Guides for DaVinci Resolve.">
     <meta name="author" content="RenderLogic Media &amp; Technologies Private Limited">
     <meta name="application-name" content="RenderLogic">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -27,7 +27,7 @@
     <meta property="og:image:secure_url" content="https://www.renderlogic.in/assets/og-banner.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="RenderLogic — cinematic craft meets software logic">
+    <meta property="og:image:alt" content="RenderLogic film studio and software lab">
     <meta property="og:site_name" content="RenderLogic">
     <meta property="og:locale" content="en_IN">
 
@@ -36,16 +36,7 @@
     <meta name="twitter:title" content="RenderLogic | Film Post-Production &amp; Creative Software">
     <meta name="twitter:description" content="Film editing, colour grading, VFX and AI filmmaking, plus RenderLogic’s post-production software: RL ShotOps, RL Studio AI, HeyLipi and RL Guides.">
     <meta name="twitter:image" content="https://www.renderlogic.in/assets/og-banner.png">
-    <meta name="twitter:image:alt" content="RenderLogic — cinematic craft meets software logic">
-
-    <!-- Google Analytics (GA4) — property "achuvijayaneditor" -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XNH281S53R"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XNH281S53R');
-    </script>
+    <meta name="twitter:image:alt" content="RenderLogic film studio and software lab">
 
     <!-- Structured data (JSON-LD): Organization + founder + website -->
     <script type="application/ld+json">
@@ -166,7 +157,7 @@
           "@type": "WebPage",
           "@id": "https://www.renderlogic.in/#webpage",
           "url": "https://www.renderlogic.in/",
-          "name": "RenderLogic: Film Post-Production & Offline AI Software",
+          "name": "RenderLogic | Film Post-Production & Creative Software",
           "description": "Film editing, colour grading, VFX and AI filmmaking, plus RenderLogic’s post-production software: RL ShotOps, RL Studio AI, HeyLipi and RL Guides.",
           "inLanguage": "en-IN",
           "isPartOf": {
@@ -187,44 +178,24 @@
     }
     </script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
-    
-    <!-- Theme init (runs before paint to avoid a flash of the wrong theme) -->
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('rl-theme');
-          if (stored === 'dark') {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
-
-    <!-- Style Sheet -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&amp;family=DM+Sans:wght@400;500;600;650;750&amp;display=swap">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/home.css">
-    <link rel="stylesheet" href="/software-lab/product-pages.css">
-    <link rel="stylesheet" href="/software-lab/software-explorer.css">
-    <link rel="stylesheet" href="/support-form.css">
-    <script src="/support-form.js" defer></script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="/visit-alerts.js"></script>
+    <noscript><style>
+        .transport, .film-controls, .reel-browser, .cinema-menu { display: none; }
+        .film-fan { pointer-events: none; }
+        .case-strip { grid-template-columns: 1fr; }
+        .cinema-header { flex-wrap: wrap; }
+        #cinema-nav { position: static; display: flex; flex-wrap: wrap; padding: 0; gap: 16px; width: auto; background: transparent; border: 0; box-shadow: none; }
+    </style></noscript>
+    <script defer src="/analytics.js"></script>
+    <script defer src="/visit-alerts.js" data-report></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Floating Background Radial Glows -->
-    <div class="bg-glow-container">
-        <div class="glow-spot-1" id="radial-glow-cyan"></div>
-        <div class="glow-spot-2" id="radial-glow-purple"></div>
-    </div>
-
-    <!-- Header Navigation acting as Tab Triggers -->
+    <!-- Resource navigation -->
     <header class="header" id="main-header">
         <div class="container nav-container">
             <a href="/" class="logo" id="header-logo" aria-label="RenderLogic home" data-tab-target="tab-home">
@@ -277,7 +248,7 @@
                     <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                     <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                 </button>
-                <a href="/contact/" class="btn btn-nav">Get In Touch</a>
+                <a href="/contact/?type=general" class="btn btn-nav">Get In Touch</a>
             </nav>
         </div>
     </header>
@@ -292,72 +263,82 @@
                     </a>
                     <button class="cinema-menu" type="button" aria-controls="cinema-nav" aria-expanded="false">Menu</button>
                     <nav id="cinema-nav" aria-label="Primary navigation">
-                        <a href="/film-making/">Films</a>
-                        <a href="/software-lab/">Software</a>
+                        <a href="/film-making/">Film work</a>
+                        <a href="/software-lab/">Software Lab</a>
                         <a href="/about/">Studio</a>
                         <a href="/blog/">Journal</a>
                     </nav>
-                    <a class="cinema-contact" href="/contact/">Get in touch <span aria-hidden="true">↗</span></a>
+                    <a class="cinema-contact" href="/contact/?type=general" data-cta="home_contact">Get in touch <span aria-hidden="true">↗</span></a>
                 </header>
 
-                <div class="cinema-intro">
-                    <h1 id="home-heading">Where Cinematic Craft<br>Meets Software Logic.</h1>
-                    <div class="cinema-actions">
-                        <a href="/film-making/">Explore films <span aria-hidden="true">↗</span></a>
-                        <a href="/software-lab/">Software lab</a>
+                <div class="screen">
+                    <div class="cinema-intro">
+                        <p class="slate"><i aria-hidden="true"></i> Kerala, India <span aria-hidden="true"></span> <time id="studio-time">IST</time></p>
+                        <h1 id="home-heading">We make films<br>and the tools<br><em>behind them.</em></h1>
+                        <p class="studio-note">Film editing, colour grading and VFX. Independent software built in the edit suite.</p>
+                        <div class="cinema-actions">
+                            <a href="/film-making/" data-cta="home_films">Explore films <span aria-hidden="true">↗</span></a>
+                            <a href="/software-lab/" data-cta="home_lab">Software Lab <span aria-hidden="true">↗</span></a>
+                        </div>
                     </div>
+
+                    <section class="film-showcase" aria-label="Selected films" aria-roledescription="carousel">
+                        <div class="film-fan">
+                            <button type="button" data-tone="#36594b" data-synopsis="Achu Vijayan directed and edited this Malayalam mystery. A family returns to an ancestral home, where a sound or a glance can change the meaning of an earlier scene." data-film="vichithram" data-year="2022" data-role="Direction &amp; editing">
+                                <img src="/assets/homepage/vichithram.webp" alt="Vichithram" width="576" height="1024" draggable="false" decoding="async" fetchpriority="high">
+                            </button>
+                            <button type="button" data-tone="#704a31" data-synopsis="Editing and visual effects for a Malayalam comedy drama about a son, his mother and a stolen idol." data-film="charles-enterprises" data-year="2023" data-role="Editing &amp; VFX">
+                                <img src="/assets/homepage/charles-enterprises.webp" alt="Charles Enterprises" width="768" height="1024" draggable="false" decoding="async">
+                            </button>
+                            <button type="button" data-tone="#4d4544" data-synopsis="The team tracked 188 visual effects shots across seven reels, including screen replacements, cleanups and fire effects. Explore the production inside RL ShotOps." data-film="aaram" data-year="2026" data-role="Visual effects">
+                                <img src="/assets/homepage/aaram.webp" alt="Aaram" width="458" height="669" draggable="false" decoding="async">
+                            </button>
+                            <button type="button" data-tone="#415a6e" data-synopsis="Achu Vijayan edited Uday Ananthan’s Malayalam feature starring Mammootty and Huma Qureshi." data-film="white" data-year="2016" data-role="Editing">
+                                <img data-src="/assets/homepage/white.webp" alt="White" width="768" height="1024" draggable="false" decoding="async">
+                            </button>
+                            <button type="button" data-tone="#583a33" data-synopsis="Editing and visual effects for a Telugu feature directed by HariPrasad, with cinematography by Arjun Balakrishnan." data-film="house-for-sale" data-year="2027" data-role="Editing &amp; VFX">
+                                <img data-src="/assets/homepage/house-for-sale.webp" alt="House For Sale" width="768" height="1024" draggable="false" decoding="async">
+                            </button>
+                            <button type="button" data-tone="#6f3922" data-synopsis="Action enhancement and digital compositing for Junaid Muhammed’s Malayalam action film." data-film="boom-bang" data-year="2026" data-role="Visual effects">
+                                <img data-src="/assets/homepage/boom-bang.webp" alt="Boom Bang" width="768" height="1024" draggable="false" decoding="async">
+                            </button>
+                            <button type="button" data-tone="#525438" data-synopsis="Editing and visual effects for Omar Lulu’s Malayalam romantic comedy set in a school." data-film="oru-adaar-love" data-year="2019" data-role="Editing &amp; VFX">
+                                <img data-src="/assets/homepage/oru-adaar-love.webp" alt="Oru Adaar Love" width="768" height="1024" draggable="false" decoding="async">
+                            </button>
+                            <button type="button" data-tone="#68402c" data-synopsis="Editorial assembly and visual effects for Arvind Sridhar’s Tamil comedy starring Bharath and Premgi Amaren." data-film="simba" data-year="2019" data-role="Editing &amp; VFX">
+                                <img data-src="/assets/homepage/simba.webp" alt="Simba" width="750" height="1024" draggable="false" decoding="async">
+                            </button>
+                            <button type="button" data-tone="#405260" data-synopsis="Achu Vijayan edited this Malayalam mystery directed by Arjun Prabhakaran and Gokul Ramakrishnan." data-film="32aam-adhyayam" data-year="2015" data-role="Editing">
+                                <img data-src="/assets/homepage/32aam-adhyayam.webp" alt="32aam Adhyayam 23am Vaakyam" width="682" height="1024" draggable="false" decoding="async">
+                            </button>
+                            <button type="button" data-tone="#53433b" data-synopsis="On-set spot editing for the Malayalam crime film that marked Dulquer Salmaan’s feature debut." data-film="second-show" data-year="2012" data-role="Spot editing">
+                                <img data-src="/assets/homepage/second-show.webp" alt="Second Show" width="258" height="387" draggable="false" decoding="async">
+                            </button>
+                            <button type="button" data-tone="#5c4533" data-synopsis="Achu Vijayan co-produced this Malayalam dark comedy starring Vineeth Sreenivasan." data-film="mukundan-unni" data-year="2022" data-role="Co-production">
+                                <img src="/assets/homepage/mukundan-unni.webp" alt="Mukundan Unni Associates" width="261" height="382" draggable="false" decoding="async">
+                            </button>
+                            <button type="button" data-tone="#62482b" data-synopsis="Achu Vijayan co-produced this ensemble drama. Read about cutting between speakers, listeners and silences in a crowded room." data-film="aattam" data-year="2024" data-role="Co-production">
+                                <img src="/assets/homepage/aattam.webp" alt="Aattam" width="702" height="1024" draggable="false" decoding="async">
+                            </button>
+                        </div>
+                        <div class="film-controls">
+                            <button type="button" aria-label="Previous film" data-step="-1">←</button>
+                            <div class="film-credit" aria-live="polite" aria-atomic="true">
+                                <button class="film-title" type="button" aria-haspopup="dialog">Vichithram</button>
+                                <span class="film-role">2022 / Direction &amp; editing</span>
+                            </div>
+                            <button type="button" aria-label="Next film" data-step="1">→</button>
+                        </div>
+                    </section>
                 </div>
 
-                <section class="film-showcase" aria-label="Selected films" aria-roledescription="carousel">
-                    <div class="film-fan">
-                        <button type="button" data-film="vichithram" data-year="2022" data-role="Direction &amp; editing">
-                            <img src="/assets/homepage/vichithram.webp" alt="Vichithram" width="576" height="1024" draggable="false">
-                        </button>
-                        <button type="button" data-film="charles-enterprises" data-year="2023" data-role="Editing &amp; VFX">
-                            <img src="/assets/homepage/charles-enterprises.webp" alt="Charles Enterprises" width="768" height="1024" draggable="false">
-                        </button>
-                        <button type="button" data-film="aaram" data-year="2026" data-role="Visual effects">
-                            <img src="/assets/homepage/aaram.webp" alt="Aaram" width="458" height="669" draggable="false">
-                        </button>
-                        <button type="button" data-film="white" data-year="2016" data-role="Editing">
-                            <img src="/assets/homepage/white.webp" alt="White" width="768" height="1024" draggable="false">
-                        </button>
-                        <button type="button" data-film="house-for-sale" data-year="2027" data-role="Editing &amp; VFX">
-                            <img src="/assets/homepage/house-for-sale.webp" alt="House For Sale" width="768" height="1024" draggable="false">
-                        </button>
-                        <button type="button" data-film="boom-bang" data-year="2026" data-role="Visual effects">
-                            <img src="/assets/homepage/boom-bang.webp" alt="Boom Bang" width="768" height="1024" draggable="false">
-                        </button>
-                        <button type="button" data-film="oru-adaar-love" data-year="2019" data-role="Editing &amp; VFX">
-                            <img src="/assets/homepage/oru-adaar-love.webp" alt="Oru Adaar Love" width="768" height="1024" draggable="false">
-                        </button>
-                        <button type="button" data-film="simba" data-year="2019" data-role="Editing &amp; VFX">
-                            <img src="/assets/homepage/simba.webp" alt="Simba" width="750" height="1024" draggable="false">
-                        </button>
-                        <button type="button" data-film="32aam-adhyayam" data-year="2015" data-role="Editing">
-                            <img src="/assets/homepage/32aam-adhyayam.webp" alt="32aam Adhyayam 23am Vaakyam" width="682" height="1024" draggable="false">
-                        </button>
-                        <button type="button" data-film="second-show" data-year="2012" data-role="Spot editing">
-                            <img src="/assets/homepage/second-show.webp" alt="Second Show" width="258" height="387" draggable="false">
-                        </button>
-                        <button type="button" data-film="mukundan-unni" data-year="2022" data-role="Co-production">
-                            <img src="/assets/homepage/mukundan-unni.webp" alt="Mukundan Unni Associates" width="261" height="382" draggable="false">
-                        </button>
-                        <button type="button" data-film="aattam" data-year="2024" data-role="Co-production">
-                            <img src="/assets/homepage/aattam.webp" alt="Aattam" width="702" height="1024" draggable="false">
-                        </button>
-                    </div>
-                    <div class="film-credit" aria-live="polite" aria-atomic="true">
-                        <span class="film-role">2022 / Direction &amp; editing</span>
-                        <button class="film-title" type="button" aria-haspopup="dialog">Vichithram</button>
-                    </div>
-                    <div class="film-arrows">
-                        <button type="button" aria-label="Previous film" data-step="-1">←</button>
-                        <button type="button" aria-label="Next film" data-step="1">→</button>
-                    </div>
-                </section>
+                <div class="transport">
+                    <button type="button" class="sequence-play" aria-label="Play film carousel" aria-pressed="false"><span aria-hidden="true"></span></button>
+                    <label for="film-range">Selected work</label>
+                    <div class="ruler"><input id="film-range" type="range" min="1" max="12" value="1" step="1"></div>
+                    <span class="counter" aria-hidden="true"><b>01</b> / 12</span>
+                </div>
             </div>
-
             <dialog class="film-detail" aria-labelledby="film-detail-title">
                 <form method="dialog"><button aria-label="Close film details" autofocus>×</button></form>
                 <div class="film-detail-body">
@@ -366,772 +347,55 @@
                         <span class="film-role"></span>
                         <h2 id="film-detail-title"></h2>
                         <p></p>
-                        <a href="/film-making/">All film work <span aria-hidden="true">↗</span></a>
+                        <a href="/film-making/" data-cta="film_details">All film work ↗</a>
                     </div>
                 </div>
             </dialog>
-        </section>
 
-        <!-- ==========================================
-             TAB 1: CREATIVE STUDIO (70% Brand Mood)
-             ========================================== -->
-        <section id="tab-creative" class="tab-content">
-            <div class="container">
-                <!-- Hero Cinematic Intro -->
-                <div class="cinematic-hero">
-                    <span class="badge">Filmmaking & Post-Production</span>
-                    <h2 class="hero-title font-giant">Crafting Stories with <span class="gradient-text">Cinematic</span> Rhythm</h2>
-                    <p class="hero-subtitle">High-fidelity editorial, color grading, directing, and VFX services for theatrical features, commercials, and AI-assisted filmmaking pipelines.</p>
-                </div>
-                
-                <!-- Video Editor Timeline Mockup Panel -->
-                <div class="visual-panel-wrapper">
-                    <div class="visual-card glass-card" id="timeline-card">
-                        <div class="visual-header">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                            <span class="card-title">renderlogic_timeline.project</span>
-                        </div>
-                        <div class="visual-body">
-                            <!-- NLE Timecode Ruler -->
-                            <div class="timeline-ruler">
-                                <span class="ruler-tick">00:00</span>
-                                <span class="ruler-tick">00:10</span>
-                                <span class="ruler-tick">00:20</span>
-                                <span class="ruler-tick">00:30</span>
-                                <span class="ruler-tick">00:40</span>
-                                <span class="ruler-tick">00:50</span>
-                            </div>
-                            
-                            <!-- Playhead scanning line -->
-                            <div class="timeline-playhead-line" id="timeline-playhead"></div>
-                            
-                            <div class="timeline-row video-row">
-                                <span class="label">Video Track</span>
-                                <div class="clip c-blue" id="clip-video-1" data-duration="45" style="width: 45%;">Hero_Showreel.mov</div>
-                                <div class="clip c-purple" id="clip-video-2" data-duration="25" style="width: 25%;">B-Roll_03.mov</div>
-                            </div>
-                            <div class="timeline-row audio-row">
-                                <span class="label">Audio Track</span>
-                                <div class="clip c-green" id="clip-audio-1" data-duration="30" style="width: 30%;">SFX_Wind.wav</div>
-                                <div class="clip c-teal" id="clip-audio-2" data-duration="40" style="width: 40%;">Voiceover_Main.wav</div>
-                            </div>
-                            
-                            <!-- NLE Media Controller & DB Meter -->
-                            <div class="timeline-controls-row">
-                                <div class="timeline-asset-info" id="timeline-asset-info">Active Preview: Hero_Showreel.mov</div>
-                                
-                                <div class="timeline-transport">
-                                    <button class="transport-btn" aria-label="Previous Frame">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><rect x="5" y="4" width="2" height="16"/></svg>
-                                    </button>
-                                    <button class="transport-btn play-active" id="btn-timeline-play" aria-label="Play/Pause">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                                    </button>
-                                    <button class="transport-btn" aria-label="Next Frame">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="4" width="2" height="16"/></svg>
-                                    </button>
-                                </div>
-                                
-                                <div class="audio-db-meter">
-                                    <span class="db-label">L</span>
-                                    <div class="meter-bar"><div class="meter-fill" id="meter-fill-l" style="width: 65%;"></div></div>
-                                    <span class="db-label">R</span>
-                                    <div class="meter-bar"><div class="meter-fill" id="meter-fill-r" style="width: 58%;"></div></div>
-                                </div>
-                            </div>
-                        </div>
+            <section class="case-strip" aria-labelledby="feature-title">
+                <div class="story">
+                    <p class="slate">Production story &nbsp; / &nbsp; Aaram</p>
+                    <h2 id="feature-title">188 VFX shots.<br><em>Seven reels.</em></h2>
+                    <p class="studio-note">Tracking the effects for <cite>Aaram</cite> shaped RL ShotOps. See how the team followed each shot from the editor’s reel to final approval.</p>
+                    <div class="story-links">
+                        <a href="/film-making/aaram/" data-cta="home_aaram_story">Read the case study ↗</a>
+                        <a href="/software-lab/rl-shotops/" data-cta="home_shotops">Explore ShotOps ↗</a>
                     </div>
                 </div>
-
-                <!-- Film & AI Projects Portfolio Grid (Unified Media Section) -->
-                <div class="portfolio-section">
-                    <h2 class="section-title text-center">Featured Works & Media Portfolio</h2>
-                    <p class="section-subtitle text-center">Combining decade-long theatrical film craftsmanship with modern AI video campaign pipelines.</p>
-                    
-                    <!-- Category A: Theatrical Features -->
-                    <div style="margin-top: 50px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 24px;">
-                        <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">🎬 Theatrical Cinema Features</h3>
+                <div class="reel-browser">
+                    <div class="slate">Shots by reel <span>01 – 07</span></div>
+                    <div class="reel-bars" role="group" aria-label="Choose a reel to see the VFX work">
+                        <button type="button" aria-pressed="false" data-work="One explosion and background cleanup" style="--shots:1"><b>1<span class="spoken"> shot in reel </span></b><i></i>R1</button>
+                        <button type="button" aria-pressed="false" data-work="8 rain effects, 4 prosthetic effects" style="--shots:23"><b>23<span class="spoken"> shots in reel </span></b><i></i>R2</button>
+                        <button type="button" aria-pressed="false" data-work="3 screen composites, 2 green screens" style="--shots:11"><b>11<span class="spoken"> shots in reel </span></b><i></i>R3</button>
+                        <button type="button" aria-pressed="false" data-work="20 screen composites, 5 prosthetic effects" style="--shots:37"><b>37<span class="spoken"> shots in reel </span></b><i></i>R4</button>
+                        <button type="button" aria-pressed="false" data-work="23 screen composites, 16 cleanups" style="--shots:42"><b>42<span class="spoken"> shots in reel </span></b><i></i>R5</button>
+                        <button type="button" aria-pressed="true" data-work="18 cleanups, 13 screen composites" style="--shots:48"><b>48<span class="spoken"> shots in reel </span></b><i></i>R6</button>
+                        <button type="button" aria-pressed="false" data-work="9 cleanups, 8 fire and blast effects" style="--shots:26"><b>26<span class="spoken"> shots in reel </span></b><i></i>R7</button>
                     </div>
-                    <div class="portfolio-grid vertical-posters">
-                        <!-- Card: House For Sale -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-house-for-sale">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/house_for_sale.jpg" alt="House For Sale Telugu film teaser poster" width="768" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">In Production · 2027</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>House For Sale (2027)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge editor">Editor</span>
-                                    <span class="role-badge vfx">VFX</span>
-                                </div>
-                                <p class="portfolio-desc">Upcoming Telugu feature film produced by SriDurga Productions. Directed by HariPrasad with screenplay by Nikhil Raveendran and cinematography by Arjun Balakrishnan. Principal photography currently underway; film editing and visual effects executed by RenderLogic.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card: Boom Bang -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-boom-bang">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/boom_bang.jpg" alt="Boom Bang Malayalam film poster" width="768" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">Upcoming · Nov 2026</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Boom Bang (2026)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge vfx">VFX Works</span>
-                                </div>
-                                <p class="portfolio-desc">High-voltage action entertainer directed by Junaid Muhammed under British Cinemas, starring Siju Wilson, Sidharth Bharathan, and Nishanth Sagar. RenderLogic is executing the full visual effects pipeline, action enhancement plates, and dynamic digital compositing ahead of its November 2026 theatrical release.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card: Aaram -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-aaram">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/aaram.jpg" alt="Aaram Malayalam film poster" width="458" height="669" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">Theatrical Release</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Aaram (2026)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge vfx">VFX Works</span>
-                                </div>
-                                <p class="portfolio-desc">Intense coastal investigative crime thriller directed by Rajeesh Parameswaran and written by Vishnu Ramachandran, starring Saiju Kurup as CI Anto Eapen alongside Siddique and Anju Kurian. RenderLogic executed complete visual effects, digital cleanups, and screen compositing.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 1: Aattam -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-aattam">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/aattam.jpg" alt="Aattam Malayalam film poster" width="702" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">3× National Award Winner</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Aattam (2024)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge producer">Co-Producer</span>
-                                </div>
-                                <p class="portfolio-desc">Co-produced under Joy Movie Productions. Celebrated chamber-style drama. Winner of three National Film Awards (Best Feature Film, Editing, Screenplay).</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 2: Charles Enterprises -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-charles-enterprises">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/charles_enterprises.jpg" alt="Charles Enterprises Malayalam film poster" width="768" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">Satirical Drama</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Charles Enterprises (2023)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge editor">Editor</span>
-                                    <span class="role-badge producer">Co-Producer</span>
-                                    <span class="role-badge vfx">VFX</span>
-                                </div>
-                                <p class="portfolio-desc">Editorial rhythm design, post-production co-production management, and visual effects compositing by RenderLogic for this celebrated satirical comedy-drama.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 3: Vichithram -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-vichithram">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/vichithram.jpg" alt="Vichithram Malayalam mystery thriller film poster" width="576" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">Directorial Debut</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Vichithram (2022)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge director">Director</span>
-                                    <span class="role-badge editor">Editor</span>
-                                    <span class="role-badge producer">Co-Producer</span>
-                                    <span class="role-badge vfx">VFX</span>
-                                </div>
-                                <p class="portfolio-desc">A highly acclaimed mystery thriller in Malayalam cinema. Celebrated for its unique structural pacing, obsidian grading, complex narrative, and visual effects by RenderLogic.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 4: Mukundan Unni Associates -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-mukundan-unni">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/mukundan_unni.jpg" alt="Mukundan Unni Associates Malayalam film poster" width="261" height="382" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">Critically Acclaimed Hit</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Mukundan Unni Associates (2022)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge producer">Co-Producer</span>
-                                </div>
-                                <p class="portfolio-desc">Co-produced under Joy Movie Productions. Highly acclaimed Malayalam dark comedy crime satire starring Vineeth Sreenivasan. Celebrated for its sharp breakout success.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 5: Oru Adaar Love -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-oru-adaar-love">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/oru_adaar_love.jpg" alt="Oru Adaar Love Malayalam film poster" width="768" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">Viral Sensation</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Oru Adaar Love (2019)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge editor">Editor</span>
-                                    <span class="role-badge vfx">VFX</span>
-                                </div>
-                                <p class="portfolio-desc">High-profile Malayalam romance-comedy directed by Omar Lulu. Celebrated for its massive global viral campaign reach, editorial pacing, and visual effects by RenderLogic.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 6: Simba -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-simba">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/simba.jpg" alt="Simba Tamil film poster" width="750" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">Stoner Comedy</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Simba (2019)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge editor">Editor</span>
-                                    <span class="role-badge vfx">VFX</span>
-                                </div>
-                                <p class="portfolio-desc">Unique Tamil stoner comedy film directed by Arvind Sridhar, starring Bharath, Premgi Amaren, and Swathi Deekshith. Editorial assembly and visual effects by RenderLogic.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 7: White -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-white">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/white.jpg" alt="White Malayalam film poster" width="768" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">Romantic Drama</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>White (2016)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge editor">Editor</span>
-                                </div>
-                                <p class="portfolio-desc">Starring Mammootty and Huma Qureshi. Directed by Uday Ananthan. Edited with high-contrast palette rhythms.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 8: 32aam Adhyayam 23am Vaakyam -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-32aam-adhyayam">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/32aam_adhyayam.jpg" alt="32aam Adhyayam 23am Vaakyam Malayalam film poster" width="682" height="1024" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">Suspense Thriller</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>32aam Adhyayam 23am Vaakyam (2015)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge editor">Editor</span>
-                                </div>
-                                <p class="portfolio-desc">Malayalam suspense mystery thriller directed by Arjun Prabhakaran and Gokul Ramakrishnan, starring Govind Padmasoorya.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 9: Second Show -->
-                        <div class="portfolio-card vertical-poster-card glass-card" id="credit-second-show">
-                            <div class="vertical-poster-thumbnail">
-                                <img src="assets/second_show.jpg" alt="Second Show Malayalam film poster" width="258" height="387" loading="lazy" decoding="async" class="vertical-poster-img" />
-                                <span class="portfolio-badge">Landmark Cult Classic</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Second Show (2012)</h3>
-                                <div class="portfolio-badges-row">
-                                    <span class="role-badge spoteditor">Spot Editor</span>
-                                </div>
-                                <p class="portfolio-desc">Highly influential Malayalam action crime film. Dulquer Salmaan's debut feature with foundational spot editing work.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Complete Filmography and Editorial Records Table -->
-                    <div style="margin-top: 60px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 24px;">
-                        <h3 style="font-family: var(--font-heading); font-size: 1.3rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">🎞️ Complete Filmography & Production Timeline</h3>
-                    </div>
-                    
-                    <div class="filmography-table-wrapper glass-card">
-                        <table class="filmography-table">
-                            <thead>
-                                <tr>
-                                    <th>Year</th>
-                                    <th>Film Title</th>
-                                    <th>Role</th>
-                                    <th>Language</th>
-                                    <th>Production Credits / Notes</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2027</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">House For Sale</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                        <span class="role-badge vfx">VFX</span>
-                                    </td>
-                                    <td>Telugu</td>
-                                    <td>Upcoming 2027 theatrical release (Shooting in progress). Produced by SriDurga Productions, directed by HariPrasad, screenplay by Nikhil Raveendran, DOP Arjun Balakrishnan. Film editing and visual effects executed by RenderLogic.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2026</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Boom Bang</td>
-                                    <td>
-                                        <span class="role-badge vfx">VFX Works</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Upcoming November 2026 theatrical release. Commercial action entertainer directed by Junaid Muhammed, starring Siju Wilson. Produced by British Cinemas. VFX by RenderLogic.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2026</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Aaram</td>
-                                    <td>
-                                        <span class="role-badge vfx">VFX Works</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Theatrical crime investigative thriller directed by Rajeesh Parameswaran, starring Saiju Kurup and Siddique. VFX by RenderLogic.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2025</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Thuninthavan / Orumbettavan</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                        <span class="role-badge vfx">VFX</span>
-                                    </td>
-                                    <td>Tamil / Malayalam</td>
-                                    <td>Suspense drama directed by Sugeesh Dhekshinakashi and Harinarayanan K.M. Editorial assembly and VFX by RenderLogic.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2024</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Aattam</td>
-                                    <td>
-                                        <span class="role-badge producer">Co-Producer</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Designated partner of Joy Movie Productions. Winner of 3 National Film Awards (Best Feature Film, Screenplay, Editing).</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2023</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Charles Enterprises</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                        <span class="role-badge producer">Co-Producer</span>
-                                        <span class="role-badge vfx">VFX</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Satirical comedy drama. Led editorial assembly and visual effects by RenderLogic.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2022</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Vichithram</td>
-                                    <td>
-                                        <span class="role-badge director">Director</span>
-                                        <span class="role-badge editor">Editor</span>
-                                        <span class="role-badge producer">Producer</span>
-                                        <span class="role-badge vfx">VFX</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Directorial Debut. Celebrated mystery horror thriller. In-house VFX by RenderLogic.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2022</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Mukundan Unni Associates</td>
-                                    <td>
-                                        <span class="role-badge producer">Co-Producer</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Designated partner of Joy Movie Productions. Critically acclaimed dark comedy block-buster.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2019</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Oru Adaar Love</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                        <span class="role-badge vfx">VFX</span>
-                                    </td>
-                                    <td>Malayalam / Tamil</td>
-                                    <td>Romantic comedy directed by Omar Lulu. Features international viral campaign. VFX by RenderLogic.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2019</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Simba</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                        <span class="role-badge vfx">VFX</span>
-                                    </td>
-                                    <td>Tamil</td>
-                                    <td>Stoner comedy film directed by Arvind Sridhar, starring Bharath and Premgi Amaren. VFX by RenderLogic.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2019</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Maffi Dona</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Drama feature directed by Paulson.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2018</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Kidu</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Drama feature directed by Majeed Abu.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2016</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">White</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Starring Mammootty and Huma Qureshi. Directed by Uday Ananthan.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2015</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">32aam Adhyayam 23am Vaakyam</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Psychological thriller feature directed by Arjun Prabhakaran and Gokul Ramakrishnan.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2015</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Namaste Bali</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Drama feature directed by K. V. Bijoy.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2012</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Ezham Suryan</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Drama feature directed by Njanaseelan.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary); font-size: 0.72rem; letter-spacing: -0.02em; padding: 16px 12px 16px 20px;">2012 (Shelved)</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Starring Pournami</td>
-                                    <td>
-                                        <span class="role-badge editor">Editor</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Road movie directed by Albert Antony (Albey), starring Sunny Wayne and Rima Kallingal.</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-family: var(--font-mono), monospace; font-weight: 700; color: var(--primary);">2012</td>
-                                    <td style="font-weight: 700; color: var(--text-color);">Second Show</td>
-                                    <td>
-                                        <span class="role-badge spoteditor">Spot Editor</span>
-                                    </td>
-                                    <td>Malayalam</td>
-                                    <td>Cult classic spot editing. Dulquer Salmaan's debut. Directed by Srinath Rajendran.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- Category B: AI campaigns & Brand films -->
-                    <div style="margin-top: 70px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 24px;">
-                        <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--accent); display: flex; align-items: center; gap: 8px;">🧠 AI Video Production & Brand Campaigns</h3>
-                    </div>
-                    <div class="portfolio-grid">
-                        <div class="portfolio-card glass-card">
-                            <div class="portfolio-thumbnail">
-                                <img src="assets/allwyn.jpg" alt="Allwyn Possible is Beautiful campaign still" width="600" height="400" loading="lazy" decoding="async" class="thumbnail-cover-img" />
-                                <span class="portfolio-badge">AI Brand Campaign</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Allwyn — "Possible is Beautiful"</h3>
-                                <p class="portfolio-role">AI Video Producer & Storyboard Design</p>
-                                <p class="portfolio-desc">Created a 30-second AI campaign animatic, a 22-slide storyboard deck, and character consistency mapping for international brand launch via The Gate Worldwide.</p>
-                            </div>
-                        </div>
-
-                        <div class="portfolio-card glass-card">
-                            <div class="portfolio-thumbnail">
-                                <img src="assets/breeze.jpg" alt="Breeze 25th anniversary campaign still" width="600" height="900" loading="lazy" decoding="async" class="thumbnail-cover-img" />
-                                <span class="portfolio-badge">AI Brand Film</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Breeze — 25th Anniversary</h3>
-                                <p class="portfolio-role">AI Video Producer & Editor</p>
-                                <p class="portfolio-desc">"Breeze Museum of Art" 25th anniversary brand film — end-to-end local AI video production from prompt engineering mapping to final post-production cut.</p>
-                            </div>
-                        </div>
-
-                        <div class="portfolio-card glass-card">
-                            <div class="portfolio-thumbnail">
-                                <img src="assets/sc_banca.jpg" alt="SC Banca 2.0 campaign still" width="600" height="427" loading="lazy" decoding="async" class="thumbnail-cover-img" />
-                                <span class="portfolio-badge">AI Banking Campaign</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>SC Banca 2.0 (SC × Prudential)</h3>
-                                <p class="portfolio-role">AI Deliverables & KV Extensions</p>
-                                <p class="portfolio-desc">Key visual extensions, character consistency meshes, and final localized campaign video deliverables utilizing local Stable Diffusion and Kling pipelines.</p>
-                            </div>
-                        </div>
-
-                        <div class="portfolio-card glass-card">
-                            <div class="portfolio-thumbnail">
-                                <img src="assets/aistory.jpg" alt="Aistory AI video production still" width="600" height="400" loading="lazy" decoding="async" class="thumbnail-cover-img" />
-                                <span class="portfolio-badge">Education & Tech Hub</span>
-                            </div>
-                            <div class="portfolio-info">
-                                <h3>Aistory YouTube Channel</h3>
-                                <p class="portfolio-role">Pipeline Creator & Tutor</p>
-                                <p class="portfolio-desc">Founder of Aistory, an online educational hub focused on demonstrating local AI tools, ComfyUI weight scripting, and tech-meets-cinema workflows for filmmakers.</p>
-                            </div>
-                        </div>
-                    </div>
+                    <p class="reel-note" aria-live="polite"><b>Reel 6</b> <span>18 cleanups, 13 screen composites</span></p>
                 </div>
-
-                <!-- Media Services Grid -->
-                <div class="services-wrapper">
-                    <h2 class="section-title text-center">Studio Services</h2>
-                    <div class="services-grid">
-                        <div class="service-card glass-card">
-                            <div class="service-icon">🎬</div>
-                            <h3>Theatrical Film Editing</h3>
-                            <p>High-end structural pacing and narrative trimming. Every frame cut is timed to maintain maximum suspense, emotion, and rhythm.</p>
-                        </div>
-                        <div class="service-card glass-card">
-                            <div class="service-icon">🎨</div>
-                            <h3>Cinematic Color Grading (DI)</h3>
-                            <p>Premium digital intermediate grading matching the mood of your cinematic vision. Seamless transitions from daylight exposure to dark obsidian tones.</p>
-                        </div>
-                        <div class="service-card glass-card">
-                            <div class="service-icon">🧠</div>
-                            <h3>AI Filmmaking Workflows</h3>
-                            <p>Integrating state-of-the-art AI tooling, ComfyUI structures, and prompt engineering parameters to generate high-resolution b-rolls, textures, and digital composition plates.</p>
-                        </div>
-                    </div>
+            </section>
+            <section class="home-index" aria-label="Studio and software">
+                <div>
+                    <h2>Film studio</h2>
+                    <a href="/film-making/editing/">Feature film editing</a>
+                    <a href="/film-making/colour-grading-vfx/">Colour grading &amp; VFX</a>
+                    <a href="/film-making/vichithram/">Inside <cite>Vichithram</cite></a>
                 </div>
+                <div>
+                    <h2>Software Lab</h2>
+                    <a href="/software-lab/rl-shotops/experience/">Follow a VFX breakdown</a>
+                    <a href="/blog/davinci-resolve-safe-zones/">Frame vertical video in DaVinci Resolve</a>
+                    <a href="/software-lab/">All software</a>
+                </div>
+            </section>
+            <div class="home-close">
+                <h2>Have a project in mind?</h2>
+                <a class="cinema-contact" href="/contact/?type=general" data-cta="home_project">Talk to the studio <span aria-hidden="true">↗</span></a>
             </div>
         </section>
 
-
-        <!-- ==========================================
-             TAB 2: SOFTWARE LAB (30% Brand Mood)
-             ========================================== -->
-        <section id="tab-software" class="tab-content">
-            <div class="container software-lab-container">
-                <header class="rl-home-software-head">
-                    <span class="badge badge-accent">Software Lab</span>
-                    <h2 class="section-title">Software Explorer</h2>
-                    <p class="section-subtitle">Tools built around real creative work. See what’s available, what we’re developing, and how each tool fits.</p>
-                </header>
-<div class="rl-explorer">
-<section aria-labelledby="rl-explorer-featured"><div class="rl-group-header"><h3 class="rl-group-title" id="rl-explorer-featured">Featured software</h3><p>Download our available software: HeyLipi and the free RL Guides public beta.</p></div><div class="rl-featured-list">
-<article class="rl-explorer-card glass-card rl-explorer-feature"><div><span class="rl-release rl-release-live">Available now</span><h4>HeyLipi</h4><p>On-device voice typing and translation for Mac and Windows. Speak in one supported language and write in another, right where you work.</p><div class="seo-actions"><a href="https://www.heylipi.com/" class="btn btn-primary" target="_blank" rel="noopener">Visit HeyLipi</a><a href="https://apps.microsoft.com/detail/9pdjr79vlh7v" class="btn btn-secondary" target="_blank" rel="noopener">Get it for Windows</a></div></div><figure class="rl-preview"><img src="https://www.heylipi.com/screenshots/v2/home-activity-example-4k-dark.webp" alt="HeyLipi 2.0.0 for macOS, showing the Home screen with input and output languages, microphone selection, dictation and example activity" width="3960" height="2340" loading="lazy" decoding="async"><figcaption><span>HeyLipi 2.0.0 for macOS · Actual app, demo data</span><span><a href="https://www.heylipi.com/screenshots/v2/home-activity-example-4k-dark.webp" aria-label="View the full-size original HeyLipi Home screenshot">Home</a> · <a href="https://www.heylipi.com/screenshots/v2/history-arabic-4k-light.webp">History</a> · <a href="https://www.heylipi.com/screenshots/v2/settings-4k-light.webp">Settings</a> · <a href="https://www.heylipi.com/screenshots/v2/models-picker-filled-4k-light.webp">Models</a></span></figcaption></figure></article>
-<article class="rl-explorer-card glass-card rl-explorer-feature"><div><span class="rl-release rl-release-live">Free public beta</span><h4>RL Guides</h4><p>Preview social-platform interface overlays inside DaVinci Resolve while framing vertical edits for Instagram Reels, Facebook Reels, TikTok and YouTube Shorts.</p><div class="seo-actions"><a class="btn btn-primary" href="/downloads/RL-Guides-Native-v0.6.0-macOS.pkg" download data-cta="rl_guides_download">Download for Mac</a><a href="/software-lab/rl-guides/" class="btn btn-secondary">Explore RL Guides</a></div></div><figure class="rl-preview"><img src="/assets/software-previews/rl-guides-workflow.webp" alt="Workflow illustration showing a clean vertical edit beside the same frame with representative social interface controls and a safe framing guide" width="1600" height="960" loading="lazy" decoding="async"><figcaption><span>Workflow illustration · Representative interface positions</span><a href="/assets/software-previews/rl-guides-workflow.webp" aria-label="View the RL Guides visual full size">View full size</a></figcaption></figure></article>
-</div></section>
-<section aria-labelledby="rl-explorer-flagship"><div class="rl-group-header"><h3 class="rl-group-title" id="rl-explorer-flagship">Flagship products</h3><p>Our next-generation production tools, in active development.</p></div><div class="rl-featured-list">
-<article id="rl-shotops" class="shotops-feature" aria-labelledby="shotops-name">
-    <div class="shotops-intro">
-        <span class="shotops-state">Private testing <span aria-hidden="true">·</span> macOS</span>
-        <h4 class="shotops-heading" id="shotops-name">
-            <img src="/assets/software-previews/shotops-electric-logo-dark.svg" alt="RL ShotOps" width="571" height="166" loading="lazy">
-            <span>VFX Pipeline Infrastructure</span>
-        </h4>
-        <p>Run your VFX production from the editor’s reel to final delivery.</p>
-        <div class="shotops-actions">
-            <a href="/software-lab/rl-shotops/" data-cta="shotops_product">Explore RL ShotOps
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-            </a>
-            <a href="/contact/?type=demo&amp;product=rl-shotops" data-cta="shotops_enquiry">Request a demo</a>
-        </div>
-        <a class="shotops-film" href="https://renderlogic.in/aaram/" data-cta="shotops_live_demo">
-            Aaram <span aria-hidden="true">/</span> 188 shots across seven reels
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
-        </a>
-    </div>
-    <a class="shotops-screen" href="/software-lab/rl-shotops/saltglass/grid.webp" aria-label="View the RL ShotOps shot grid at full size">
-        <img src="/software-lab/rl-shotops/saltglass/grid.webp" alt="ShotOps on Mac showing eight shots, artist assignments and review decisions for the Saltglass demo production" width="2528" height="1424" loading="lazy" decoding="async">
-        <span>Saltglass demo <span>View full size
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
-        </span></span>
-    </a>
-</article>
-<article class="rl-explorer-card glass-card rl-explorer-feature"><div><span class="rl-release rl-release-flag">Flagship · In active development</span><h4>RL Studio AI</h4><p>A native macOS AI production workstation in development for reference-led scripting, shot planning, editing, sound and review.</p><div class="seo-actions"><a href="/software-lab/rl-studio-ai/" class="btn btn-secondary">Explore RL Studio AI</a></div></div><figure class="rl-preview"><img src="/assets/software-previews/rl-studio-ai-app.webp" alt="Actual RL Studio AI macOS welcome screen with options to make a video, import media or start a blank project" width="1478" height="1434" loading="lazy" decoding="async" style="aspect-ratio:auto;object-fit:contain"><figcaption><span>Actual macOS app · Start a project</span><a href="/assets/software-previews/rl-studio-ai-app.webp" aria-label="View the RL Studio AI app screenshot full size">View full size</a></figcaption></figure></article>
-</div></section>
-<section aria-labelledby="rl-explorer-creative"><div class="rl-group-header"><h3 class="rl-group-title" id="rl-explorer-creative">Creative production</h3><p>Tools in development for capture and finishing.</p></div><div class="rl-product-list">
-<article class="rl-explorer-card glass-card"><div><span class="rl-release">In active development</span><h4>RL Records</h4></div><figure class="rl-preview"><img src="/assets/software-previews/rl-records.svg" alt="A sample desktop capture shown beside a vertical crop" width="960" height="576" loading="lazy" decoding="async"><figcaption><span>Interface concept · Sample data</span><a href="/assets/software-previews/rl-records.svg" aria-label="View the RL Records interface concept full size">View full size</a></figcaption></figure><div><p>Capture a Mac window or screen, reframe for Shorts, TikTok, and Reels, and keep your full-width original.</p><div class="seo-actions"><a href="/software-lab/rl-records/" class="btn btn-secondary">Explore RL Records</a></div></div></article>
-<article class="rl-explorer-card glass-card"><div><span class="rl-release">In active development</span><h4>RL Color Grade</h4></div><figure class="rl-preview"><img src="/assets/software-previews/rl-color-grade-app.webp" alt="Actual RL Color Grade Mac app showing a before-and-after split of a synthetic still with the reference look and camera, timeline, and output controls" width="2317" height="1234" loading="lazy" decoding="async"><figcaption><span>Actual macOS app · Synthetic demo still</span><a href="/assets/software-previews/rl-color-grade-app.webp" aria-label="View the original RL Color Grade app screenshot full size">View full size</a></figcaption></figure><div><p>Offline Resolve reference matching, camera balance, look ideas, and reversible grade handoff.</p><div class="seo-actions"><a href="/software-lab/rl-color-grade/" class="btn btn-secondary">Explore RL Color Grade</a></div></div></article>
-<article class="rl-explorer-card glass-card"><div><span class="rl-release">In active development</span><h4>RL Unmix</h4></div><figure class="rl-preview"><img src="/assets/software-previews/rl-unmix-aaram-trailer-welcome.png" alt="Actual RL Unmix branded QA welcome screen showing Aaram Trailer Audio in recent projects" width="1280" height="800" loading="lazy" decoding="async"><figcaption><span>Actual RL Unmix QA 4 · Aaram trailer project</span><a href="/assets/software-previews/rl-unmix-aaram-trailer-welcome.png" aria-label="View the actual RL Unmix app screenshot full size">View full size</a></figcaption></figure><div><p>On-device dialogue, music, and effects separation for finished soundtracks.</p><div class="seo-actions"><a href="/software-lab/rl-unmix/" class="btn btn-secondary">Explore RL Unmix</a></div></div></article>
-<article class="rl-explorer-card glass-card"><div><span class="rl-release">In active development</span><h4>RL Upscale</h4></div><figure class="rl-preview"><img src="/assets/software-previews/rl-upscale.svg" alt="A same-resolution source-to-finished comparison on a synthetic frame" width="960" height="576" loading="lazy" decoding="async"><figcaption><span>Interface concept · Sample data</span><a href="/assets/software-previews/rl-upscale.svg" aria-label="View the RL Upscale interface concept full size">View full size</a></figcaption></figure><div><p>Same-resolution video finishing now, with dedicated upscaling in development.</p><div class="seo-actions"><a href="/software-lab/rl-upscale/" class="btn btn-secondary">Explore RL Upscale</a></div></div></article>
-</div></section>
-</div>
-                <section class="seo-section" aria-labelledby="rl-explorer-contact"><div class="seo-callout glass-card">
-                    <h3 id="rl-explorer-contact">Need a tool for your own workflow?</h3>
-                    <p>Tell us the task, the hardware, and where your team loses time.</p>
-                    <div class="seo-actions"><a href="/software-lab/" class="btn btn-secondary">Open Software Lab</a><a href="/contact/" class="btn btn-secondary">Talk to RenderLogic</a></div>
-                </div></section>
-            </div>
-        </section>
-
-        <!-- ==========================================
-             TAB 4: WHO WE ARE (Collaborators Spotlight)
-             ========================================== -->
-        <section id="tab-collaborators" class="tab-content">
-            <div class="container">
-                <div class="collaborators-hero text-center">
-                    <span class="badge">Leadership & Core Team</span>
-                    <h2 class="section-title">Building the Future of Creative Tech</h2>
-                    <p class="section-subtitle">The creative technologists, filmmakers, and software minds building Render Logic’s next generation of production tools.</p>
-                </div>
-                
-                <!-- Founder Spotlight (Redesigned Profile Layout) -->
-                <div class="founder-card glass-card">
-                    <div class="founder-info">
-                        <div class="founder-avatar-wrapper">
-                            <div class="founder-avatar-glow"></div>
-                            <div class="founder-avatar-inner">AV</div>
-                        </div>
-                        <div class="founder-bio">
-                            <span class="founder-badge-tag">Founder & Lead Director</span>
-                            <h3>Achu Vijayan</h3>
-                            <div class="founder-meta" style="font-family: var(--font-mono), monospace; font-size: 11px; color: var(--text-muted); margin-bottom: 12px; display: flex; gap: 16px; font-weight: 500;">
-                                <span>FEFKA Member FE 049</span>
-                                <span>DaVinci Resolve Certified</span>
-                            </div>
-                            <p class="founder-description">
-                                Achu Vijayan works at the intersection of cinema, editing, color, and software. With over a decade in the Indian film industry, he directed the mystery thriller <em>Vichithram</em>, contributed as an editor to <em>Charles Enterprises</em>, and served as co-producer on the National Award-winning feature <em>Aattam</em> and the hit dark comedy <em>Mukundan Unni Associates</em>.
-                            </p>
-                            <p class="founder-description">
-                                At Render Logic, Achu leads creative direction, product vision, and workflow design — translating real production experience into tools built for editors, directors, VFX teams, and modern content studios.
-                            </p>
-                            <p class="founder-description">
-                                His focus is simple: make powerful creative software feel practical, fast, and deeply connected to how professionals actually work.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="founder-disciplines" style="display: flex; flex-direction: column; gap: 24px; border-left: 1px solid var(--border-color); padding-left: 40px;">
-                        <div>
-                            <h4 style="font-family: var(--font-heading); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--primary); letter-spacing: 0.08em; margin-bottom: 12px;">🎬 Film & Traditional Craft</h4>
-                            <div class="disciplines-grid" style="display: flex; flex-direction: column; gap: 8px;">
-                                <div class="discipline-tag">Directorial Concept & Screenplays</div>
-                                <div class="discipline-tag">Theatrical Assembly & Pacing (Premiere)</div>
-                                <div class="discipline-tag">DI Color Grading (DaVinci Resolve - Certified)</div>
-                                <div class="discipline-tag">VFX Compositing & Motion Graphics</div>
-                            </div>
-                        </div>
-                        <div>
-                            <h4 style="font-family: var(--font-heading); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 12px;">🧠 AI Video Production</h4>
-                            <div class="disciplines-grid" style="display: flex; flex-direction: column; gap: 8px;">
-                                <div class="discipline-tag">Higgsfield Soul, Kling, Runway workflows</div>
-                                <div class="discipline-tag">Storyboard &amp; Animatic development</div>
-                                <div class="discipline-tag">Brand Key Visual (KV) extensions</div>
-                                <div class="discipline-tag">End-to-end delivery for global agencies</div>
-                            </div>
-                        </div>
-                        <div>
-                            <h4 style="font-family: var(--font-heading); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; color: #8b5cf6; letter-spacing: 0.08em; margin-bottom: 12px;">💻 Software &amp; Product Engineering</h4>
-                            <div class="disciplines-grid" style="display: flex; flex-direction: column; gap: 8px;">
-                                <div class="discipline-tag">Software Development (Local AI &amp; C++)</div>
-                                <div class="discipline-tag">Product Design (Tactile UI &amp; Workflows)</div>
-                                <div class="discipline-tag">Cybersecurity (Air-Gapped &amp; Zero-Telemetry)</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section: Cinema & Creative Direction -->
-                <div class="team-subheading" style="margin-top: 55px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 28px;">
-                    <h3 style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
-                        🎬 Theatrical Cinema &amp; Visual Direction
-                    </h3>
-                </div>
-                <div class="collaborators-grid" style="margin-top: 0; margin-bottom: 50px;">
-                    <div class="collab-card glass-card">
-                        <div class="collab-header">
-                            <div class="collab-avatar icon-dir">📣</div>
-                            <div>
-                                <h4>The Directors</h4>
-                                <p class="collab-role">Creative Directing &amp; Narratives</p>
-                            </div>
-                        </div>
-                        <p class="collab-desc">Guiding theatrical structures, character spacing, cinematic framing, and local scriptwriting logic to make sure the narrative rhythm flows perfectly before edit assembly starts.</p>
-                    </div>
-
-                    <div class="collab-card glass-card">
-                        <div class="collab-header">
-                            <div class="collab-avatar icon-edit">✂️</div>
-                            <div>
-                                <h4>The Editors</h4>
-                                <p class="collab-role">Temporal Pacing &amp; Cut Trim</p>
-                            </div>
-                        </div>
-                        <p class="collab-desc">Crafting frame-accurate transitions, audio-visual offsets, and structural editorial flow. Translating temporal pacing into algorithmic software logic.</p>
-                    </div>
-                    
-                    <div class="collab-card glass-card">
-                        <div class="collab-header">
-                            <div class="collab-avatar icon-vfx">✨</div>
-                            <div>
-                                <h4>The VFX Specialists</h4>
-                                <p class="collab-role">Digital Compositing &amp; CGI</p>
-                            </div>
-                        </div>
-                        <p class="collab-desc">Building local b-roll assets, rendering textures, rotoscoping, and look-development assets to build premium DI color templates and VFX overlays.</p>
-                    </div>
-                </div>
-
-                <!-- Section: Software Lab, Product & Security -->
-                <div class="team-subheading" style="border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 28px;">
-                    <h3 style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--accent); display: flex; align-items: center; gap: 8px;">
-                        💻 Software Lab, Product &amp; Security
-                    </h3>
-                </div>
-                <div class="collaborators-grid" style="margin-top: 0;">
-                    <!-- Software Developer Card -->
-                    <div class="collab-card glass-card">
-                        <div class="collab-header">
-                            <div class="collab-avatar icon-dev">💻</div>
-                            <div>
-                                <h4>Software Developers</h4>
-                                <p class="collab-role">Systems Engineers &amp; Offline AI</p>
-                            </div>
-                        </div>
-                        <p class="collab-desc">Architecting offline-first desktop systems, whisper.cpp C++ bindings, low-level OS hotkey hooks, and memory-safe native binaries running on-device with zero latency.</p>
-                    </div>
-
-                    <!-- Product Designer Card -->
-                    <div class="collab-card glass-card">
-                        <div class="collab-header">
-                            <div class="collab-avatar icon-design">🎨</div>
-                            <div>
-                                <h4>Product Designers</h4>
-                                <p class="collab-role">UI/UX &amp; Creative Interaction</p>
-                            </div>
-                        </div>
-                        <p class="collab-desc">Crafting distraction-free creative environments, tactile voice-intelligence HUDs, high-contrast dark themes, and frictionless workflow systems for editors and creators.</p>
-                    </div>
-
-                    <!-- Cybersecurity Card -->
-                    <div class="collab-card glass-card">
-                        <div class="collab-header">
-                            <div class="collab-avatar icon-security">🛡️</div>
-                            <div>
-                                <h4>Cybersecurity</h4>
-                                <p class="collab-role">InfoSec, Privacy &amp; Air-Gapped Security</p>
-                            </div>
-                        </div>
-                        <p class="collab-desc">Hardening local-only architectures, air-gapped system isolation, client-side encryption, and strict zero-telemetry policies to ensure sensitive creative media never leaves the machine.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ==========================================
-             TAB 5: DOCUMENTATION
-             ========================================== -->
         <section id="tab-documentation" class="tab-content">
             <div class="container">
                 <div class="support-hero text-center">
@@ -1188,46 +452,6 @@
         </section>
 
 
-        <!-- ==========================================
-             TAB 7: BLOG
-             ========================================== -->
-        <section id="tab-blogs" class="tab-content">
-            <div class="container">
-                <div class="support-hero text-center">
-                    <span class="badge">Knowledge Hub</span>
-                    <h2 class="section-title">Cinematic & Technical Thoughts</h2>
-                    <p class="section-subtitle">Insights from our team regarding film editorial workflows, DI color grading tips, and local AI developments.</p>
-                </div>
-                
-                <div class="blogs-grid">
-                    <article class="blog-card glass-card">
-                        <div class="blog-meta"><time datetime="2026-06-25">June 25, 2026</time> | Post-Production</div>
-                        <h3>Pacing and Rhythm in Ensemble Film Editing</h3>
-                        <p>How spacing, actor beats, and environmental cuts build structural tension in chamber-style cinema. Case study of editing Aattam.</p>
-                        <a href="/blog/pacing-and-rhythm-ensemble-film-editing/" class="blog-link">Read the film editing article →</a>
-                    </article>
-                    
-                    <article class="blog-card glass-card">
-                        <div class="blog-meta"><time datetime="2026-05-12">May 12, 2026</time> | Software &amp; AI</div>
-                        <h3>The Power of Local AI: Dictation without Server Subscriptions</h3>
-                        <p>Exploring the performance benchmarks of running Whisper AI weights offline using C++ bindings. Why privacy is the ultimate feature.</p>
-                        <a href="/blog/local-ai-dictation-privacy/" class="blog-link">Read the offline AI article →</a>
-                    </article>
-
-                    <article class="blog-card glass-card">
-                        <div class="blog-meta"><time datetime="2026-04-08">April 8, 2026</time> | DI Colorist</div>
-                        <h3>Styling the Obsidian Dark Look for Psychological Thrillers</h3>
-                        <p>A breakdown of lut balances, dark exposure matching, and neon highlight contrast. Grading keys used in Vichithram.</p>
-                        <a href="/blog/color-grading-psychological-thrillers/" class="blog-link">Read the color grading article →</a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ==========================================
-             TAB 8: AFFILIATE PROGRAM
-             ========================================== -->
         <section id="tab-affiliate" class="tab-content">
             <div class="container">
                 <div class="support-hero text-center">
@@ -1257,13 +481,13 @@
                 <div class="support-hero text-center">
                     <span class="badge">Brand Assets</span>
                     <h2 class="section-title">Media Kit & Branding</h2>
-                    <p class="section-subtitle">Official logos, typography assets, color guides, and screenshots for press reviews.</p>
+                    <p class="section-subtitle">RenderLogic logo and colour references for press use.</p>
                 </div>
                 
                 <div class="mediakit-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 800px; margin: 0 auto;">
                     <div class="roadmap-card glass-card">
                         <h4>Official Logos</h4>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">Download RenderLogic logo sets in vector SVG format and high-res transparent PNG formats for light/dark backdrops.</p>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">Download the RenderLogic logo as a transparent PNG.</p>
                         <a href="/assets/logo.png" class="btn btn-secondary btn-sm" download="renderlogic-logo.png">Download primary logo</a>
                     </div>
                     <div class="roadmap-card glass-card">
@@ -1276,33 +500,6 @@
         </section>
 
 
-        <!-- ==========================================
-             TAB 10: CONTACT
-             ========================================== -->
-        <section id="tab-contact" class="tab-content">
-            <div class="container">
-                <div class="contact-box text-center">
-                    <h2 class="section-title">Contact &amp; support</h2>
-                    <p class="contact-subtitle">Get software support, request a demo or tell us about your project.</p>
-                    <section class="ticket-panel" data-ticket-form="main-contact-form" aria-label="Submit a request">
-                        <p>The ticket form needs JavaScript. If it doesn’t load, email <a href="mailto:contact@renderlogic.in">contact@renderlogic.in</a> or call us.</p>
-                    </section>
-
-                    <div class="email-container" id="email-address-box">
-                        <span class="email-text" id="email-address">contact@renderlogic.in</span>
-                        <button type="button" class="btn-copy" id="btn-copy-email" aria-label="Copy email address" title="Copy to Clipboard">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                        </button>
-                    </div>
-                    <p class="copied-indicator" id="copy-status" role="alert">Copied to clipboard!</p>
-                    <div class="direct-contact-links" aria-label="Direct contact options">
-                        <a href="mailto:contact@renderlogic.in">contact@renderlogic.in</a>
-                        <a href="tel:+919447127173">Film &amp; media: +91 94471 27173</a>
-                        <a href="tel:+919072223369">Software &amp; sales: +91 90722 23369</a>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <!-- Footer -->
@@ -1318,7 +515,7 @@
                 <a href="#support" data-tab-target="tab-support">Help Center</a>
                 <a href="#affiliate" data-tab-target="tab-affiliate">Affiliate Program</a>
                 <a href="#mediakit" data-tab-target="tab-mediakit">Media Kit</a>
-                <a href="/contact/">Contact</a>
+                <a href="/contact/?type=general">Contact</a>
                 <a href="https://www.instagram.com/achuvijayan/" target="_blank" rel="me noopener">Instagram</a>
                 <a href="https://www.linkedin.com/in/achuvijayan/" target="_blank" rel="me noopener">LinkedIn</a>
             </div>
@@ -1326,7 +523,7 @@
     </footer>
 
     <!-- Interactive Logic -->
-    <script src="script.js" defer></script>
+    <script src="/script.js" defer></script>
     <script src="/home.js" defer></script>
 </body>
 </html>

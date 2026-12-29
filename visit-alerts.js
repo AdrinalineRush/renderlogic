@@ -1,4 +1,5 @@
 (() => {
+  const report = document.currentScript.hasAttribute('data-report');
   const endpoint='https://rl-visit-alerts.achuvijayan.workers.dev/visit';
   const opt='rl-visit-alerts-opt-out';
   const tab='rl-visit-alerts-tab-v1';
@@ -9,24 +10,27 @@
   }
   function setup() {
     const el=document.createElement('details');
-    el.style.cssText='color:#777;font:12px/1.5 system-ui,sans-serif;padding:12px 20px;max-width:60em;margin:auto;';
+    el.style.cssText='color:var(--text-muted,#adb6b1);font:12px/1.5 system-ui,sans-serif;padding:12px 20px;max-width:60em;margin:auto;';
     el.setAttribute('aria-label','Traffic privacy');
     const summary=document.createElement('summary');
+    summary.style.cursor='pointer';
     summary.textContent='Traffic privacy';
     el.append(summary);
     const para=document.createElement('p');
-    para.textContent='This site counts page views and first visits per tab. Cloudflare estimates country and city from the connection. A private Telegram alert can include the page, visit time, approximate location and broad browser or device categories. The reporting system does not retain IP addresses or full browser identifiers, and does not identify you. Browser privacy signals are respected.';
+    para.textContent='We use Google Analytics and Vercel to measure page views, site speed and interactions such as demo requests. We send request categories and product selections, never ticket text or email addresses.' +
+      (report ? ' For this page, a private Telegram alert may include the time, page, approximate location and device type estimated by Cloudflare.' : '') +
+      ' We respect Do Not Track and Global Privacy Control. This setting takes effect on reload.';
     el.append(para);
     const label=document.createElement('label'), checkbox=document.createElement('input');
     checkbox.type='checkbox';checkbox.checked=disabled();
     if(navigator.globalPrivacyControl===true || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) checkbox.disabled=true;
     label.append(checkbox,' Disable traffic reporting on this browser');
     el.append(label);
-    checkbox.addEventListener('change',()=>{try{if(checkbox.checked)localStorage.setItem(opt,'1');else localStorage.removeItem(opt);}catch{}});
+    checkbox.addEventListener('change',()=>{try{if(checkbox.checked)localStorage.setItem(opt,'1');else localStorage.removeItem(opt);window['ga-disable-G-XNH281S53R']=checkbox.checked;}catch{}});
     document.body.append(el);
   }
   function record() {
-    if (disabled() || document.visibilityState!=='visible') return;
+    if (!report || location.hostname !== 'www.renderlogic.in' || disabled() || document.visibilityState!=='visible') return;
     try{
       firstInTab=sessionStorage.getItem(tab)!=='1';
       sessionStorage.setItem(tab,'1');

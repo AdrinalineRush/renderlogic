@@ -120,7 +120,7 @@
 }
 @media (max-width: 560px) {
     .shotops-feature { padding: 1.6rem .85rem 1rem; gap: 1rem; }
-    .shotops-feature::before { background: linear-gradient(180deg, #041015 18%, #041015a8 62%, #041015 88%), url("/software-lab/rl-shotops/saltglass/coast.webp") center top / auto 30rem no-repeat; }
+    .shotops-feature::before { background: linear-gradient(180deg, #041015 18%, #041015a8 62%, #041015 88%), url("/software-lab/rl-shotops/saltglass/coast-1200.webp") center top / auto 30rem no-repeat; }
     .shotops-heading img { width: min(90%,17rem); }
     .rl-explorer .shotops-feature .shotops-heading { font-size: .62rem; letter-spacing: .14em; }
     .rl-explorer .shotops-feature .shotops-intro p { font-size: 1.01rem; }

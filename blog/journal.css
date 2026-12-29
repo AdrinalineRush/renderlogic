@@ -133,3 +133,63 @@
 @media (prefers-reduced-motion: reduce) {
     .journal *, .journal *::before, .journal *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Keep the editorial palette in sync with the site's theme switch. */
+html:not(.dark) .journal {
+    --ink: #f4f6ee;
+    --ink-raised: #fff;
+    --paper: #111b17;
+    --muted: #4a5a51;
+    --lime: #4b6514;
+    --rule: #d3dcd1;
+    color-scheme: light;
+}
+html:not(.dark) .journal .logo .logo-mark-day { display: block; }
+html:not(.dark) .journal .logo .logo-mark-night { display: none; }
+.journal .article-header h1, .journal .seo-card h3 { overflow-wrap: anywhere; }
+.journal .article-note strong + p { margin-top: .5rem; }
+.journal .article-body p + ol { margin-top: 1rem; }
+.journal .guide-figure { margin-top: 2rem; }
+.journal .guide-figure img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.journal .guide-figure figcaption { font-size: .85rem; color: var(--muted); margin-top: .75rem; }
+.journal .safe-tool:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(13rem, 1fr);
+    align-items: center;
+    gap: 2rem;
+    margin: 1.5rem 0;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: var(--ink-raised);
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+}
+.journal .safe-preview {
+    aspect-ratio: 9 / 16;
+    background: var(--ink);
+    border: 1px solid var(--rule);
+    position: relative;
+}
+.journal .safe-preview span {
+    position: absolute;
+    border: 2px solid var(--lime);
+    background: color-mix(in srgb, var(--lime) 12%, transparent);
+}
+.journal .safe-controls { display: grid; gap: .4rem; min-width: 0; font-size: .93rem; }
+.journal .safe-controls label { display: flex; justify-content: space-between; }
+.journal .safe-controls label span { font-variant-numeric: tabular-nums; }
+.journal .safe-controls select {
+    font: inherit;
+    background: var(--ink);
+    color: var(--paper);
+    border: 1px solid var(--muted);
+    border-radius: 5px;
+    min-width: 0;
+    padding: .65rem;
+    margin-bottom: .5rem;
+}
+.journal .safe-controls input { width: 100%; height: 1.75rem; accent-color: var(--lime); }
+.journal .safe-controls output { font-weight: 650; color: var(--lime); font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) {
+    .journal .safe-tool:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .journal .safe-preview { width: 7.5rem; justify-self: center; }
+}

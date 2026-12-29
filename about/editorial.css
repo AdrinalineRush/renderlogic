@@ -6,3 +6,10 @@
 .studio-editorial .seo-card li{margin:.38rem 0}
 
 .studio-editorial .studio-team-group{margin-top:1.8rem}.studio-editorial .studio-team-group h4{font-size:1.05rem;margin:0 0 .45rem}
+
+.studio-editorial :is(.seo-card, .seo-table) a {
+    color: var(--rl-lime);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.studio-editorial :is(.seo-card, .seo-table) a:hover { color: var(--rl-paper); }

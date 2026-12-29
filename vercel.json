@@ -29,6 +29,21 @@
       "source": "/software-lab/blackout/index.html",
       "destination": "/software-lab/",
       "permanent": true
+    },
+    {
+      "source": "/parayu",
+      "destination": "https://www.heylipi.com/",
+      "permanent": true
+    },
+    {
+      "source": "/parayu/",
+      "destination": "https://www.heylipi.com/",
+      "permanent": true
+    },
+    {
+      "source": "/parayu/index.html",
+      "destination": "https://www.heylipi.com/",
+      "permanent": true
     }
   ],
   "rewrites": [

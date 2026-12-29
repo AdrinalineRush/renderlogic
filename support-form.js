@@ -1,4 +1,4 @@
-// Shared by the contact page and the homepage's legacy Contact tab.
+// A product is optional for a general question, required for support or a demo.
 (() => {
     const panel = document.querySelector('[data-ticket-form]');
     if (!panel) return;
@@ -62,8 +62,10 @@
     function updateCategory() {
         const value = fields.category.value;
         const needsProduct = value === 'support' || value === 'demo';
-        fields.product.parentElement.hidden = !needsProduct;
-        fields.product.disabled = !needsProduct;
+        const showProduct = needsProduct || value === 'general';
+        fields.product.parentElement.hidden = !showProduct;
+        fields.product.disabled = !showProduct;
+        fields.product.options[0].text = needsProduct ? 'Select a product' : 'Optional';
         fields.product.required = needsProduct;
         submit.textContent = categories[value][1];
         hint.textContent = categories[value][2];
@@ -188,10 +190,11 @@
         }
         lastPayload = requestId = null;
         showReceipt(result, values.email);
-        // Send only the predefined request type after a confirmed submission.
-        if (typeof window.gtag === 'function') {
-            window.gtag('event', 'generate_lead', { inquiry_type: values.category, contact_method: 'ticket' });
-        }
+        // Only server-confirmed commercial requests count as leads.
+        const events = { support: 'support_ticket', general: values.product ? 'product_inquiry' : 'general_inquiry' };
+        window.rlTrack?.(events[values.category] || 'generate_lead', {
+            inquiry_type: values.category, contact_method: 'ticket', product: values.product || 'none'
+        });
     });
     panel.replaceChildren(form, receipt);
     group.disabled = false;

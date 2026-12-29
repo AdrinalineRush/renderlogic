@@ -2,3 +2,5 @@ support-server/
 .github/
 serve.js
 output/
+tests/
+SEO-OPERATIONS.md

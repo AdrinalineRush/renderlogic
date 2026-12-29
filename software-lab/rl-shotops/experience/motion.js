@@ -1,4 +1,10 @@
-(()=>{const $=id=>document.getElementById(id),track=$('experience'),world=$('world'),tiles=$('tiles');const shots=window.SHOTS||[];const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+(() => {
+const motion = matchMedia('(min-width: 801px) and (prefers-reduced-motion: no-preference)');
+function start() {
+ if (!motion.matches || !window.SHOTS?.length) return;
+ motion.removeEventListener('change', start);
+ document.documentElement.classList.add('motion-ready');
+ const $=id=>document.getElementById(id),track=$('experience'),world=$('world'),tiles=$('tiles');const shots=window.SHOTS||[];const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
 const cards=shots.map((s,i)=>{const el=document.createElement('div');el.className='tile';el.innerHTML='<img src="'+esc(s.image)+'" alt="Aaram shot '+esc(s.code)+'"><div class="tile-card-text"><span>'+esc(s.code)+'</span><span>'+s.frames+' fr</span></div>';tiles.append(el);return el});const rows=shots.map(s=>{const el=document.createElement('div');el.className='row-text';el.innerHTML='<b>'+esc(s.code)+'<small>'+s.frames+' frames</small></b><span>'+esc(s.time)+'<small>'+s.start+'–'+s.end+'</small></span><span class="scope">'+esc(s.scope)+'<small>'+esc(s.category)+'</small></span><span>Unassigned</span><span class="status">Not Started</span>';tiles.append(el);return el});
 const clip=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clip(x);return x*x*(3-2*x)},seg=(p,a,b)=>smooth((p-a)/(b-a)),lerp=(a,b,f)=>a+(b-a)*f,fade=(p,a,b,c,d)=>seg(p,a,b)*(1-seg(p,c,d));
 const invoke=(el,x,y,s=1,op=1,r=0)=>{el.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+s+') rotate('+r+'deg)';el.style.opacity=op;el.style.visibility=op<=.001?'hidden':'visible'};
@@ -38,6 +44,12 @@ function render(p){
  invoke($('final'),0,lerp(48,0,finish),lerp(.94,1,finish),finish);
  $('final').inert=finish<.8;$('progress').style.transform='scaleX('+p+')';$('hint').style.opacity=1-finish; $('app').style.pointerEvents='none'; 
 }
-function scroll(){const r=track.getBoundingClientRect();requested=clip(-r.top/(track.offsetHeight-innerHeight));if(!raf)raf=requestAnimationFrame(loop)}
+function scroll(){if(!motion.matches)return;const r=track.getBoundingClientRect();requested=clip(-r.top/(track.offsetHeight-innerHeight));if(!raf)raf=requestAnimationFrame(loop)}
 function loop(){raf=0;actual+= (requested-actual)*.18;if(Math.abs(requested-actual)<.0002)actual=requested;if(Math.abs(actual-last)>.00001){render(actual);last=actual}if(actual!==requested)raf=requestAnimationFrame(loop)}
-addEventListener('scroll',scroll,{passive:true});addEventListener('resize',measure,{passive:true});measure();actual=requested;render(actual);})();
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',measure,{passive:true});
+motion.addEventListener('change',measure);
+measure();actual=requested;render(actual);
+}
+motion.addEventListener('change', start);
+start();
+})();

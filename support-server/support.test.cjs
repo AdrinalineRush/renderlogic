@@ -76,6 +76,17 @@ test('project inquiries do not require a product, and demo requests accept a sup
   assert.equal(mail.length, 2);
 });
 
+test('general inquiries accept an optional known product and retain it in the admin view', async () => {
+  const { request } = createService();
+  const headers = await login(request);
+  for (const product of ['', 'RL Studio AI']) {
+    const receipt = await submit(request, inquiry({ category: 'general', product }));
+    const { ticket } = await get(request, headers, '/admin/tickets/' + receipt.id);
+    assert.equal(ticket.product, product);
+    assert.equal(ticket.category, 'general');
+  }
+});
+
 test('server validation rejects malformed fields without saving a ticket or sending mail', async t => {
   for (const [label, changes] of [
     ['missing request ID', { requestId: '' }],
@@ -90,6 +101,9 @@ test('server validation rejects malformed fields without saving a ticket or send
     ['bad category', { category: 'unknown' }],
     ['missing support product', { product: '' }],
     ['missing demo product', { category: 'demo', product: '' }],
+    ['invalid optional product', { category: 'general', product: 'Unknown SKU' }],
+    ['non-string optional product', { category: 'general', product: null }],
+    ['unexpected product for VFX', { category: 'vfx', product: 'RL Guides' }],
     ['unlisted product', { product: 'Nonexistent Product' }],
     ['short subject', { subject: 'ab' }],
     ['long subject', { subject: 'x'.repeat(151) }],
