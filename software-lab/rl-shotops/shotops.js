@@ -1,34 +1,3 @@
-// Keep the reference frame, scope and frame count together when navigating the reel.
-const viewer = document.querySelector('.viewer');
-const shots = [...viewer.querySelectorAll('.strip button')];
-const frame = document.querySelector('#frame');
-let active = shots.findIndex((button) => button.getAttribute('aria-pressed') === 'true');
-
-function selectShot(index) {
-  shots[active].setAttribute('aria-pressed', 'false');
-  active = (index + shots.length) % shots.length;
-  const button = shots[active];
-  const image = button.querySelector('img');
-  button.setAttribute('aria-pressed', 'true');
-  frame.src = image.src;
-  frame.alt = 'Aaram reference frame. ' + image.alt;
-  document.querySelector('#shot-code').textContent = 'Shot ' + button.dataset.code;
-  document.querySelector('#scope').textContent = button.dataset.scope;
-  document.querySelector('#count').textContent = button.dataset.frames + ' frames';
-}
-
-viewer.querySelectorAll('[hidden]').forEach((el) => (el.hidden = false));
-shots.forEach((button, index) => button.addEventListener('click', () => selectShot(index)));
-viewer.querySelectorAll('[data-step]').forEach((button) => {
-  button.addEventListener('click', () => selectShot(active + Number(button.dataset.step)));
-});
-viewer.addEventListener('keydown', (event) => {
-  if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-  event.preventDefault();
-  selectShot(active + (event.key === 'ArrowRight' ? 1 : -1));
-  shots[active].focus({ preventScroll: true });
-});
-
 // On wide screens the expanded explanation and its screenshot share one row.
 const panels = [...document.querySelectorAll('.steps details')];
 const stacked = matchMedia('(max-width: 925px)');
@@ -84,7 +53,7 @@ full.addEventListener('load', fitScreenshot);
 window.addEventListener('resize', () => {
   if (lightbox.open) fitScreenshot();
 });
-document.querySelectorAll('.capture').forEach((link) => {
+document.querySelectorAll('.capture, .product-preview').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (!lightbox.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

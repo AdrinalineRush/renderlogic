@@ -45,7 +45,6 @@ body::before, .icons, [hidden], .on-dark, .dark .on-light { display:none }
 a { color:inherit; text-decoration:none }
 button { border:0; font:inherit; color:inherit; background:none; cursor:pointer }
 .icon { width:19px; height:19px; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none; flex:none }
-.prev { transform:rotate(180deg) }
 .up { transform:rotate(-45deg) }
 .down { transform:rotate(90deg) }
 .wrap, .container { width:min(89%,var(--max-width)); margin-inline:auto }
@@ -64,7 +63,7 @@ main { padding-top:74px }
 main :is(h1,h2) { font-family:inherit; font-weight:600; letter-spacing:-.05em; line-height:1.05; text-wrap:balance; color:var(--ink); margin:0 }
 main h2 { font-size:clamp(2.25rem,3.7vw,3.65rem) }
 main p { font-size:clamp(1rem,1.22vw,1.17rem); letter-spacing:-.016em; line-height:1.63; color:var(--quiet); margin:0 }
-.hero, .case { display:grid; align-items:center; grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr); gap:5.1% }
+.hero, .case { display:grid; align-items:center; grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr); gap:4% }
 .hero { padding-block:clamp(64px,6.8vw,114px) clamp(76px,7.4vw,126px) }
 .wordmark { margin-left:-1.8%; margin-bottom:clamp(25px,2.45vw,38px) }
 .wordmark img { width:clamp(170px,14.6vw,220px); height:auto }
@@ -82,36 +81,19 @@ main p { font-size:clamp(1rem,1.22vw,1.17rem); letter-spacing:-.016em; line-heig
 .availability::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--signal) }
 .availability span { padding-left:12px; border-left:1px solid var(--line); margin-left:3px; line-height:1.1 }
 
-/* The strip uses untouched production reference frames and their original burn-ins. */
-.viewer {
-    position:relative; isolation:isolate; min-width:0;
-    color:#f5f6f6; background:#171b1d;
-    border-radius:16px; border:1px solid #313637;
-    box-shadow:0 28px 70px -24px rgba(0,0,0,.32),0 2px 7px #0001;
-    --signal:var(--lime);
+/* The product image and zoom link stay outside the app's own controls. */
+.product-preview { display:block; min-width:0; cursor:zoom-in; border-radius:11px }
+.product-preview img {
+    width:100%; height:auto; display:block; border-radius:11px; outline:1px solid #83878538;
+    box-shadow:0 20px 56px -22px #0006;
 }
-.dark .viewer { box-shadow:0 30px 76px -23px #000a }
-.viewer-bar,.viewer-bar>div,.shot-meta,.strip { display:flex; align-items:center }
-.viewer-bar { justify-content:space-between; padding:0 12px 0 20px; min-height:50px; font-size:.875rem; font-weight:550; letter-spacing:-.02em }
-.viewer-bar .icon { width:17px; height:17px }
-.viewer-bar>div:first-child .icon { color:var(--lime); margin-right:10px; width:18px; height:18px }
-.viewer-bar span { margin-left:12px; color:#a4adaa; font-size:.82rem; font-weight:450 }
-.viewer-bar span::before { content:'/'; margin-right:12px; color:#59605e }
-.stepper button { width:38px; height:44px; display:grid; place-items:center; color:#ccd0ce }
-.stepper button:hover { color:var(--lime) }
-.still { background:#080909 }
-.still img,.strip img { display:block; width:100%; height:auto; aspect-ratio:16/9 }
-.shot-meta { gap:12px; padding:17px 20px; font-size:.86rem; color:#b2bab7; letter-spacing:-.018em; line-height:1.4 }
-.shot-meta strong { color:#fafbf8; font-weight:600; white-space:nowrap }
-#scope { border-left:1px solid #464c4c; padding-left:12px; line-height:1.1 }
-#count,.eyebrow,.num { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums }
-#count { margin-left:auto; font-size:.73rem; color:#b6bebd; white-space:nowrap }
-.viewer [hidden] { display:none }
-.strip { padding:0 19px 19px; gap:9px }
-.strip button { position:relative; flex:1; min-width:0; border-radius:4px }
-.strip img { border-radius:inherit; opacity:.62; transition:opacity .2s }
-.strip button:is(:hover,[aria-pressed=true]) img { opacity:1 }
-.strip button[aria-pressed=true]::after { content:""; position:absolute; inset:-3px; border:2px solid var(--lime); border-radius:6px }
+.dark .product-preview img { box-shadow:0 24px 66px -26px #000a }
+.preview-note { display:flex; align-items:center; justify-content:space-between; margin:16px 0 0; gap:8px; font-size:.82rem; color:var(--dim) }
+.preview-note span:last-child { display:inline-flex; align-items:center; gap:7px; color:var(--quiet); font-weight:500 }
+.preview-note .icon { width:15px; height:15px }
+.product-preview:is(:focus-visible,:hover) .preview-note span:last-child { color:var(--signal) }
+.eyebrow,.num { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums }
+.case-links { display:flex; align-items:center; flex-wrap:wrap; gap:0 26px }
 
 /* App tour */
 .tour,.release { background:var(--surface); border-top:1px solid var(--line) }
@@ -142,7 +124,9 @@ details[open] :is(.num,.plus) { color:var(--signal) }
 .capture { display:block; position:absolute; right:0; top:50%; transform:translateY(-50%); width:59%; border-radius:12px; overflow:hidden; box-shadow:0 18px 56px -18px #0005; cursor:zoom-in }
 .capture img { display:block; width:100%; height:auto }
 .capture span,dialog button { display:grid; place-items:center; color:#fff; background:#131516ef; border:1px solid #ffffff35; border-radius:50%; height:40px; width:40px }
-.capture span { position:absolute; bottom:14px; right:14px }
+.capture span { position:absolute; bottom:10px; right:10px; width:34px; height:34px; opacity:0; transition:opacity .18s }
+.capture:is(:hover,:focus-visible) span { opacity:1 }
+@media(hover:none) { .capture span { opacity:.9; bottom:5px; right:5px; width:28px; height:28px } }
 .capture:hover span { color:var(--lime) }
 dialog { position:fixed; margin:auto; width:fit-content; height:fit-content; max-width:96vw; max-height:96dvh; padding:0; background:transparent; border:0 }
 dialog::backdrop { background:#07090bf0 }
@@ -166,7 +150,7 @@ html:has(dialog[open]) { overflow:hidden }
 .release p { margin-top:16px; max-width:54ch; font-size:1rem }
 @media(max-width:1100px) {
     .wrap,.container { width:92% }
-    .hero { gap:4% }
+    .hero { grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr) }
     .primary,.actions .text-link { font-size:.88rem }
     .primary { padding-inline:16px }
     .intro p { margin:19px 0 24px }
@@ -174,8 +158,6 @@ html:has(dialog[open]) { overflow:hidden }
     .steps summary { padding-block:20px; gap:12px }
     .steps p { padding-left:28px; font-size:.94rem }
     .case { gap:6% }
-    .shot-meta { padding:13px 16px; font-size:.8rem }
-    .strip { padding:0 15px 15px; gap:8px }
     .availability { font-size:.77rem }
 }
 @media(max-width:925px) {
@@ -219,6 +201,8 @@ html:has(dialog[open]) { overflow:hidden }
     .wrap,.container { width:calc(100% - 40px) }
     main { padding-top:70px }
     .hero { padding-block:42px 54px; gap:36px }
+    .product-preview img { border-radius:7px }
+    .preview-note { font-size:.75rem; margin-top:12px }
     .intro { text-align:left }
     .wordmark,.actions,.availability { justify-content:flex-start }
     .wordmark { margin:0 0 22px -6px }
@@ -230,17 +214,6 @@ html:has(dialog[open]) { overflow:hidden }
     .actions { gap:16px }
     .availability { font-size:.735rem; margin-top:16px; gap:7px }
     .availability span { margin-left:2px; padding-left:9px }
-    .viewer { border-radius:11px }
-    .viewer-bar { padding:0 5px 0 12px; min-height:42px; font-size:.81rem }
-    .viewer-bar span { margin-left:9px; font-size:.77rem }
-    .viewer-bar span::before { margin-right:9px }
-    .viewer-bar>div:first-child .icon { width:16px; margin-right:7px }
-    .stepper button { width:37px; height:42px }
-    .shot-meta { padding:12px; gap:8px; font-size:.77rem }
-    #scope { padding-left:8px }
-    #count { font-size:.66rem }
-    .strip { gap:7px; padding:0 11px 13px }
-    .strip img { aspect-ratio:1.31; object-fit:cover }
     .tour,.case { padding-block:56px }
     main h2 { font-size:clamp(1.94rem,7.7vw,2.7rem) }
     .eyebrow { font-size:.68rem; margin-bottom:15px }
@@ -255,9 +228,6 @@ html:has(dialog[open]) { overflow:hidden }
     .primary,.actions .text-link { font-size:.79rem }
     .primary { padding-inline:10px }
     .availability { font-size:.66rem }
-    .shot-meta { font-size:.71rem; padding:11px 9px }
-    #count {font-size:.62rem}
-    .viewer-bar span { font-size:.72rem }
 }
 @media(prefers-reduced-motion:reduce) {
     html { scroll-behavior:auto }
