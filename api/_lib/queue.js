@@ -107,7 +107,7 @@ function queue(db, send) {
   }
   async function sweep() {
     await drain((await db.read('config/mail')).data);
-    for (const name of ['limits', 'sessions']) {
+    for (const name of ['limits', 'sessions', 'filmMetrics']) {
       const old = await db.query(name, { by: 'expires', until: Date.now(), limit: 200 });
       await db.commit(old.map((row) => ({ ...row, data: null })));
     }

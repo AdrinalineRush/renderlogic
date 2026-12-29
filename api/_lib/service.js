@@ -2,6 +2,7 @@
 const { digest, random, equal, fail, retry, create, counter } = require('./common');
 const { tickets } = require('./tickets');
 const { partnerships } = require('./partnerships');
+const { filmReport } = require('./film-metrics');
 const { queue } = require('./queue');
 
 const cookieName = '__Host-rl-support';
@@ -103,6 +104,7 @@ function service(db, send) {
     }
     if (path === '/admin/mail' && method === 'GET') return { body: await mail.settings() };
     if (path === '/admin/mail' && method === 'POST') return { body: await mail.configure(body, ip) };
+    if (path === '/admin/film-metrics' && method === 'GET') return { body: await filmReport(db) };
     if (path === '/admin/partnerships' && method === 'GET') return { body: await leads.list() };
     if (path === '/admin/partnerships' && method === 'POST') return leads.submit(body, ip, true);
     const lead = path.match(/^\/admin\/partnerships\/(FP-[A-F0-9]{16})$/)?.[1];

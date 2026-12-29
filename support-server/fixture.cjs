@@ -31,7 +31,9 @@ function memory() {
       list.sort((a, b) =>
         until != null
           ? a.data[field] - b.data[field]
-          : b.data[field].localeCompare(a.data[field]) || b.path.localeCompare(a.path),
+          : typeof a.data[field] === 'number'
+            ? b.data[field] - a.data[field] || b.path.localeCompare(a.path)
+            : b.data[field].localeCompare(a.data[field]) || b.path.localeCompare(a.path),
       );
     return structuredClone(list.slice(offset, limit == null ? undefined : offset + limit));
   }

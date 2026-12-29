@@ -60,4 +60,10 @@ async function counter(db, key, max, period = 3600000) {
   if (++row.data.count > max) fail(429, 'Too many requests. Please try again later.');
   return row;
 }
-module.exports = { digest, random, equal, fail, field, validateRequest, emailField, retry, create, counter };
+const filmSources = [
+  'google', 'bing', 'linkedin', 'instagram', 'referral', 'event', 'whatsapp',
+  'portfolio', 'studio', 'unknown', 'justdial', 'maps', 'other',
+];
+module.exports = {
+  digest, random, equal, fail, field, validateRequest, emailField, retry, create, counter, filmSources,
+};

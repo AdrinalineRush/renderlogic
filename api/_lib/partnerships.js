@@ -1,13 +1,11 @@
 'use strict';
-const { digest, fail, field, validateRequest, emailField, retry, create, counter } = require('./common');
+const {
+  digest, fail, field, validateRequest, emailField, retry, create, counter, filmSources: sources,
+} = require('./common');
 const { job } = require('./queue');
 
 const retention = 90 * 24 * 60 * 60 * 1000;
 const stages = ['new', 'qualified', 'scheduled', 'proposal', 'agreed', 'closed'];
-const sources = [
-  'google', 'bing', 'linkedin', 'instagram', 'referral', 'event', 'whatsapp',
-  'portfolio', 'studio', 'unknown', 'justdial', 'maps', 'other',
-];
 const accepted = [
   'requestId', 'website', 'name', 'method', 'contact', 'location', 'background',
   'interest', 'role', 'time', 'privateBudget', 'consent', 'source',
