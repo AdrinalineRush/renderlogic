@@ -47,12 +47,6 @@ body.rl-software-page .bg-glow-container { display:none; }
 .rl-software-page .rl-release-live, .rl-software-page .rl-release-flag { color:var(--signal); }
 .rl-software-page .rl-release-live::before, .rl-software-page .rl-release-flag::before { background:var(--signal); }
 .rl-software-page .rl-product-list { gap:1rem; align-items:stretch; }
-.rl-software-page .rl-workflow-map { background:#0e1d1e; border:1px solid #30413e; border-radius:.52rem; padding:clamp(1.25rem,2vw,1.85rem); }
-.rl-software-page .rl-workflow-map .rl-eyebrow { margin:0 0 .9rem; color:var(--signal); font-size:.69rem; }
-.rl-software-page .rl-workflow-map ol { margin:0; padding:0; list-style:none; }
-.rl-software-page .rl-workflow-map li { display:flex; align-items:center; gap:.9rem; border-top:1px solid var(--line); padding:.76rem 0; color:var(--quiet); font-size:.91rem; line-height:1.35; }
-.rl-software-page .rl-workflow-map li:last-child { padding-bottom:0; }
-.rl-software-page .rl-workflow-map li span { color:var(--signal); font:500 .75rem/1 ui-monospace,monospace; }
 .rl-software-page .rl-preview img { border:1px solid var(--line); border-radius:.48rem; height:auto; aspect-ratio:auto; object-fit:contain; background:#070c0d; }
 .rl-software-page .rl-preview figcaption { color:var(--faint); margin:.6rem 0 0; font-size:.73rem; }
 .rl-software-page .rl-preview figcaption a { color:var(--quiet); }
