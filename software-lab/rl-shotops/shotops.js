@@ -1,39 +1,50 @@
-// On wide screens the expanded explanation and its screenshot share one row.
-const panels = [...document.querySelectorAll('.steps details')];
-const stacked = matchMedia('(max-width: 925px)');
-function updatePanels() {
-  panels.forEach((panel) => {
-    panel.querySelector('summary').setAttribute('aria-disabled', String(!stacked.matches && panel.open));
-  });
-}
-panels.forEach((panel) => {
-  panel.querySelector('summary').addEventListener('click', (event) => {
-    if (panel.open) {
-      if (!stacked.matches) event.preventDefault();
-      return;
-    }
-    event.preventDefault();
-    panels.forEach((other) => (other.open = other === panel));
-    if (stacked.matches) panel.scrollIntoView({ block: 'start' });
-  });
-  panel.addEventListener('toggle', updatePanels);
-});
-stacked.addEventListener('change', () => {
-  if (!stacked.matches && !panels.some((item) => item.open)) panels[1].open = true;
-  updatePanels();
-});
-updatePanels();
-function showLinkedPanel() {
-  const aliases = { 'cloud-heading': 'studio', 'preview-heading': 'shot-list', 'shot-detail-heading': 'review' };
-  const id = location.hash.slice(1);
-  const panel = panels.find((item) => item.id === (aliases[id] || id));
-  if (!panel) return;
-  panels.forEach((other) => (other.open = other === panel));
-  panel.scrollIntoView({ block: 'center' });
-}
-showLinkedPanel();
-window.addEventListener('hashchange', showLinkedPanel);
+const preview = document.querySelector('.product-preview');
+const previewImage = preview.querySelector('img');
+const enlarge = document.querySelector('.enlarge');
+const views = document.querySelectorAll('.switcher a');
+const viewName = document.querySelector('#view-name');
 
+// These are ordinary links to full captures until the enhanced viewer is ready.
+views.forEach((view) => {
+  view.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (view.hasAttribute('aria-current')) return;
+    views.forEach((other) => other.removeAttribute('aria-current'));
+    view.setAttribute('aria-current', 'true');
+    preview.href = enlarge.href = previewImage.src = view.href;
+    previewImage.alt = view.dataset.alt;
+    const title = view.textContent.trim();
+    preview.setAttribute('aria-label', 'Enlarge the ShotOps ' + title + ' view');
+    viewName.textContent = 'Showing ' + title;
+    if (preview.getBoundingClientRect().top < 72 && preview.offsetHeight + 175 < innerHeight) {
+      preview.scrollIntoView({ block: 'start' });
+    }
+  });
+});
+
+const wipe = document.querySelector('#wipe');
+const frameLinks = document.querySelectorAll('[data-split]');
+function showComparison() {
+  wipe.parentElement.classList.toggle('complete', wipe.value === wipe.min || wipe.value === wipe.max);
+  frameLinks.forEach((link) => {
+    if (link.dataset.split === wipe.value) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+  wipe.parentElement.style.setProperty('--split', wipe.value + '%');
+  wipe.setAttribute('aria-valuetext', wipe.value + '% reference, ' + (100 - wipe.value) + '% version two');
+}
+frameLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    wipe.value = link.dataset.split;
+    showComparison();
+  });
+});
+wipe.addEventListener('input', showComparison);
+showComparison();
+wipe.parentElement.classList.add('interactive');
 const lightbox = document.querySelector('#lightbox');
 const full = new Image();
 const zoom = document.querySelector('#zoom');
@@ -53,13 +64,13 @@ full.addEventListener('load', fitScreenshot);
 window.addEventListener('resize', () => {
   if (lightbox.open) fitScreenshot();
 });
-document.querySelectorAll('.capture, .product-preview').forEach((link) => {
+document.querySelectorAll('.capture').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (!lightbox.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (!full.isConnected) viewport.append(full);
     full.src = link.href;
-    full.alt = link.querySelector('img').alt;
+    full.alt = link.dataset.alt || link.querySelector('img')?.alt || previewImage.alt;
     lightbox.setAttribute('aria-label', full.alt);
     lightbox.showModal();
     fitScreenshot();
