@@ -221,29 +221,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    const contactForm = document.getElementById('main-contact-form');
-    const contactFormStatus = document.getElementById('contact-form-status');
-    contactForm?.addEventListener('submit', (event) => {
-        event.preventDefault();
-        if (!contactForm.reportValidity()) return;
-
-        const formData = new FormData(contactForm);
-        const interest = String(formData.get('interest') || 'project');
-        const subject = `RenderLogic ${interest} inquiry from ${formData.get('name') || 'website visitor'}`;
-        const body = [
-            `Name: ${formData.get('name') || ''}`,
-            `Email: ${formData.get('email') || ''}`,
-            `Inquiry type: ${interest}`,
-            '',
-            String(formData.get('message') || '')
-        ].join('\n');
-
-        trackEvent('generate_lead', { inquiry_type: interest, contact_method: 'email' });
-        if (contactFormStatus) contactFormStatus.textContent = 'Opening your email app with this inquiry…';
-        window.location.href = `mailto:contact@renderlogic.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-
-
     // ==========================================
     // 4. Creative Studio Timeline Scanner
     // ==========================================

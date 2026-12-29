@@ -25,20 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
 
-    const contactForm = document.getElementById('seo-contact-form');
-    const contactStatus = document.getElementById('seo-contact-status');
-    contactForm?.addEventListener('submit', (event) => {
-        event.preventDefault();
-        if (!contactForm.reportValidity()) return;
-        const data = new FormData(contactForm);
-        const interest = String(data.get('interest') || 'project');
-        const subject = `RenderLogic ${interest} inquiry from ${data.get('name') || 'website visitor'}`;
-        const body = [`Name: ${data.get('name') || ''}`, `Email: ${data.get('email') || ''}`, `Inquiry type: ${interest}`, '', String(data.get('message') || '')].join('\n');
-        trackEvent('generate_lead', { inquiry_type: interest, contact_method: 'email' });
-        if (contactStatus) contactStatus.textContent = 'Opening your email app with this inquiry…';
-        window.location.href = `mailto:contact@renderlogic.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
-
     document.addEventListener('click', (event) => {
         const link = event.target.closest('a[href]');
         if (!link) return;

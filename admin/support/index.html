@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Support inbox · RenderLogic</title>
+  <link rel="icon" href="/assets/logo-day.png">
+  <link rel="stylesheet" href="/admin/support/styles.css">
+  <script src="/admin/support/app.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="inbox" viewBox="0 0 24 24"><path d="M3 13 6 5h12l3 8v6H3zM3 13h5l2 3h4l2-3h5"/></symbol>
+    <symbol id="refresh-icon" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m1 5a8 8 0 0 0 14 4l3-3M3 4v5h5m8 6h5v5"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="mail-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
+    <symbol id="reply-icon" viewBox="0 0 24 24"><path d="m10 6-7 6 7 6v-4c6 0 9 1 11 5 0-7-3-10-11-10z"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <main>
+    <section id="access" aria-labelledby="access-title">
+      <div class="access-card">
+        <div class="brand"><img src="/assets/logo-mark-white.png" alt="" width="32" height="32">RenderLogic</div>
+        <h1 id="access-title">Support inbox</h1>
+        <p>Sign in with your admin access key.</p>
+        <form id="login" method="post">
+          <label for="key">Admin access key</label>
+          <input id="key" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required maxlength="512" disabled>
+          <button class="primary" disabled>Sign in <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </form>
+        <noscript>Enable JavaScript to sign in.</noscript>
+        <p class="notice" id="login-message" role="status"></p>
+        <a href="/contact/?type=support">Need help? Submit a ticket</a>
+      </div>
+    </section>
+
+    <section id="workspace" aria-labelledby="inbox-title" hidden>
+      <header class="topbar">
+        <div class="brand"><img src="/assets/logo-mark-white.png" alt="" width="32" height="32">RenderLogic</div>
+        <h1 id="inbox-title">Support inbox</h1>
+        <button id="refresh" aria-label="Refresh inbox" title="Refresh inbox"><svg aria-hidden="true"><use href="#refresh-icon"/></svg></button>
+        <button id="settings" aria-label="Email settings" title="Email settings"><svg aria-hidden="true"><use href="#mail-icon"/></svg><span>Email settings</span></button>
+        <button id="logout">Sign out</button>
+      </header>
+      <p class="notice" id="session-message" role="alert"></p>
+      <div class="panels">
+        <nav class="filters" aria-label="Filter by ticket status">
+          <h2>Inbox</h2>
+          <div id="filters"></div>
+        </nav>
+        <section class="queue" aria-labelledby="queue-title">
+          <div class="tools">
+            <h2 id="queue-title">All tickets</h2>
+            <select id="status-filter" aria-label="Filter by ticket status"></select>
+            <form id="search" role="search">
+              <input type="search" id="query" placeholder="Search tickets" aria-label="Search tickets" autocapitalize="off" spellcheck="false" maxlength="100">
+              <button aria-label="Search tickets"><svg aria-hidden="true"><use href="#search-icon"/></svg></button>
+            </form>
+          </div>
+          <div id="rows"></div>
+          <footer class="pagination">
+            <span id="page-range" role="status"></span>
+            <button id="previous" aria-label="Previous page"><svg aria-hidden="true"><use href="#left"/></svg></button>
+            <button id="next" aria-label="Next page"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          </footer>
+        </section>
+        <section class="reader" aria-label="Ticket details">
+          <button id="back"><svg aria-hidden="true"><use href="#left"/></svg> Inbox</button>
+          <div class="empty" id="placeholder" role="status"></div>
+          <article id="details" aria-labelledby="subject" hidden>
+            <div class="ticket-id"><span id="number"></span><span id="category"></span><span id="product"></span></div>
+            <h2 id="subject" tabindex="-1"></h2>
+            <div class="routing">
+              <label>Status<select id="status"></select></label>
+              <label>Priority<select id="priority"></select></label>
+              <button id="update" disabled>Save changes</button>
+            </div>
+            <p class="notice" id="feedback" role="status"></p>
+            <div class="history">
+              <div class="original">
+                <div class="event-heading"><strong id="requester"></strong><time id="created"></time></div>
+                <span id="email"></span>
+                <p class="body" id="message"></p>
+                <span class="delivery" id="confirmation"></span>
+              </div>
+              <div id="events"></div>
+            </div>
+            <form id="compose" method="post">
+              <div class="modes" role="group" aria-label="Message type">
+                <button type="button" id="note" aria-pressed="true"><svg aria-hidden="true"><use href="#lock"/></svg>Private note</button>
+                <button type="button" id="reply" aria-pressed="false"><svg aria-hidden="true"><use href="#reply-icon"/></svg>Email reply</button>
+              </div>
+              <label id="audience" for="draft"></label>
+              <textarea id="draft" rows="4" required maxlength="4000" spellcheck="false" autocomplete="off"></textarea>
+              <div class="submit-row">
+                <small id="length"></small>
+                <button class="primary" id="submit" disabled>Save note</button>
+              </div>
+              <p id="compose-feedback" class="notice" role="status"></p>
+            </form>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="recipient">
+    <h2 id="confirm-title">Send this email?</h2>
+    <p id="recipient"></p>
+    <p class="body" id="outgoing"></p>
+    <div class="confirm-actions">
+      <button id="cancel" autofocus>Keep editing</button>
+      <button class="primary" id="send">Send email</button>
+    </div>
+  </dialog>
+  <dialog id="mail" aria-labelledby="mail-title">
+    <div class="mail-heading">
+      <h2 id="mail-title">Email settings</h2>
+      <button id="mail-close" autofocus>Close</button>
+    </div>
+    <p id="mail-status" class="notice" role="status"></p>
+    <div id="mail-info" hidden>
+      <dl>
+        <div><dt>Confirmation emails</dt><dd id="mail-enabled"></dd></div>
+        <div><dt>Sender</dt><dd id="mail-from"></dd></div>
+        <div><dt>Queued emails</dt><dd id="mail-queue"></dd></div>
+      </dl>
+      <form id="mail-form" method="post">
+        <p>In Zoho CPaaS (ZeptoMail), open your verified RenderLogic Agent. Under SMTP/API, copy the Send Mail Token.</p>
+        <a href="https://www.zoho.com/mail/help/adminconsole/transactional-email-integration.html" rel="noopener noreferrer" target="_blank">Zoho setup guide</a>
+        <label for="region">Zoho region</label>
+        <select id="region">
+          <option value="in">India (.in)</option>
+          <option value="com">United States (.com)</option>
+          <option value="eu">Europe (.eu)</option>
+        </select>
+        <label for="token">Send Mail Token</label>
+        <input type="password" id="token" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048" required>
+        <p class="mail-warning">A test email will go to contact@renderlogic.in. If Zoho accepts it, the new token will be saved and queued emails will retry automatically.</p>
+        <button class="primary" id="test-mail">Send test and save</button>
+      </form>
+    </div>
+    <p id="mail-result" class="notice" role="status"></p>
+  </dialog>
+</body>
+</html>

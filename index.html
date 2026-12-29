@@ -210,6 +210,8 @@
     <link rel="stylesheet" href="/home.css">
     <link rel="stylesheet" href="/software-lab/product-pages.css">
     <link rel="stylesheet" href="/software-lab/software-explorer.css">
+    <link rel="stylesheet" href="/support-form.css">
+    <script src="/support-form.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="/visit-alerts.js"></script>
 </head>
@@ -1165,6 +1167,7 @@
                     <span class="badge">Help & FAQ</span>
                     <h2 class="section-title">Support Center</h2>
                     <p class="section-subtitle">Find resources, setup guides, and troubleshooting steps for RenderLogic software products.</p>
+                    <a class="btn btn-primary" href="/contact/?type=support">Open a support ticket</a>
                 </div>
                 
                 <div class="support-faq-wrapper">
@@ -1279,38 +1282,12 @@
         <section id="tab-contact" class="tab-content">
             <div class="container">
                 <div class="contact-box text-center">
-                    <h2 class="section-title">Let's Collaborate</h2>
-                    <p class="contact-subtitle">Have a post-production project, a software inquiry, or want to discuss a custom tool? Let's connect.</p>
-                    
-                    <!-- Contact Form -->
-                    <form class="contact-form glass-card" id="main-contact-form" action="mailto:contact@renderlogic.in" method="POST" enctype="text/plain">
-                        <div class="form-row">
-                            <div class="form-half">
-                                <label for="contact-name">Name</label>
-                                <input type="text" id="contact-name" name="name" placeholder="Your Name" autocomplete="name" required>
-                            </div>
-                            <div class="form-half">
-                                <label for="contact-email">Email</label>
-                                <input type="email" id="contact-email" name="email" placeholder="Your Email" autocomplete="email" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-interest">Inquiry Type</label>
-                            <select id="contact-interest" name="interest" required>
-                                <option value="film">Film Editing & Directing</option>
-                                <option value="color">DI Color Grading & VFX</option>
-                                <option value="software">Lipi &amp; Software Support</option>
-                                <option value="custom">Custom Development Project</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-message">Message</label>
-                            <textarea id="contact-message" name="message" rows="6" minlength="20" placeholder="Describe your project, inquiry, or idea..." required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full-width" id="btn-submit-contact">Send Message</button>
-                        <p class="form-status" id="contact-form-status" role="status" aria-live="polite"></p>
-                    </form>
-                    
+                    <h2 class="section-title">Contact &amp; support</h2>
+                    <p class="contact-subtitle">Get software support, request a demo or tell us about your project.</p>
+                    <section class="ticket-panel" data-ticket-form="main-contact-form" aria-label="Submit a request">
+                        <p>The ticket form needs JavaScript. If it doesn’t load, email <a href="mailto:contact@renderlogic.in">contact@renderlogic.in</a> or call us.</p>
+                    </section>
+
                     <div class="email-container" id="email-address-box">
                         <span class="email-text" id="email-address">contact@renderlogic.in</span>
                         <button type="button" class="btn-copy" id="btn-copy-email" aria-label="Copy email address" title="Copy to Clipboard">
