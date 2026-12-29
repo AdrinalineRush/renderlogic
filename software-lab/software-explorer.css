@@ -56,3 +56,93 @@
 @media (max-width: 640px) {
     .rl-explorer-card.rl-explorer-card--brief { grid-template-columns: minmax(0,1fr); }
 }
+
+.rl-lab-design .rl-explorer .rl-group-title { scroll-margin-top: 6.25rem; }
+
+/* The Software Lab and the homepage both feature the Saltglass demo from ShotOps. */
+.shotops-feature {
+    --shotops-lime: #cfff00;
+    scroll-margin-top: 6.25rem;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+    gap: 6%;
+    align-items: center;
+    padding: clamp(1.7rem, 3.6vw, 3.25rem);
+    color: #f5f6f8;
+    background: #041015;
+    border: 1px solid #2d4045;
+    border-radius: .65rem;
+    overflow: hidden;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.shotops-feature::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 25%;
+    background:
+        linear-gradient(to right, #041015, transparent 14%),
+        linear-gradient(0deg, #030c13ad, transparent 40%),
+        url("/software-lab/rl-shotops/saltglass/coast.webp") left center / cover no-repeat;
+}
+.shotops-feature a { color: inherit; text-decoration: none; }
+.shotops-feature a:focus-visible { outline: 2px solid var(--shotops-lime); outline-offset: 5px; }
+.shotops-feature svg { width: 1.04rem; height: 1.04rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shotops-state, .shotops-actions, .shotops-actions a, .shotops-film, .shotops-screen span { display: flex; align-items: center; gap: .6rem; }
+.shotops-intro { container: shotops-intro / inline-size; }
+.shotops-state { color: #ced9dd; font-size: .8rem; font-weight: 500; }
+.shotops-state::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: var(--shotops-lime); }
+.rl-explorer .shotops-feature .shotops-heading { margin: 1.1rem 0 1.4rem; color: #f5f6f8; font: 600 clamp(.66rem,.9vw,.78rem)/1.4 Inter, sans-serif; letter-spacing: .16em; }
+.shotops-heading img { display: block; width: min(96%, 21rem); height: auto; margin-left: -3.5%; }
+.shotops-heading span { display: block; margin-top: .32rem; text-transform: uppercase; }
+.rl-explorer .shotops-feature .shotops-intro p { font-size: clamp(1.1rem,1.52vw,1.34rem); line-height: 1.4; margin: 0; color: #ecf1f4; max-width: 31ch; text-wrap: balance; letter-spacing: -.02em; }
+.shotops-actions { margin-top: 1.6rem; flex-wrap: wrap; gap: .7rem; }
+.shotops-actions a { min-height: 45px; border: 1px solid #ffffff57; background: #060f15a8; border-radius: .45rem; padding: .65rem 1rem; justify-content: center; font-size: .86rem; line-height: 1.3; font-weight: 600; letter-spacing: -.015em; }
+.shotops-actions a:hover { border-color: #fff; background: #26303a; }
+.shotops-actions a:first-child { background: var(--shotops-lime); border-color: transparent; color: #101505; }
+.shotops-actions a:first-child:hover { background: #e3ff65; }
+.shotops-feature .shotops-film { margin-top: .75rem; min-height: 40px; width: fit-content; font-size: .84rem; color: #d1dce1; line-height: 1.35; }
+.shotops-film span { color: #849398; }
+.shotops-film svg, .shotops-screen svg { width: .9rem; height: .9rem; }
+.shotops-screen { display: block; border-radius: .56rem; cursor: zoom-in; }
+.shotops-screen img { display: block; width: 100%; height: auto; border-radius: inherit; outline: 1px solid #ffffff4a; box-shadow: 0 18px 50px -10px #000b; }
+.shotops-screen > span { justify-content: space-between; margin-top: .9rem; font-size: .78rem; font-weight: 500; color: #d1dce1; }
+.shotops-screen span span { color: #fff; gap: .45rem; }
+.shotops-feature .shotops-film:hover, .shotops-screen:hover span span { color: var(--shotops-lime); }
+@media (max-width: 1120px) {
+    .shotops-feature { grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: 5%; padding: 1.8rem; }
+    .shotops-feature::before { left: 27.5%; }
+}
+@media (max-width: 900px) {
+    .shotops-feature { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 2rem; }
+    .shotops-feature::before { inset: 0; background: linear-gradient(180deg, transparent 43%, #041015 72%), radial-gradient(ellipse 55% 43% at 50% 24%, #041015, #041015aa 62%, transparent), url("/software-lab/rl-shotops/saltglass/coast.webp") 6% top / auto 34rem no-repeat; }
+    .shotops-intro { display: grid; justify-items: center; text-align: center; }
+    .rl-explorer .shotops-feature .shotops-heading { width: 100%; margin: .75rem 0 1rem; }
+    .shotops-heading img { margin: 0 auto; width: min(96%,19rem); }
+    .shotops-actions { justify-content: center; margin-top: 1.3rem; }
+    .shotops-feature .shotops-film { margin-top: .6rem; }
+}
+@media (max-width: 560px) {
+    .shotops-feature { padding: 1.6rem .85rem 1rem; gap: 1rem; }
+    .shotops-feature::before { background: linear-gradient(180deg, #041015 18%, #041015a8 62%, #041015 88%), url("/software-lab/rl-shotops/saltglass/coast.webp") center top / auto 30rem no-repeat; }
+    .shotops-heading img { width: min(90%,17rem); }
+    .rl-explorer .shotops-feature .shotops-heading { font-size: .62rem; letter-spacing: .14em; }
+    .rl-explorer .shotops-feature .shotops-intro p { font-size: 1.01rem; }
+    .shotops-feature .shotops-film { gap: .45rem; font-size: .77rem; }
+    .shotops-screen > span { font-size: .72rem; }
+}
+@container shotops-intro (max-width: 355px) {
+    .shotops-actions { gap: .55rem; }
+    .shotops-actions a { font-size: .81rem; padding-inline: .72rem; gap: .32rem; }
+}
+@container shotops-intro (max-width: 315px) {
+    .shotops-actions a { font-size: .78rem; padding-inline: .65rem; }
+    .shotops-actions a:first-child svg { display: none; }
+}
+@container shotops-intro (max-width: 278px) {
+    .shotops-actions { flex-direction: column; width: 100%; }
+    .shotops-actions a { width: 100%; }
+    .shotops-feature .shotops-film { font-size: .73rem; gap: .36rem; }
+}
