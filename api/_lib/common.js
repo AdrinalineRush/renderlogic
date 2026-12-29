@@ -20,6 +20,27 @@ function field(value, min, max, multiline = false) {
     fail(400, 'Please check the request fields.');
   return value.trim();
 }
+function validateRequest(b) {
+  if (
+    b.website ||
+    typeof b.requestId !== 'string' ||
+    !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(b.requestId)
+  )
+    fail(400, 'Invalid request. Reload the page and try again.');
+}
+function emailField(value) {
+  const email = field(value, 5, 254);
+  if (
+    !/^[a-z0-9.!#$%&'*+/=?^_{`|}~-]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(
+      email,
+    ) ||
+    email.includes('..') ||
+    email.startsWith('.') ||
+    email.includes('.@')
+  )
+    fail(400, 'Enter a valid email address.');
+  return email;
+}
 async function retry(fn) {
   for (let i = 0; ; i++) {
     try {
@@ -39,4 +60,4 @@ async function counter(db, key, max, period = 3600000) {
   if (++row.data.count > max) fail(429, 'Too many requests. Please try again later.');
   return row;
 }
-module.exports = { digest, random, equal, fail, field, retry, create, counter };
+module.exports = { digest, random, equal, fail, field, validateRequest, emailField, retry, create, counter };

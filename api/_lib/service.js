@@ -1,6 +1,7 @@
 'use strict';
 const { digest, random, equal, fail, retry, create, counter } = require('./common');
 const { tickets } = require('./tickets');
+const { partnerships } = require('./partnerships');
 const { queue } = require('./queue');
 
 const cookieName = '__Host-rl-support';
@@ -16,6 +17,7 @@ const cookie = (value) =>
 function service(db, send) {
   const mail = queue(db, send);
   const inbox = tickets(db, mail);
+  const leads = partnerships(db, mail);
 
   async function login(key, ip) {
     const auth = await db.read('config/auth');
@@ -54,7 +56,8 @@ function service(db, send) {
       const bearer = headers.authorization?.match(/^Bearer ([\w-]{43})$/)?.[1];
       if (!bearer || !equal(digest(bearer), (await db.read('config/auth')).data?.cronHash))
         fail(401, 'Unauthorized.');
-      return { body: await mail.sweep() };
+      const [result] = await Promise.all([mail.sweep(), leads.purge()]);
+      return { body: result };
     }
     const host = headers.host;
     if (
@@ -81,6 +84,7 @@ function service(db, send) {
       }
       if (!body || typeof body !== 'object' || Array.isArray(body)) fail(400, 'Invalid request.');
     }
+    if (path === '/partnerships' && method === 'POST') return leads.submit(body, ip);
     if (path === '/tickets' && method === 'POST') return inbox.submit(body, ip);
     if (path === '/session' && method === 'POST') return login(body.key, ip);
     const session = await authenticate(headers);
@@ -99,6 +103,12 @@ function service(db, send) {
     }
     if (path === '/admin/mail' && method === 'GET') return { body: await mail.settings() };
     if (path === '/admin/mail' && method === 'POST') return { body: await mail.configure(body, ip) };
+    if (path === '/admin/partnerships' && method === 'GET') return { body: await leads.list() };
+    if (path === '/admin/partnerships' && method === 'POST') return leads.submit(body, ip, true);
+    const lead = path.match(/^\/admin\/partnerships\/(FP-[A-F0-9]{16})$/)?.[1];
+    if (lead && method === 'PATCH') return { body: await leads.update(lead, body) };
+    if (lead && method === 'DELETE')
+      return { body: await leads.remove(lead, params.get('updatedAt')) };
     if (path === '/admin/tickets' && method === 'GET') return { body: await inbox.list(params) };
     const id = path.match(/^\/admin\/tickets\/(RL-[A-F0-9]{16})$/)?.[1];
     if (id && method === 'GET') return { body: await inbox.detail(id) };

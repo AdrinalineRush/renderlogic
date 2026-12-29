@@ -35,6 +35,13 @@ function buildMessage(message) {
     subject = 'RenderLogic Support email test';
     textbody =
       'This test email was requested from the RenderLogic support inbox to verify outgoing mail.';
+  } else if (kind === 'partnership') {
+    if (typeof id !== 'string' || !/^FP-[A-F0-9]{16}$/.test(id))
+      throw mailError('Invalid partnership reference.');
+    subject = '[' + id + '] Film partnership';
+    textbody =
+      'A film partnership enquiry was recorded with reference ' + id +
+      '.\n\nSign in to review it at https://www.renderlogic.in/admin/support/#partnerships';
   } else {
     if (
       !['confirmation', 'reply'].includes(kind) ||
@@ -48,7 +55,9 @@ function buildMessage(message) {
       throw mailError('Invalid support email details.');
     }
     if (kind === 'confirmation') {
-      subject = '[' + id + '] We received your support request';
+      subject = '[' + id + (message.category === 'film'
+        ? '] We received your film services enquiry'
+        : '] We received your support request');
       textbody =
         'Thanks for contacting RenderLogic. Your ticket ID is ' +
         id +
@@ -65,7 +74,7 @@ function buildMessage(message) {
   return {
     from: sender,
     reply_to: [sender],
-    to: [{ email_address: { address: kind === 'test' ? sender.address : to } }],
+    to: [{ email_address: { address: ['test', 'partnership'].includes(kind) ? sender.address : to } }],
     subject,
     textbody,
     track_clicks: false,

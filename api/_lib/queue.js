@@ -24,15 +24,24 @@ function queue(db, send) {
     });
     if (!claimed) return 'queued';
     const { id, event, attempts } = claimed;
+    const partnership = event === 'partnership';
     const ticketPath = 'tickets/' + id;
-    const eventPath = ticketPath + '/history/' + event;
+    const eventPath = partnership ? 'partnerships/' + id : ticketPath + '/history/' + event;
     const confirmation = event === 'created';
     let status = 'uncertain';
     if (!claimed.abandoned) {
-      const [ticket, entry] = await Promise.all([db.read(ticketPath), db.read(eventPath)]);
-      if (!ticket.data || entry.data?.emailStatus !== 'queued') throw Error('Invalid delivery');
-      const mail = { to: ticket.data.email, id, kind: confirmation ? 'confirmation' : 'reply' };
-      if (!confirmation) mail.body = entry.data.body;
+      let mail;
+      if (partnership) {
+        const { data } = await db.read(eventPath);
+        if (!data || data.expires <= Date.now() || data.emailStatus !== 'queued') return 'queued';
+        mail = { to: from, id, kind: 'partnership' };
+      } else {
+        const [ticket, entry] = await Promise.all([db.read(ticketPath), db.read(eventPath)]);
+        if (!ticket.data || entry.data?.emailStatus !== 'queued') throw Error('Invalid delivery');
+        mail = { to: ticket.data.email, id, kind: confirmation ? 'confirmation' : 'reply' };
+        if (!confirmation) mail.body = entry.data.body;
+        else if (ticket.data.category === 'film') mail.category = 'film';
+      }
       try {
         if (await send(config, mail)) status = 'sent';
       } catch (error) {
@@ -52,6 +61,7 @@ function queue(db, send) {
           (confirmation ? [eventPath, ticketPath] : [eventPath]).map((p) => db.read(p)),
         );
         for (const u of updates) {
+          if (partnership && !u.data) return status; // Deleted while the notice was in flight.
           u.data.emailStatus = status;
           changes.push(u);
         }

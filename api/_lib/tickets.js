@@ -1,5 +1,5 @@
 'use strict';
-const { digest, random, fail, field, retry, create, counter } = require('./common');
+const { digest, random, fail, field, validateRequest, emailField, retry, create, counter } = require('./common');
 const { job } = require('./queue');
 const statuses = ['open', 'in_progress', 'waiting', 'resolved', 'closed'];
 const products = [
@@ -14,23 +14,9 @@ const products = [
   'Other',
 ];
 function validate(b) {
-  if (
-    b.website ||
-    typeof b.requestId !== 'string' ||
-    !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(b.requestId)
-  )
-    fail(400, 'Invalid request. Reload the page and try again.');
+  validateRequest(b);
   const name = field(b.name, 2, 100),
-    email = field(b.email, 5, 254);
-  if (
-    !/^[a-z0-9.!#$%&'*+/=?^_{`|}~-]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(
-      email,
-    ) ||
-    email.includes('..') ||
-    email.startsWith('.') ||
-    email.includes('.@')
-  )
-    fail(400, 'Enter a valid email address.');
+    email = emailField(b.email);
   const { category, product = '' } = b;
   if (!['support', 'demo', 'film', 'vfx', 'development', 'general'].includes(category))
     fail(400, 'Select a request type.');
