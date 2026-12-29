@@ -158,8 +158,8 @@ test('local links, page fragments, scripts, images, downloads and CSS resources 
         }
     }
     for (const [, ref] of read('/analytics.js').matchAll(/import\(['"]([^'"]+)['"]\)/g)) check('/analytics.js', ref);
-    // Static destinations used by the home page's film dialog and legacy hash redirects.
-    for (const path of ['/home.js', '/script.js']) {
+    // Static destinations used by the film dialogs and legacy hash redirects.
+    for (const path of ['/home.js', '/script.js', '/film-making/films.js']) {
         for (const [, ref] of read(path).matchAll(/['"](\/[a-z0-9-]+\/[a-z0-9/-]*)['"]/gi)) check(path, ref);
     }
     for (const path of styles) {
@@ -171,4 +171,31 @@ test('local links, page fragments, scripts, images, downloads and CSS resources 
     const frames = JSON.parse(read(demo + 'shots.js').replace(/^window\.SHOTS\s*=\s*/, '').replace(/;\s*$/, ''));
     for (const { image } of frames) check(demo, image);
     assert.deepEqual([...errors], []);
+});
+
+test('film posters match the homepage and each campaign has a matching video and direct link', () => {
+    const { tags } = pages.get('/film-making/');
+    const featured = pages.get('/').tags.filter(t => t['data-film']).map(t => t['data-film']);
+    const posters = tags.filter(t => t['data-synopsis']).map(t => t.href);
+    assert.ok(featured.length);
+    assert.deepEqual(posters.sort(), featured.map(slug => '/assets/homepage/' + slug + '.webp').sort());
+    const players = tags.filter(t => t.tag === 'video');
+    const tracks = tags.filter(t => t.tag === 'a' && t.href?.endsWith('.mp4'));
+    assert.ok(players.length && players.every(t => t.poster && t.preload === 'none' && t['aria-label']));
+    assert.equal(tracks.length, players.length);
+    assert.deepEqual(tracks.map(t => t.href), tags.filter(t => t.type === 'video/mp4').map(t => t.src));
+});
+
+test('the software directory matches the published catalogue and keeps the demo and download distinct', () => {
+    const { scripts, tags } = pages.get('/software-lab/');
+    const graph = JSON.parse(scripts.find(t => t.type === 'application/ld+json').body)['@graph'];
+    const products = graph.find(entry => entry['@type'] === 'ItemList').itemListElement;
+    const destinations = tags.filter(t => t['data-cta']?.endsWith('_product')).map(t => new URL(t.href, origin).href);
+    assert.deepEqual(destinations, products.map(item => item.url));
+    assert.equal(tags.find(t => t['data-cta'] === 'shotops_enquiry').href, '/contact/?type=demo&product=rl-shotops');
+    assert.match(tags.find(t => t['data-cta'] === 'rl_guides_download').href, /^\/downloads\/RL-Guides-.*\.pkg$/);
+    const screens = tags.filter(t => t.class?.split(' ').includes('app-view'));
+    const controls = tags.filter(t => t['aria-pressed']);
+    assert.equal(controls.length, screens.length);
+    assert.equal(controls.filter(t => t['aria-pressed'] === 'true').length, 1);
 });
