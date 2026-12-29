@@ -11,6 +11,7 @@
   <link rel="icon" href="/assets/logo-day.png">
   <link rel="stylesheet" href="/admin/support/styles.css">
   <link rel="stylesheet" href="/admin/support/partnerships.css">
+  <script src="/admin/support/outcomes.js" defer></script>
   <script src="/admin/support/partnerships.js" defer></script>
   <script src="/admin/support/app.js" defer></script>
 </head>
@@ -50,11 +51,13 @@
         <div id="desk-switch" role="group" aria-label="Choose register" hidden>
           <button id="ticket-inbox" aria-controls="tickets" aria-pressed="true">Support tickets</button>
           <button id="open-partnerships" aria-controls="partnerships" aria-pressed="false">Film partnerships</button>
+          <button id="open-outcomes" aria-controls="outcomes" aria-haspopup="dialog">Outcomes</button>
         </div>
         <button id="refresh" aria-label="Refresh inbox" title="Refresh inbox"><svg aria-hidden="true"><use href="#refresh-icon"/></svg></button>
         <button id="settings" aria-label="Email settings" title="Email settings"><svg aria-hidden="true"><use href="#mail-icon"/></svg><span>Email settings</span></button>
         <button id="logout">Sign out</button>
       </header>
+      <p class="notice" id="delivery-health" role="status"></p>
       <p class="notice" id="session-message" role="alert"></p>
       <div class="panels" id="tickets">
         <nav class="filters" aria-label="Filter by ticket status">
@@ -126,6 +129,7 @@
           <p class="notice" id="register-status" role="status"></p>
           <section class="week" aria-labelledby="week-title">
             <h3 id="week-title">Last 7 days · India time</h3>
+            <p>Partnerships only. Direct service enquiries appear below and in Outcomes.</p>
             <dl id="lead-totals">
               <div><dt>Enquiries</dt><dd id="lead-enquiries">—</dd></div>
               <div><dt>Newly qualified</dt><dd id="lead-qualified">—</dd></div>
@@ -144,7 +148,7 @@
           </section>
           <div class="register-tools">
             <h3>Enquiries <span id="lead-count" role="status"></span></h3>
-            <input type="search" id="lead-search" placeholder="Search name or city" aria-label="Search by name, city or enquiry ID" autocomplete="off" spellcheck="false" maxlength="100">
+            <input type="search" id="lead-search" placeholder="Search name, city or ID" aria-label="Search by name, city, enquiry or agent ID" autocomplete="off" spellcheck="false" maxlength="100">
             <select id="lead-filter" aria-label="Filter by partnership stage"><option value="">All stages</option></select>
           </div>
           <div id="lead-list"></div>
@@ -161,10 +165,11 @@
     <p class="lead-caption" id="lead-id"></p>
     <dl id="lead-facts"></dl>
     <form id="edit-lead" method="post" autocomplete="off">
-      <div class="lead-fields">
+      <div class="lead-fields" id="lead-routing">
         <label>Stage<select id="lead-stage"></select></label>
         <label>How they found us<select id="lead-source"></select></label>
       </div>
+      <p class="lead-caption" id="lead-outcome-tip">Use Outcomes to record confirmed milestones and assign a follow-up.</p>
       <div class="lead-actions">
         <button type="button" class="danger" id="delete-lead">Delete enquiry</button>
         <button class="primary" id="save-lead" disabled>Save changes</button>
@@ -187,6 +192,7 @@
     <p class="lead-caption">For an inbound call or message. Saving creates a private record without sending an email. Leave out financial documents, budget amounts and identity numbers.</p>
     <form id="new-lead" method="post" autocomplete="off" spellcheck="false">
       <div class="lead-fields">
+        <label class="lead-wide">Purpose<select name="category"><option value="">Film partnership</option><option value="film">Film production or editing</option><option value="vfx">Colour grading or VFX</option></select></label>
         <label>Name<input name="name" minlength="2" maxlength="100" required autofocus></label>
         <label>City or country<input name="location" minlength="2" maxlength="100" required></label>
         <label>Preferred contact<select name="method"><option value="call">Phone call</option><option value="whatsapp">WhatsApp</option><option value="email">Email</option></select></label>
@@ -202,6 +208,59 @@
       <p class="notice" role="status" id="intake-status"></p>
       <button class="primary" id="save-intake">Save enquiry</button>
     </form>
+  </dialog>
+  <dialog id="outcomes" class="lead-modal" aria-labelledby="outcome-title">
+    <div class="mail-heading">
+      <h2 id="outcome-title">Commercial outcomes</h2>
+      <button id="close-outcomes" type="button" autofocus>Close</button>
+    </div>
+    <p class="lead-caption" id="outcome-health"></p>
+    <section id="outcome-overview">
+      <div class="lead-fields">
+        <label>Show<select id="outcome-kind"><option value="partnership">Film partnerships</option><option value="service">All film services</option><option value="film">Production and editing</option><option value="vfx">Colour and VFX</option></select></label>
+        <label>Period in India time<select id="outcome-period"><option value="rolling">Last seven days</option><option value="fixed">Last complete Wed–Tue</option></select></label>
+        <label>Source<select id="outcome-source"></select></label>
+        <label>Campaign<select id="outcome-campaign"></select></label>
+      </div>
+      <div class="week">
+        <h3 id="outcome-range"></h3>
+        <table aria-label="Recorded milestones compared with prior seven days">
+          <thead><tr><th scope="col">Milestone</th><th scope="col">Current</th><th scope="col">Prior</th></tr></thead>
+          <tbody id="outcome-totals"></tbody>
+        </table>
+        <p>First recorded dates for retained enquiries. Shared agent IDs count once per milestone within each group. Review overlaps before counting investors. No stage implies completion of any other stage.</p>
+      </div>
+      <h3>Follow-up · all dates</h3>
+      <p id="outcome-issues" class="lead-caption"></p>
+      <div class="lead-fields">
+        <label>Find an enquiry<input type="search" id="outcome-search" placeholder="Ticket or agent ID" autocomplete="off"></label>
+        <label>Show<select id="outcome-filter"><option value="">All enquiries</option><option value="priority">Ready for personal review</option><option value="overdue">Overdue</option><option value="unreviewed">New over 24 hours</option><option value="unplanned">Missing next step</option><option value="duplicate">Shared agent IDs</option><option value="delivery">Delivery concerns</option></select></label>
+      </div>
+      <div id="outcome-rows"></div>
+    </section>
+    <form id="outcome-editor" method="post" autocomplete="off" hidden>
+      <button type="button" id="back-outcomes">Back to overview</button>
+      <h3 id="outcome-reference"></h3>
+      <p class="lead-caption" id="outcome-history"></p>
+      <div class="lead-fields">
+        <label>Recorded stage<select name="stage"></select></label>
+        <label>Discovery source<select name="source"></select></label>
+        <label>Agent ID (optional)<input name="alias" placeholder="S-D01-01 or P-001" maxlength="10" autocapitalize="characters" spellcheck="false"></label>
+        <label>Owner<select name="owner"><option value="">Unassigned</option><option value="achu">Achu</option><option value="duet">Duet</option><option value="dots">Dots</option></select></label>
+        <label>Next action<select name="action"><option value="">No action set</option><option value="verify">Verify fit</option><option value="respond">Prepare response</option><option value="approve">Seek approval</option><option value="brief">Clarify brief</option><option value="meet">Arrange meeting</option><option value="review">Review project</option><option value="proposal">Prepare proposal</option><option value="check">Check outcome</option></select></label>
+        <label>Due date in India<input name="due" type="date"></label>
+      </div>
+      <details id="priority-details">
+        <summary>Evidence and priority · <span id="priority-value" aria-live="polite"></span></summary>
+        <p class="lead-caption">Use recent evidence of an open project. A dated indirect signal earns half the points. Leave assumptions unknown. The score only guides review.</p>
+        <div id="priority-fields" class="lead-fields"></div>
+        <p class="lead-caption" id="priority-explanation"></p>
+      </details>
+      <label id="outcome-confirm" class="lead-check" hidden><input name="confirmed" type="checkbox">Achu verified this specific outcome. No amount or agreement is being recorded.</label>
+      <p class="lead-caption">Private record only. This does not dispatch a message, change support status, grant approval or assign an agent task. Enter only an anonymous agent ID.</p>
+      <button class="primary" id="save-outcome">Save outcome</button>
+    </form>
+    <p id="outcome-result" class="notice" role="status"></p>
   </dialog>
   <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="recipient">
     <h2 id="confirm-title">Send this email?</h2>

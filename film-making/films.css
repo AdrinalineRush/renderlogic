@@ -79,9 +79,20 @@ tr + tr, tbody { border-top: 1px solid var(--line); }
 .notes h2 { margin-block: 18px; font-size: clamp(38px, 4vw, 56px); }
 .notes .actions { margin-top: 30px; }
 .story:not(:empty) { margin-top: 16px; }
+.brand-reel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(30px, 6vw, 92px);
+}
+.brand-reel .kicker, .brand-reel .metadata { margin-bottom: 14px; }
+.brand-reel .copy { margin-top: 18px; max-width: 43ch; }
+.brand-reel .actions { margin-top: 24px; gap: 8px 22px; }
+.brand-reel .spot { border-left: 1px solid var(--line); padding-left: clamp(28px, 6vw, 92px); }
+.brand-reel .metadata { color: var(--accent); }
+.brand-reel .spot .copy { margin-bottom: 16px; }
 .campaigns, #services { display: grid; grid-template-columns: 34% 59%; align-items: center; justify-content: space-between; }
 :is(.playlist, #services) .copy { margin-top: 22px; max-width: 30em; }
-.playlist .actions { margin-top: 24px; gap: 10px clamp(14px, 1.5vw, 26px); font-size: clamp(14px, 1.1vw, 17px); }
 .tracks { margin-top: clamp(24px, 2.7vw, 54px); }
 .tracks a {
     display: grid;
@@ -132,10 +143,11 @@ tr + tr, tbody { border-top: 1px solid var(--line); }
 }
 @media (max-width: 800px) {
     .campaigns, #services { grid-template-columns: 1fr; gap: 26px; }
+    .brand-reel { grid-template-columns: 1fr; }
+    .brand-reel .spot { border-left: 0; padding: 26px 0 0; border-top: 1px solid var(--line); }
     .campaigns { gap: 0; }
     .playlist { display: contents; }
-    .playlist .actions { margin-block: 20px 26px; }
-    .screen { grid-row: 4; }
+    .screen { grid-row: 3; margin-top: 22px; }
     .tracks { margin-block: 12px; }
     .tracks a:first-child { border-top: none; }
     .poster { width: 27.5vw; }
@@ -176,6 +188,9 @@ tr + tr, tbody { border-top: 1px solid var(--line); }
     .notes h2 { margin-block: 12px; font-size: 34px; }
     .notes .copy { font-size: 16px; }
     .notes .actions { margin-top: 18px; }
+}
+@media (max-width: 450px) {
+    .brand-reel .actions .pill { width: 100%; }
 }
 @media (max-width: 420px) {
     .index-toggle svg { display: none; }

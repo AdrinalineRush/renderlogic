@@ -54,6 +54,7 @@
 
     const query = new URLSearchParams(location.search);
     const category = query.get('type');
+    let chosenRoute = query.get('source');
     if (Object.hasOwn(categories, category)) fields.category.value = category;
     const slug = (query.get('product') || '').toLowerCase();
     const product = products.find(name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug);
@@ -69,8 +70,44 @@
         fields.product.required = needsProduct;
         submit.textContent = categories[value][1];
         hint.textContent = categories[value][2];
+        const film = value === 'film' || value === 'vfx';
+        form.querySelector('legend').textContent = film ? 'Tell us about your project' : 'Submit a request';
+        if (film) {
+            const route = chosenRoute;
+            if (value === 'film' && ['brand-films','achu-commercials'].includes(route)) {
+                hint.textContent = 'What are you launching, for whom and when? Include shoot location, markets, versions and usage if known.';
+            } else if (value === 'film' && route === 'editing') {
+                hint.textContent = 'Share the footage format, expected running time, edit stage and target launch or festival date.';
+            }
+            hint.textContent += ' A budget range and who approves the work are helpful if you can share them.';
+        }
     }
     fields.category.addEventListener('change', updateCategory);
+    // A visitor who changes services should never lose a partially written brief.
+    for (const link of document.querySelectorAll('.contact-routes a')) {
+        const target = new URL(link.href);
+        if (target.pathname !== location.pathname || target.hash !== '#project') continue;
+        link.addEventListener('click', event => {
+            if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+            const type = target.searchParams.get('type');
+            if (!['film','vfx'].includes(type) || !receipt.hidden) return;
+            event.preventDefault();
+            if (group.disabled) return;
+            const url = new URL(location.href);
+            chosenRoute = target.searchParams.get('source');
+            url.searchParams.set('type', type);
+            url.searchParams.delete('product');
+            url.searchParams.delete('utm_campaign');
+            if (chosenRoute && !query.getAll('counts').includes('off')) url.searchParams.set('source', chosenRoute);
+            else url.searchParams.delete('source');
+            url.hash = 'project';
+            history.replaceState(null, '', url);
+            fields.category.value = type;
+            updateCategory();
+            panel.scrollIntoView({ block: 'start' });
+            fields.category.focus({ preventScroll: true });
+        });
+    }
     updateCategory();
 
     const receipt = document.createElement('div');
@@ -161,11 +198,15 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 30000);
         let result;
+        // Resolve on submission so privacy changes apply immediately, including retries.
+        const brief = ['film', 'vfx'].includes(values.category);
+        let attribution = {};
+        try { if (brief) attribution = window.rlBriefAttribution?.() || {}; } catch {}
         try {
             const response = await fetch(form.action, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({ ...values, requestId }),
+                body: JSON.stringify({ ...values, requestId, ...attribution }),
                 credentials: 'omit',
                 redirect: 'error',
                 signal: controller.signal
@@ -191,9 +232,13 @@
         lastPayload = requestId = null;
         showReceipt(result, values.email);
         // Only server-confirmed commercial requests count as leads.
-        const events = { support: 'support_ticket', general: values.product ? 'product_inquiry' : 'general_inquiry' };
+        const events = {
+            support: 'support_ticket', general: values.product ? 'product_inquiry' : 'general_inquiry',
+            demo: 'demo_request', development: 'development_inquiry'
+        };
         window.rlTrack?.(events[values.category] || 'generate_lead', {
-            inquiry_type: values.category, contact_method: 'ticket', product: values.product || 'none'
+            inquiry_type: values.category, contact_method: 'ticket', product: values.product || 'none',
+            ...(brief && attribution.source ? { brief_source: attribution.source, brief_campaign: attribution.campaign } : {})
         });
     });
     panel.replaceChildren(form, receipt);

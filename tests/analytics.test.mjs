@@ -24,7 +24,7 @@ function page(options = {}) {
         addEventListener: (type, fn) => { if (type === 'click') listeners.push(fn); }
     };
     const context = createContext({
-        document, location, URL, URLSearchParams, metrics: options.metrics,
+        document, location, URL, URLSearchParams, metrics: options.metrics, sessionStorage: options.session,
         navigator: options.navigator ?? {},
         doNotTrack: options.doNotTrack,
         localStorage: {
@@ -168,4 +168,29 @@ test('Web Vitals callbacks share only rounded aggregates, never DOM attribution'
     assert.deepEqual(p.commands('event'), ['LCP', 'CLS', 'INP'].map(name => ['event', 'web_vital', {
         send_to: measurement, metric_name: name, metric_value: 0.123, metric_rating: 'good'
     }]));
+});
+
+test('only short-lived known source tags and service categories can accompany a brief', () => {
+    const data = new Map();
+    const session = { getItem: k => data.get(k), setItem: (k,v) => data.set(k,v), removeItem: k => data.delete(k) };
+    const key = 'rl-entry-v1';
+    const p = page({path:'/film-making/ad-films/?utm_source=LinkedIn&who=private', session});
+    assert.equal(p.context.rlBriefAttribution().source, 'linkedin');
+    assert.deepEqual(Object.keys(JSON.parse(data.get(key))).sort(), ['at','source']);
+    const brief = () => page({path:'/contact/?type=film&source=brand-films#project', session, referrer:origin+'/film-making/ad-films/'});
+    const entry = brief();
+    assert.deepEqual(clone(entry.context.rlBriefAttribution()), { source:'linkedin', campaign:'brand_films' });
+    entry.storage.set('rl-visit-alerts-opt-out','1');
+    assert.deepEqual(clone(entry.context.rlBriefAttribution()), {});
+    data.set(key,JSON.stringify({source:'google',at:Date.now()-1800001}));
+    assert.equal(brief().context.rlBriefAttribution().source,'unknown');
+    data.set(key, JSON.stringify({source:'secret',at:Date.now()}));
+    assert.equal(brief().context.rlBriefAttribution().source,'unknown');
+    assert.equal(page({referrer:'https://google.com.example.org/'}).context.rlBriefAttribution().source,'referral');
+    assert.equal(page({referrer:'https://www.google.co.in/search?q=private'}).context.rlBriefAttribution().source,'google');
+    assert.equal(page({path:'/contact/?source=achu-commercials'}).context.rlBriefAttribution().source,'portfolio');
+    assert.equal(page({path:'/contact/?utm_campaign=personal&source=private'}).context.rlBriefAttribution().campaign,'unknown');
+    data.set(key,JSON.stringify({source:'instagram',at:Date.now()}));
+    assertInactive({path:'/contact/?type=vfx&counts=off', session});
+    assert.equal(data.has(key),false);
 });

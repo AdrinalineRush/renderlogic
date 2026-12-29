@@ -4,7 +4,9 @@
   const opt='rl-visit-alerts-opt-out';
   const tab='rl-visit-alerts-tab-v1';
   let firstInTab=false;
+  const privateVisit=new URLSearchParams(location.search).getAll('counts').includes('off');
   function disabled() {
+    if(privateVisit) return true;
     if(navigator.globalPrivacyControl===true || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) return true;
     try{return localStorage.getItem(opt)==='1';}catch{return true;}
   }
@@ -17,16 +19,16 @@
     summary.textContent='Traffic privacy';
     el.append(summary);
     const para=document.createElement('p');
-    para.textContent='We use Google Analytics and Vercel to measure page views, site speed and interactions such as demo requests. We send request categories and product selections, never ticket text or email addresses.' +
+    para.textContent='We use Google Analytics and Vercel to measure page views, site speed and interactions such as demo requests. Traffic reports exclude ticket text, names and email addresses. For film and finishing briefs we may keep a referral category in this tab for up to 30 minutes and save it with the brief alongside its campaign category.' +
       (report ? ' For this page, a private Telegram alert may include the time, page, approximate location and device type estimated by Cloudflare.' : '') +
       ' We respect Do Not Track and Global Privacy Control. This setting takes effect on reload.';
     el.append(para);
     const label=document.createElement('label'), checkbox=document.createElement('input');
     checkbox.type='checkbox';checkbox.checked=disabled();
-    if(navigator.globalPrivacyControl===true || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) checkbox.disabled=true;
+    if(privateVisit || navigator.globalPrivacyControl===true || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) checkbox.disabled=true;
     label.append(checkbox,' Disable traffic reporting on this browser');
     el.append(label);
-    checkbox.addEventListener('change',()=>{try{if(checkbox.checked)localStorage.setItem(opt,'1');else localStorage.removeItem(opt);window['ga-disable-G-XNH281S53R']=checkbox.checked;}catch{}});
+    checkbox.addEventListener('change',()=>{try{if(checkbox.checked){localStorage.setItem(opt,'1');sessionStorage.removeItem('rl-entry-v1');}else localStorage.removeItem(opt);window['ga-disable-G-XNH281S53R']=checkbox.checked;}catch{}});
     document.body.append(el);
   }
   function record() {

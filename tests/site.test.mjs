@@ -244,3 +244,32 @@ test('film partnerships use a private form, direct contacts and a separate studi
     assert.ok(links.includes('tel:+919447127173'));
     assert.ok(links.some(link => link.startsWith('https://wa.me/919447127173?text=')));
 });
+
+test('live-action work is credited and ad production, editing and finishing briefs remain distinct', () => {
+    const route = '/film-making/ad-films/';
+    const films = pages.get('/film-making/');
+    const ads = pages.get(route);
+    for (const page of [pages.get('/'), films]) {
+        assert.ok(page.tags.some(t => t.tag === 'a' && t.href === route), 'missing ad film production link');
+    }
+    assert.match(films.markup, /id="brand-films"[^]*?Dr. Joy’s Medstore[^]*?Beylim Content Factory[^]*?id="campaigns-heading"/);
+    assert.match(ads.markup, /directed and edited by Achu Vijayan[^]*?Beylim Content Factory/);
+    const briefs = [
+        [ads, 'ad_film_brief', 'film', 'brand-films'],
+        [ads, 'ad_production_request', 'film', 'brand-films'],
+        [ads, 'ad_editing_request', 'film', 'editing'],
+        [ads, 'ad_finishing_request', 'vfx', 'finishing'],
+        [films, 'brand_film_brief', 'film', 'brand-films'],
+        [films, 'brand_film_finishing', 'vfx', 'finishing'],
+        [pages.get('/film-making/editing/'), 'editing_brief', 'film', 'editing'],
+        [pages.get('/film-making/colour-grading-vfx/'), 'finishing_brief', 'vfx', 'finishing']
+    ];
+    for (const [page, cta, category, source] of briefs) {
+        const link = page.tags.find(t => t.tag === 'a' && t['data-cta'] === cta);
+        assert.ok(link, cta);
+        const url = new URL(link.href, origin);
+        assert.equal(url.origin + url.pathname + url.hash, origin + '/contact/#project', cta);
+        assert.equal(url.searchParams.get('type'), category, cta);
+        assert.equal(url.searchParams.get('source'), source, cta);
+    }
+});

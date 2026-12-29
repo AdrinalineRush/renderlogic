@@ -92,3 +92,30 @@
   .week :is(td, th) { padding-left: 5px; }
   .week table { font-size: .76rem; }
 }
+
+#delivery-health { margin: 0; padding: 7px 16px; background: var(--panel); font-size: .84rem; }
+#outcomes { width: min(95%, 740px); }
+#outcomes h3 { font-size: 1rem; }
+#outcomes .week { margin: 18px 0; }
+#outcomes .week h3 { margin-bottom: 10px; }
+#outcomes .week td { font-variant-numeric: tabular-nums; }
+#outcomes .week td:first-of-type { color: var(--lime); }
+#outcomes h3, #outcome-rows { margin-block: 16px 4px; }
+#outcomes .week p, #outcomes .lead-caption { font-size: .87rem; }
+#outcome-editor label { min-width: 0; }
+#outcome-editor input[type=date] { min-width: 0; max-width: 100%; }
+#outcome-rows button { width: 100%; display: grid; grid-template-columns: minmax(0,1fr); text-align: left; gap: 6px; padding: 12px; margin: 8px 0; }
+#outcome-rows span { color: var(--muted); font-weight: 400; }
+#outcome-rows small { color: var(--amber); font-size: .82rem; }
+@media (max-width: 1060px) {
+  .topbar { flex-wrap: wrap; }
+  #desk-switch { order: 1; flex: 1 0 100%; margin-left: 0; }
+  #desk-switch button { flex: 1; padding-inline: 3px; }
+}
+@media (max-width: 390px) {
+  #desk-switch button { font-size: .8rem; }
+}
+#priority-details { border-block: 1px solid var(--rule); margin: 16px 0; padding-block: 12px; }
+#priority-details summary { cursor: pointer; font-weight: 600; }
+#priority-value { color: var(--lime); }
+#priority-details p { margin-bottom: 8px; }

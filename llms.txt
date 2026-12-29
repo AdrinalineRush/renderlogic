@@ -1,10 +1,11 @@
 # RenderLogic
 
-> RenderLogic is a film post-production studio and software lab based in Ernakulam, Kerala, India. Filmmaker and editor Achu Vijayan founded the studio.
+> RenderLogic is an ad film production and post-production studio and software lab based in Ernakulam, Kerala, India. Filmmaker and editor Achu Vijayan founded the studio.
 
 ## Studio
 - [RenderLogic](https://www.renderlogic.in/)
 - [Film work and credits](https://www.renderlogic.in/film-making/)
+- [Ad film production and international agency briefs](https://www.renderlogic.in/film-making/ad-films/)
 - [Film production partnerships](https://www.renderlogic.in/film-making/partnerships/)
 - [Film editing](https://www.renderlogic.in/film-making/editing/)
 - [Colour grading and visual effects](https://www.renderlogic.in/film-making/colour-grading-vfx/)

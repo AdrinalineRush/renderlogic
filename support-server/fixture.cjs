@@ -19,7 +19,7 @@ function memory() {
       else rows.set(row.path, structuredClone({ ...row, version: String(++version) }));
     }
   }
-  async function query(collection, { by, status, until, offset = 0, limit } = {}) {
+  async function query(collection, { by, status, until, offset = 0, limit, ascending } = {}) {
     const list = [...rows.values()].filter(
       ({ path, data }) =>
         path.slice(0, path.lastIndexOf('/')) === collection &&
@@ -29,7 +29,7 @@ function memory() {
     const field = by === 'statusOrder' ? 'updatedAt' : by;
     if (field)
       list.sort((a, b) =>
-        until != null
+        until != null || ascending
           ? a.data[field] - b.data[field]
           : typeof a.data[field] === 'number'
             ? b.data[field] - a.data[field] || b.path.localeCompare(a.path)

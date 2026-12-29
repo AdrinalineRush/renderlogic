@@ -138,6 +138,8 @@ body:has(#tab-home.active) #main-header { display: none; }
     letter-spacing: -.022em;
     text-wrap: pretty;
 }
+.cinema-intro .studio-note a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; }
+.cinema-intro .studio-note a:hover { color: var(--accent); }
 .cinema-actions {
     gap: 14px;
     margin-top: clamp(28px, 4.25svh, 54px);

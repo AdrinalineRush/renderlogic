@@ -1,9 +1,11 @@
 'use strict';
 const { create, retry, fail, counter } = require('./common');
 const { normalizeConfig } = require('./mail');
+const { dailyReview, dateIST } = require('./outcomes');
 const from = 'contact@renderlogic.in';
 function job(id, event) {
-  return create('deliveries/' + id + '-' + event, { id, event, due: Date.now(), attempts: 0 });
+  const now = Date.now();
+  return create('deliveries/' + id + '-' + event, { id, event, due: now, queuedAt: now, attempts: 0 });
 }
 
 function queue(db, send) {
@@ -69,6 +71,12 @@ function queue(db, send) {
           u.data.emailStatus = status;
           changes.push(u);
         }
+        if (status === 'uncertain' || status === 'failed') {
+          // A private, payload-free marker survives removal of the delivery job.
+          const issue = await db.read('stats/mailIssue');
+          issue.data = { at: Date.now() };
+          changes.push(issue);
+        }
         await db.commit(changes);
       }
       return status;
@@ -109,14 +117,62 @@ function queue(db, send) {
     await drain(config).catch(() => {});
     return settings();
   }
+  // Neither this view nor the cron response includes ticket or recipient information.
+  async function health() {
+    const [run, issue, jobs] = await Promise.all([
+      db.read('stats/queue'), db.read('stats/mailIssue'),
+      db.query('deliveries', { by: 'due', ascending: true, limit: 101 }),
+    ]);
+    const now = Date.now();
+    const lastRun = run.data?.at ?? null;
+    const oldest = jobs.length ? Math.min(...jobs.map(({ data }) => data.queuedAt ?? data.due)) : null;
+    return {
+      lastRun, stale: !lastRun || now - lastRun > 90 * 60000,
+      lastIssue: issue.data?.at ?? null, review: run.data?.review ?? null,
+      queued: jobs.length, partial: jobs.length > 100, oldest,
+      stalled: oldest !== null && now - oldest > 60 * 60000,
+    };
+  }
   async function sweep() {
     await drain((await db.read('config/mail')).data);
     for (const name of ['limits', 'sessions', 'filmMetrics']) {
       const old = await db.query(name, { by: 'expires', until: Date.now(), limit: 200 });
       await db.commit(old.map((row) => ({ ...row, data: null })));
     }
-    return { ok: true };
+    // Claim the calendar day by versioned write before reading either register.
+    // Retrying the workflow never replays the daily scan or any notification.
+    const { claimed, attention } = await retry(async () => {
+      const [run, issue, jobs] = await Promise.all([
+        db.read('stats/queue'), db.read('stats/mailIssue'),
+        db.query('deliveries', { by: 'due', ascending: true, limit: 101 }),
+      ]);
+      const now = Date.now();
+      const attention = Boolean(
+        (issue.data && issue.version !== run.data?.issueVersion) ||
+        jobs.some(({ data }) => now - (data.queuedAt ?? data.due) > 60 * 60000)
+      );
+      const today = dateIST(now);
+      let review = run.data?.review;
+      const claimed = review?.date === today ? null : today;
+      const interrupted = !claimed && review.result === 'checking' && now - review.startedAt > 120000;
+      if (claimed) review = { date: today, startedAt: now, result: 'checking' };
+      if (interrupted) review = { date: today, result: 'unavailable', attention: true };
+      run.data = { at: now, issueVersion: issue.version, review };
+      await db.commit([run]);
+      return { claimed, attention: attention || interrupted };
+    });
+    if (!claimed) return { ok: !attention, attention };
+    const review = await dailyReview(db);
+    return retry(async () => {
+      const run = await db.read('stats/queue');
+      if (run.data?.review?.date === claimed) {
+        run.data.review = { date: claimed, ...review };
+        await db.commit([run]);
+      }
+      const alert = attention || review.attention;
+      return { ok: !alert, attention: alert };
+    });
   }
-  return { attempt, settings, configure, sweep };
+  return { attempt, settings, configure, sweep, health };
 }
 module.exports = { queue, job };

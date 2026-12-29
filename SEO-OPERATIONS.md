@@ -12,7 +12,8 @@ The public site uses GA4 stream `G-XNH281S53R`, Vercel Web Analytics and the loc
 
 | Event | What it measures |
 | --- | --- |
-| generate_lead | Confirmed demo, film, VFX or development request |
+| generate_lead | Server-confirmed film or VFX request. Excludes software from 30 December 2026 |
+| demo_request, development_inquiry | Server-confirmed demo or development request |
 | general_inquiry, product_inquiry | General question, with or without a selected product |
 | support_ticket | Confirmed software support request |
 | contact_click | Phone or email link opened |
@@ -45,3 +46,11 @@ Use approved public footage and credits only. Keep each campaign focused on one 
 Use the same canonical story links in approved credits, interviews and collaborator profiles where relevant. Check referral sessions and qualified enquiries before expanding distribution. Never apply campaign tags to internal navigation.
 
 [Google sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) · [Search performance metrics](https://support.google.com/webmasters/answer/7576553?hl=en) · [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals)
+
+## Film service attribution and follow-up
+
+An external channel can follow a visitor through the same tab for up to 30 minutes. The first-party brief keeps only whitelisted source and campaign categories. A route such as editing indicates demand for the service, not how a buyer discovered the studio. Unknown source stays unknown. Opting out, blocked local storage, DNT, GPC and counts=off suppress optional tags. No contact or enquiry identifier goes into traffic reports. The generate_lead definition changed on 30 December 2026. For earlier comparisons, filter inquiry_type to film and vfx.
+
+In the private support inbox, use Outcomes to review newly submitted work, direct enquiries and the last completed Wednesday–Tuesday period in India time. Match anonymous agent IDs privately and reconcile any duplicate flags. Six evidence levels feed the review score. The score never changes a commercial stage. Record each actual meeting, proposal, signed commitment and receipt separately. Mark only confirmed events. Missing channels remain unknown. Log phone or WhatsApp outcomes only when authorised and with the required consent.
+
+The production queue checks for new delivery exceptions and stalled mail on each existing run. The first run per India day checks the retained registers for missed next steps, unreviewed enquiries, duplicate aliases and incomplete coverage. An attention result intentionally fails the existing workflow check without disclosing lead information. Inspect Outcomes for the reason. A retry after a provider timeout needs manual review. The workflow history alone cannot verify receipt of mail.

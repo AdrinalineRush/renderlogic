@@ -26,6 +26,7 @@ let mode = 'note';
 let saving = false;
 let checking = false;
 let partnerships;
+let outcomes;
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -71,6 +72,7 @@ function lock(message = '') {
   clearPreview();
   closeMail();
   partnerships?.reset();
+  outcomes?.reset();
   drafts.clear();
   ticket = undefined;
   saving = false;
@@ -132,6 +134,7 @@ function unlock(session) {
   setEmpty('Select a ticket', 'Choose a request from the inbox to view the conversation.');
   loadRows();
   partnerships?.openFromLink();
+  outcomes?.check();
   byId(partnerships?.active ? 'open-partnerships' : 'query').focus();
 }
 
@@ -238,6 +241,7 @@ byId('query').addEventListener('input', () => {
 byId('previous').addEventListener('click', () => { offset = Math.max(0,offset-pageSize); loadRows(); });
 byId('next').addEventListener('click', () => { offset += pageSize; loadRows(); });
 byId('refresh').addEventListener('click', () => {
+  outcomes?.check();
   if (partnerships?.active) return partnerships.refresh();
   loadRows(true);
   if (ticket && !routingChanged()) loadTicket(ticket.id, { preserveMode: true });
@@ -257,6 +261,7 @@ function makeRow(item) {
   button.append(first,el('strong','',item.subject),meta);
   const flags = [];
   if (item.priority === 'high' || item.priority === 'urgent') flags.push(priorities[item.priority] + ' priority');
+  if (['film', 'vfx'].includes(item.category)) flags.push('Outcome · ' + (item.stage || 'new') + (item.followUp?.alias ? ' · ' + item.followUp.alias : ''));
   if (item.emailStatus === 'uncertain') flags.push('Check confirmation in Zoho');
   if (item.emailStatus === 'failed') flags.push('Confirmation failed');
   if (flags.length) button.append(el('span',item.priority === 'urgent' ? 'flag urgent' : 'flag', flags.join(' · ')));
@@ -355,7 +360,9 @@ function showTicket(data, preserveMode = false) {
   byId('email').textContent = ticket.email;
   byId('message').textContent = ticket.message;
   byId('category').textContent = categories[ticket.category] || ticket.category;
-  byId('product').textContent = ticket.product || '';
+  byId('product').textContent = ticket.product || (['film', 'vfx'].includes(ticket.category)
+    ? [ticket.source || 'unknown', ticket.campaign || 'unknown', 'Outcome · ' + (ticket.stage || 'new'), ticket.followUp?.alias].filter(Boolean).join(' / ')
+    : '');
   byId('status').value = ticket.status;
   byId('priority').value = ticket.priority;
   const created = timeAt(ticket.createdAt);
@@ -417,7 +424,7 @@ function routingChanged() {
 }
 
 function hasUnsaved() {
-  return Boolean(csrfToken && (drafts.size || routingChanged() || saving || partnerships?.hasUnsaved()));
+  return Boolean(csrfToken && (drafts.size || routingChanged() || saving || partnerships?.hasUnsaved() || outcomes?.hasUnsaved()));
 }
 
 function syncControls() {
@@ -612,5 +619,19 @@ setInterval(() => {
 if (typeof createPartnershipRegister === 'function') {
   partnerships = createPartnershipRegister({ byId, el, request, notice, timeAt });
 }
+if (typeof createOutcomeReport === 'function') {
+  outcomes = createOutcomeReport({
+    byId, el, request, notice,
+    canOpen: () => Boolean(csrfToken && !saving && !partnerships?.saving && !routingChanged()),
+    showPartners: () => partnerships?.active,
+    afterSave(id) {
+      if (id.startsWith('FP-')) partnerships?.refresh();
+      else {
+        loadRows(true);
+        if (ticket?.id === id && !routingChanged()) loadTicket(id, { preserveMode: true });
+      }
+    },
+  });
+} else byId('open-outcomes').hidden = true;
 notice('login-message','Checking session…');
 checkSession();

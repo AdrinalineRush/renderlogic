@@ -4,6 +4,7 @@ const { tickets } = require('./tickets');
 const { partnerships } = require('./partnerships');
 const { filmReport } = require('./film-metrics');
 const { queue } = require('./queue');
+const { outcomes } = require('./outcomes');
 
 const cookieName = '__Host-rl-support';
 const lifetime = 8 * 60 * 60;
@@ -102,6 +103,8 @@ function service(db, send) {
       await db.commit([{ ...session, data: null }]);
       return { body: { authenticated: false }, headers: { 'set-cookie': cookie('') } };
     }
+    if (path === '/admin/outcomes' && method === 'GET') return { body: await outcomes(db) };
+    if (path === '/admin/queue-health' && method === 'GET') return { body: await mail.health() };
     if (path === '/admin/mail' && method === 'GET') return { body: await mail.settings() };
     if (path === '/admin/mail' && method === 'POST') return { body: await mail.configure(body, ip) };
     if (path === '/admin/film-metrics' && method === 'GET') return { body: await filmReport(db) };

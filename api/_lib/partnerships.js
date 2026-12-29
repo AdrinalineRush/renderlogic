@@ -3,6 +3,7 @@ const {
   digest, fail, field, validateRequest, emailField, retry, create, counter, filmSources: sources,
 } = require('./common');
 const { job } = require('./queue');
+const { setOutcome, synthetic } = require('./outcomes');
 
 const retention = 90 * 24 * 60 * 60 * 1000;
 const stages = ['new', 'qualified', 'scheduled', 'proposal', 'agreed', 'closed'];
@@ -50,7 +51,14 @@ function visible({ hash, expires, ...lead }) {
 
 function partnerships(db, mail) {
   async function submit(body, ip, manual = false) {
-    const input = validate(body);
+    // A service enquiry from a call or WhatsApp needs the same consent, deletion
+    // controls and expiry as a direct partnership enquiry. It never sends mail.
+    let input;
+    if (manual && 'category' in body) {
+      const { category, ...details } = body;
+      if (!['film', 'vfx'].includes(category)) fail(400, 'Check the service.');
+      input = { ...validate(details), category };
+    } else input = validate(body);
     const key = (manual ? 'manual:' : 'form:') + body.requestId.toLowerCase();
     const id = 'FP-' + digest(key).slice(0, 16).toUpperCase();
     // An opt-out change after a lost response must not create a second enquiry.
@@ -110,6 +118,20 @@ function partnerships(db, mail) {
   }
 
   async function update(id, b) {
+    if ('outcome' in b) {
+      if (Object.keys(b).some(k => !['outcome', 'updatedAt'].includes(k))) fail(400, 'Check the changes.');
+      return retry(async () => {
+        const row = await current(id, b.updatedAt);
+        const lead = row.data;
+        if (synthetic(lead)) fail(400, 'Test records cannot receive commercial outcomes.');
+        const now = Math.max(Date.now(), Date.parse(lead.updatedAt) + 1);
+        const at = new Date(now).toISOString();
+        if (setOutcome(lead, b.outcome, at)) lead.expires = now + retention;
+        lead.updatedAt = at;
+        await db.commit([row]);
+        return { lead: visible(lead) };
+      });
+    }
     if (
       Object.keys(b).some((k) => !['stage', 'source', 'updatedAt'].includes(k)) ||
       !('stage' in b || 'source' in b) ||
@@ -121,14 +143,15 @@ function partnerships(db, mail) {
       const row = await current(id, b.updatedAt);
       const lead = row.data;
       const { stage = lead.stage, source = lead.source } = b;
+      if (lead.category) fail(400, 'Use Outcomes for direct service enquiries.');
       if (lead.stage === stage && lead.source === source) return { lead: visible(lead) };
       const now = Math.max(Date.now(), Date.parse(lead.updatedAt) + 1);
+      const stageChanged = lead.stage !== stage;
       lead.stage = stage;
       lead.source = source;
       lead.updatedAt = new Date(now).toISOString();
       lead.expires = now + retention;
-      if (stage === 'qualified') lead.qualifiedAt ??= lead.updatedAt;
-      if (stage === 'scheduled') lead.scheduledAt ??= lead.updatedAt;
+      if (stageChanged && stage !== 'new') lead[stage + 'At'] ??= lead.updatedAt;
       await db.commit([row]);
       return { lead: visible(lead) };
     });

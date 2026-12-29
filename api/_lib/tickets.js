@@ -1,6 +1,7 @@
 'use strict';
 const { digest, random, fail, field, validateRequest, emailField, retry, create, counter } = require('./common');
 const { job } = require('./queue');
+const { attribution, setOutcome, service } = require('./outcomes');
 const statuses = ['open', 'in_progress', 'waiting', 'resolved', 'closed'];
 const products = [
   'RL ShotOps',
@@ -58,6 +59,7 @@ function tickets(db, mail) {
       stats.data.open++;
       const ticket = {
         ...input,
+        ...attribution(input, body),
         id,
         hash,
         status: 'open',
@@ -106,7 +108,7 @@ function tickets(db, mail) {
     const summary = rows.map(({ data: { message, hash, ...item } }) => item);
     const matched = q
       ? summary.filter((t) =>
-          [t.id, t.email, t.subject, t.name, t.product, t.category].some((v) =>
+          [t.id, t.email, t.subject, t.name, t.product, t.category, t.followUp?.alias || ''].some((v) =>
             v.toLowerCase().includes(q),
           ),
         )
@@ -133,8 +135,8 @@ function tickets(db, mail) {
     const fields = Object.keys(b).filter((k) => k !== 'updatedAt');
     if (
       !fields.length ||
-      fields.some((k) => !['note', 'reply', 'priority', 'status'].includes(k)) ||
-      (fields.length > 1 && fields.some((k) => ['note', 'reply'].includes(k)))
+      fields.some((k) => !['note', 'reply', 'priority', 'status', 'outcome'].includes(k)) ||
+      (fields.length > 1 && fields.some((k) => ['note', 'reply', 'outcome'].includes(k)))
     )
       fail(400, 'Check the ticket changes.');
     const eventId = random();
@@ -148,10 +150,16 @@ function tickets(db, mail) {
       const changes = [row],
         event = { createdAt };
       let send;
-      if ('note' in b || 'reply' in b) {
+      if ('outcome' in b) {
+        if (!service(ticket)) fail(400, 'Only film and finishing enquiries support this change.');
+        setOutcome(ticket, b.outcome, createdAt);
+        event.kind = 'change';
+        event.body = 'Private follow-up updated. Commercial stage · ' + ticket.stage + '.';
+      } else if ('note' in b || 'reply' in b) {
         event.kind = 'note' in b ? 'note' : 'reply';
         event.body = field(b[event.kind], 1, 4000, true);
         if (event.kind === 'reply') {
+          if (service(ticket)) ticket.lastReplyAt = createdAt;
           event.emailStatus = 'queued';
           send = job(id, eventId);
           changes.push(send);

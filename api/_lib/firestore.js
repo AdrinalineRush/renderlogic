@@ -96,12 +96,12 @@ async function commit(changes) {
   });
   await api(':commit', { writes });
 }
-async function query(collection, { by, limit, offset, until, status } = {}) {
+async function query(collection, { by, limit, offset, until, status, ascending } = {}) {
   const parts = collection.split('/'),
     collectionId = parts.pop();
   const q = { from: [{ collectionId }], limit, offset };
   if (by)
-    q.orderBy = [{ field: { fieldPath: by }, direction: until != null ? 'ASCENDING' : 'DESCENDING' }];
+    q.orderBy = [{ field: { fieldPath: by }, direction: until != null || ascending ? 'ASCENDING' : 'DESCENDING' }];
   if (until != null)
     q.where = {
       fieldFilter: {

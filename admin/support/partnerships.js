@@ -4,7 +4,8 @@
 function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
   const stages = {
     new: 'New enquiry', qualified: 'Qualified', scheduled: 'Discussion scheduled',
-    proposal: 'Proposal in progress', agreed: 'Partnership agreed', closed: 'Closed',
+    held: 'Discussion held', reviewed: 'Project reviewed', proposal: 'Proposal in progress',
+    agreed: 'Partnership agreed', signed: 'Commitment signed', funded: 'Funds received', closed: 'Closed',
   };
   const roles = { first: 'First-time producer', producer: 'Established producer', finance: 'Financing partner', other: 'Other' };
   const sources = {
@@ -40,12 +41,13 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
     for (const [value, label] of Object.entries(choices)) select.add(new Option(label, value));
   }
   fill(filter, stages);
-  fill(stage, stages);
+  fill(stage, Object.fromEntries(Object.entries(stages).filter(([key]) => !['held','reviewed','signed','funded'].includes(key))));
+  filter.add(new Option('Direct service enquiries', 'service'));
   fill(source, sources);
   fill(field('source'), sources);
   fill(field('role'), roles);
 
-  const changed = () => selected && (stage.value !== selected.stage || source.value !== selected.source);
+  const changed = () => selected && !byId('lead-routing').hidden && (stage.value !== selected.stage || source.value !== selected.source);
   const hasUnsaved = () => Boolean(saving || changed() || (intake.open && requestId));
 
   function clearDetail() {
@@ -114,6 +116,7 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
     let manual = 0;
     const bySource = new Map();
     for (const lead of leads) {
+      if (lead.category || lead.contact.toLowerCase() === 'partnership-check@renderlogic.invalid') continue;
       const label = sources[lead.source] || sources.unknown;
       [lead.createdAt, lead.qualifiedAt, lead.scheduledAt].forEach((value, index) => {
         if (!value || !Number.isFinite(Date.parse(value))) return;
@@ -160,17 +163,17 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
   function list() {
     const q = search.value.trim().toLowerCase();
     const matches = leads.filter(item =>
-      (!filter.value || filter.value === item.stage) &&
-      [item.name, item.location, item.id].some(text => text.toLowerCase().includes(q)));
+      (!filter.value || (filter.value === 'service' ? item.category : !item.category && filter.value === item.stage)) &&
+      [item.name, item.location, item.id, item.followUp?.alias || ''].some(text => text.toLowerCase().includes(q)));
     byId('lead-count').textContent = matches.length + ' of ' + leads.length;
     const buttons = matches.map(item => {
       const button = el('button', 'lead-row');
       const who = el('span');
       who.append(el('strong', '', item.name), el('small', '', item.location));
-      const state = el('span', 'status', stages[item.stage]);
+      const state = el('span', 'status', item.category ? 'Service · ' + item.stage : stages[item.stage]);
       state.dataset.stage = item.stage;
       button.append(who, el('span', 'lead-role', roles[item.role]), state,
-        el('span', 'lead-origin', sources[item.source] || sources.unknown), timeAt(item.createdAt, true));
+        el('span', 'lead-origin', sources[item.source] || item.source || sources.unknown), timeAt(item.createdAt, true));
       button.addEventListener('click', () => showDetail(item));
       return button;
     });
@@ -229,6 +232,8 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
     for (const [label, value] of [
       [methods[item.method], contactLink(item)], ['City or country', item.location],
       ['Preferred time', item.time], ['Role', roles[item.role]], ['Background', item.background],
+      ['Purpose', item.category === 'vfx' ? 'Colour and VFX' : item.category === 'film' ? 'Film production or editing' : 'Partnership'],
+      ['Agent ID', item.followUp?.alias], ['Recorded stage', item.category ? item.stage : stages[item.stage]],
       ['Received via', item.emailStatus === 'manual' ? 'Direct enquiry' : 'Website form'],
       ['Internal notification', notification[item.emailStatus] || 'Status unavailable'],
       ['Original website source', sources[item.websiteSource]],
@@ -243,6 +248,7 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
     }
     stage.value = item.stage;
     source.value = item.source || 'unknown';
+    byId('lead-routing').hidden = byId('save-lead').hidden = Boolean(item.category || !stage.value);
     syncButtons();
     detail.showModal();
   }
@@ -344,6 +350,7 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
   form.addEventListener('submit', event => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form));
+    if (!data.category) delete data.category;
     if (data.method !== 'email' && !/^\+[1-9]\d{6,14}$/.test(data.contact.replace(/[ ()-]/g, ''))) {
       field('contact').setCustomValidity('Include a country code starting with + and 7 to 15 digits.');
       field('contact').reportValidity();
