@@ -194,6 +194,29 @@ test('film posters match the homepage and each campaign has a matching video and
     assert.deepEqual(tracks.map(t => t.href), tags.filter(t => t.type === 'video/mp4').map(t => t.src));
 });
 
+test('Aattam is a Joy Movie Productions film, separate from personal screen credits', () => {
+    const home = pages.get('/').tags.find(t => t['data-film'] === 'aattam');
+    const films = pages.get('/film-making/');
+    const poster = films.tags.find(t => t.href === '/assets/homepage/aattam.webp');
+    assert.equal(home['data-role'], 'Joy Movie Productions');
+    assert.match(films.markup, /<span class="film-title">Aattam<\/span>\s*<span class="credit">2024 · Joy Movie Productions<\/span>/);
+    for (const entry of [home, poster]) {
+        assert.match(entry['data-synopsis'], /Joy Movie Productions produced Aattam/);
+        assert.match(entry['data-synopsis'], /Achu Vijayan was one of the company’s two designated partners/);
+    }
+    for (const page of [films, pages.get('/about/')]) {
+        for (const [table] of page.markup.matchAll(/<table\b[^>]*>.*?<\/table>/gs)) {
+            assert.doesNotMatch(table, /Aattam/i);
+        }
+    }
+    for (const path of ['/about/', '/blog/pacing-and-rhythm-ensemble-film-editing/']) {
+        const paragraphs = [...pages.get(path).markup.matchAll(/<p\b[^>]*>(.*?)<\/p>/gs)]
+            .map(([, text]) => text.replace(/<[^>]+>/g, '')).filter(text => /Aattam/i.test(text));
+        assert.ok(paragraphs.some(text => /Joy Movie Productions produced Aattam.*two designated partners/.test(text)));
+        for (const text of paragraphs) assert.doesNotMatch(text, /co[- ]?produc|credits include/i);
+    }
+});
+
 test('the software directory matches the published catalogue and keeps the demo and download distinct', () => {
     const { scripts, tags } = pages.get('/software-lab/');
     const graph = JSON.parse(scripts.find(t => t.type === 'application/ld+json').body)['@graph'];
