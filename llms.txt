@@ -15,7 +15,7 @@
 RenderLogic provides theatrical film editing, DaVinci Resolve color grading, directing, VFX, and AI-assisted filmmaking workflows. Portfolio credits represented on the site include House For Sale (2027), Boom Bang (2026), Aaram (2026), Vichithram, Charles Enterprises, Aattam, Mukundan Unni Associates, Oru Adaar Love, Thuninthavan / Orumbettavan, Simba, White, and Second Show.
 
 ## Software
-RenderLogic builds local-first applications and creator utilities. Lipi (formerly Parayu) is private offline AI voice intelligence with system-wide voice typing, cross-language speech translation across 99+ spoken languages, on-device chat, and file transcription. Product downloads and details are available at https://www.heylipi.com/.
+RenderLogic builds local-first applications for speech, video and VFX production. Lipi (formerly Parayu) is private offline AI voice intelligence with system-wide voice typing, cross-language speech translation across 99+ spoken languages, on-device chat, and file transcription. Product downloads and details are available at https://www.heylipi.com/.
 
 ## Articles
 - Ensemble film editing: https://www.renderlogic.in/blog/pacing-and-rhythm-ensemble-film-editing/

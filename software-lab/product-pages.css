@@ -31,9 +31,7 @@
     .rl-product-hero { grid-template-columns: minmax(0, 1fr); }
 }
 
-.rl-product--my-creative-mouse { --rl-product-accent: #4858a5; --rl-product-wash: rgba(73, 90, 186, 0.09); }
 .rl-product--blackout { --rl-product-accent: #4e5668; --rl-product-wash: rgba(78, 86, 104, 0.09); }
-.dark .rl-product--my-creative-mouse { --rl-product-accent: #adbaff; }
 .dark .rl-product--blackout { --rl-product-accent: #c5cada; }
 
 .rl-product--tracker { --rl-product-accent: #395e97; --rl-product-wash: rgba(74, 115, 188, 0.1); }
@@ -46,8 +44,6 @@
 
 .rl-product--rl-guides { --rl-product-accent: #395e97; --rl-product-wash: rgba(74,115,188,.10); }
 .dark .rl-product--rl-guides { --rl-product-accent: #a8c8ff; }
-.rl-product--rl-touchpad { --rl-product-accent: #49606f; --rl-product-wash: rgba(73,96,111,.09); }
-.dark .rl-product--rl-touchpad { --rl-product-accent: #c2d7e4; }
 .rl-install-steps { max-width: 64ch; margin: 1.2rem 0 0; padding-left: 1.4rem; display: grid; gap: .7rem; }
 .rl-product #install { scroll-margin-top: 95px; }
 .rl-product-note a { text-decoration: underline; text-underline-offset: .23em; }
