@@ -47,7 +47,7 @@
   ],
   "headers": [
     {
-      "source": "/admin/support/:path*",
+      "source": "/admin/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -75,5 +75,8 @@
         }
       ]
     }
+  ],
+  "regions": [
+    "bom1"
   ]
 }
