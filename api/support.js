@@ -1,14 +1,13 @@
-// Deployment readiness only. The contact page stays on its existing handler until storage is online.
-module.exports = function support(req, res) {
-  const token = globalThis[Symbol.for('@vercel/request-context')]?.get?.()?.headers?.['x-vercel-oidc-token'] ?? process.env.VERCEL_OIDC_TOKEN;
-  const team = 'adrinalinerushs-projects';
-  let identity = 'unavailable';
-  if (token) {
-    const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url'));
-    identity = claims.sub !== 'owner:' + team + ':project:renderlogic:environment:production' ? 'other' :
-      claims.iss === 'https://oidc.vercel.com/' + team ? 'team' : 'global';
-  }
-  res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('X-Robots-Tag', 'noindex');
-  res.status(503).json({status:'setup', identity});
+// Read-only health check before connecting the contact form.
+const db=require('./_lib/firestore');
+module.exports=async function support(req,res){
+ res.setHeader('Cache-Control','no-store');
+ res.setHeader('X-Robots-Tag','noindex');
+ try{
+   const auth=await db.read('config/auth');
+   if(!auth.data?.adminHash)throw Error('Not ready');
+   res.status(200).json({ready:true});
+ }catch(error){
+   res.status(503).json({ready:false,stage:/^Identity exchange failed/.test(error.message)?'identity':/^Database request failed/.test(error.message)?'database':'unavailable'});
+ }
 };
