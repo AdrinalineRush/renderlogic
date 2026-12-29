@@ -38,9 +38,11 @@ function buildMessage(message) {
   } else if (kind === 'partnership') {
     if (typeof id !== 'string' || !/^FP-[A-F0-9]{16}$/.test(id))
       throw mailError('Invalid partnership reference.');
-    subject = '[' + id + '] Film partnership';
+    const test = message.synthetic === true;
+    subject = (test ? '[INTERNAL TEST] ' : '') + '[' + id + '] Film partnership';
     textbody =
-      'A film partnership enquiry was recorded with reference ' + id +
+      (test ? 'Synthetic system check only. No follow-up required. Reference ' :
+        'A film partnership enquiry was recorded with reference ') + id +
       '.\n\nSign in to review it at https://www.renderlogic.in/admin/support/#partnerships';
   } else {
     if (

@@ -35,6 +35,10 @@ function queue(db, send) {
         const { data } = await db.read(eventPath);
         if (!data || data.expires <= Date.now() || data.emailStatus !== 'queued') return 'queued';
         mail = { to: from, id, kind: 'partnership' };
+        // Label the reserved release-check address without forwarding any form value.
+        // Normal validation, limits, storage, routing and delivery rules still apply.
+        if (data.method === 'email' && data.contact.toLowerCase() === 'partnership-check@renderlogic.invalid')
+          mail.synthetic = true;
       } else {
         const [ticket, entry] = await Promise.all([db.read(ticketPath), db.read(eventPath)]);
         if (!ticket.data || entry.data?.emailStatus !== 'queued') throw Error('Invalid delivery');

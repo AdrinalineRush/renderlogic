@@ -13,6 +13,13 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
     event: 'Industry event', whatsapp: 'WhatsApp', portfolio: 'Achu’s portfolio', studio: 'RenderLogic', other: 'Other',
   };
   const methods = { call: 'Phone call', whatsapp: 'WhatsApp', email: 'Email' };
+  const notification = {
+    manual: 'No email for direct enquiries',
+    sent: 'Accepted by Zoho',
+    failed: 'Failed. Follow up from the register.',
+    uncertain: 'Check Zoho before resending.',
+    queued: 'Queued for sending',
+  };
   const endpoint = '/admin/partnerships';
   const panel = byId('partnerships');
   const detail = byId('lead-detail');
@@ -223,6 +230,7 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
       [methods[item.method], contactLink(item)], ['City or country', item.location],
       ['Preferred time', item.time], ['Role', roles[item.role]], ['Background', item.background],
       ['Received via', item.emailStatus === 'manual' ? 'Direct enquiry' : 'Website form'],
+      ['Internal notification', notification[item.emailStatus] || 'Status unavailable'],
       ['Original website source', sources[item.websiteSource]],
       ['Interest', item.interest], ['Budget', item.privateBudget && 'Discuss privately'],
       ['First qualified', item.qualifiedAt && timeAt(item.qualifiedAt)],

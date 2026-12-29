@@ -313,3 +313,24 @@ test('a permanent mail failure preserves the enquiry and cannot reveal provider 
   assert.deepEqual(await db.query('deliveries'), []);
   assert.equal(mail.length, 1);
 });
+
+test('a synthetic production check is labeled, routed only to the studio and duplicate-safe', async t => {
+  const inbox = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    inbox.push(JSON.parse(options.body));
+    return Response.json({ data: [{ code: 'EM_104' }] }, { status: 201 });
+  });
+  const { request } = createService({ configured: true, send: sendMail });
+  const body = inquiry({ contact: 'partnership-check@renderlogic.invalid' });
+  const first = await request('POST', form, { body });
+  assert.equal(first.status, 201);
+  const second = await request('POST', form, { body });
+  assert.equal(second.status, 200);
+  assert.equal(second.body.id, first.body.id);
+  assert.equal(inbox.length, 1);
+  assert.equal(inbox[0].subject, '[INTERNAL TEST] [' + first.body.id + '] Film partnership');
+  assert.match(inbox[0].textbody, /Synthetic system check only/);
+  assert.deepEqual(inbox[0].to, [{ email_address: { address: 'contact@renderlogic.in' } }]);
+  assert.doesNotMatch(JSON.stringify(inbox), /renderlogic\.invalid|Sample Producer|Kochi/);
+  assert.equal((await request('POST', form, { body: inquiry({ synthetic: true }) })).status, 400);
+});
