@@ -1,4 +1,19 @@
 {
+  "buildCommand": "node build-static.cjs",
+  "outputDirectory": "output/public",
+  "functions": {
+    "api/queue-standby.mjs": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }],
+      "maxDuration": 60
+    },
+    "api/support.js": { "maxDuration": 60 }
+  },
+  "schedules": {
+    "support-standby": {
+      "schedule": "18,48 * * * *",
+      "function": "api/queue-standby"
+    }
+  },
   "redirects": [
     {
       "source": "/boom",

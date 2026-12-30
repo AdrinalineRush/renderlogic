@@ -113,13 +113,13 @@ test('malformed recipients, IDs, kinds and replies never reach the provider', as
   assert.equal(requests.length, 0);
 });
 
-test('retry only explicit throttling or upstream server failures and discard provider details', async t => {
+test('retry only explicit throttling and quarantine ambiguous server or gateway failures', async t => {
   let status;
   const requests = mockProvider(t, () => new Response(config.token + ticket.to, { status }));
-  for (status of [302, 400, 401, 403, 404, 422, 429, 500, 502, 503, 504]) {
-    await assert.rejects(sendMail(config, ticket), checkError(status === 429 || status >= 500));
+  for (status of [302, 400, 401, 403, 404, 408, 422, 429, 500, 502, 503, 504]) {
+    await assert.rejects(sendMail(config, ticket), checkError(status === 429, status === 408 || status >= 500));
   }
-  assert.equal(requests.length, 11);
+  assert.equal(requests.length, 12);
 });
 
 test('ambiguous successes are never reported as sent or safe for automatic retries', async t => {

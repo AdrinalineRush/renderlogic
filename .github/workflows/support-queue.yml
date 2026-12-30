@@ -19,5 +19,6 @@ jobs:
         run: |
           test -n "$SUPPORT_QUEUE_TOKEN"
           curl --silent --show-error --fail --max-time 55 \
+            --header "X-RL-Queue-Trigger: ${{ github.event_name }}" \
             --request POST --header "Authorization: Bearer $SUPPORT_QUEUE_TOKEN" \
             https://www.renderlogic.in/api/support/queue | jq -e '.ok == true'

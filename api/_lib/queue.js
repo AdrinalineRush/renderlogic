@@ -30,48 +30,61 @@ function queue(db, send) {
     const ticketPath = 'tickets/' + id;
     const eventPath = partnership ? 'partnerships/' + id : ticketPath + '/history/' + event;
     const confirmation = event === 'created';
+    function targets() {
+      // A mismatched copy cannot claim the original event or update its records.
+      if (path !== 'deliveries/' + id + '-' + event || !/^[\w-]+$/.test(event) ||
+        !(partnership ? /^FP-[A-F0-9]{16}$/ : /^RL-[A-F0-9]{16}$/).test(id)) return [];
+      return Promise.all(partnership ? [db.read(eventPath)] : [db.read(eventPath), db.read(ticketPath)]);
+    }
+    function pending([entry, ticket]) {
+      if (entry?.data?.emailStatus !== 'queued') return false;
+      if (partnership) return entry.data.id === id && entry.data.expires > Date.now();
+      return ticket.data?.id === id && entry.data.kind === (confirmation ? 'created' : 'reply') &&
+        (!confirmation || ticket.data.emailStatus === 'queued');
+    }
     let status = 'uncertain';
     if (!claimed.abandoned) {
-      let mail;
-      if (partnership) {
-        const { data } = await db.read(eventPath);
-        if (!data || data.expires <= Date.now() || data.emailStatus !== 'queued') return 'queued';
-        mail = { to: from, id, kind: 'partnership' };
-        // Label the reserved release-check address without forwarding any form value.
-        // Normal validation, limits, storage, routing and delivery rules still apply.
-        if (data.method === 'email' && data.contact.toLowerCase() === 'partnership-check@renderlogic.invalid')
-          mail.synthetic = true;
-      } else {
-        const [ticket, entry] = await Promise.all([db.read(ticketPath), db.read(eventPath)]);
-        if (!ticket.data || entry.data?.emailStatus !== 'queued') throw Error('Invalid delivery');
-        mail = { to: ticket.data.email, id, kind: confirmation ? 'confirmation' : 'reply' };
-        if (!confirmation) mail.body = entry.data.body;
-        else if (ticket.data.category === 'film') mail.category = 'film';
-      }
-      try {
-        if (await send(config, mail)) status = 'sent';
-      } catch (error) {
-        status = error.uncertain ? 'uncertain' : error.retryable && attempts < 5 ? 'queued' : 'failed';
+      const refs = await targets();
+      if (pending(refs)) {
+        const [entry, ticket] = refs;
+        let mail;
+        if (partnership) {
+          mail = { to: from, id, kind: 'partnership' };
+          // Label only the reserved release check. Never forward the contact field.
+          if (entry.data.method === 'email' &&
+            entry.data.contact?.toLowerCase() === 'partnership-check@renderlogic.invalid')
+            mail.synthetic = true;
+        } else {
+          mail = { to: ticket.data.email, id, kind: confirmation ? 'confirmation' : 'reply' };
+          if (!confirmation) mail.body = entry.data.body;
+          else if (ticket.data.category === 'film') mail.category = 'film';
+        }
+        try {
+          if (await send(config, mail)) status = 'sent';
+        } catch (error) {
+          status = error.uncertain ? 'uncertain' : error.retryable && attempts < 5 ? 'queued' : 'failed';
+        }
       }
     }
     return retry(async () => {
       const row = await db.read(path);
-      if (!row.data || row.data.attempts !== attempts) return status;
-      if (status === 'queued') {
+      if (!row.data?.sending || row.data.attempts !== attempts || row.data.due !== claimed.due) return status;
+      // A target can disappear or be finalized while the provider request is in flight.
+      // Retire inconsistent jobs atomically and surface a private warning instead of replaying them.
+      const refs = await targets();
+      const result = pending(refs) ? status : 'uncertain';
+      if (result === 'queued') {
         row.data.sending = false;
         row.data.due = Date.now() + 60000 * 2 ** attempts;
         await db.commit([row]);
       } else {
         const changes = [{ ...row, data: null }];
-        const updates = await Promise.all(
-          (confirmation ? [eventPath, ticketPath] : [eventPath]).map((p) => db.read(p)),
-        );
-        for (const u of updates) {
-          if (partnership && !u.data) return status; // Deleted while the notice was in flight.
-          u.data.emailStatus = status;
+        for (const u of confirmation ? refs : refs.slice(0, 1)) {
+          if (u.data?.emailStatus !== 'queued') continue;
+          u.data.emailStatus = result;
           changes.push(u);
         }
-        if (status === 'uncertain' || status === 'failed') {
+        if (result === 'uncertain' || result === 'failed') {
           // A private, payload-free marker survives removal of the delivery job.
           const issue = await db.read('stats/mailIssue');
           issue.data = { at: Date.now() };
@@ -79,7 +92,7 @@ function queue(db, send) {
         }
         await db.commit(changes);
       }
-      return status;
+      return result;
     });
   }
   async function attempt(path) {
@@ -119,15 +132,16 @@ function queue(db, send) {
   }
   // Neither this view nor the cron response includes ticket or recipient information.
   async function health() {
-    const [run, issue, jobs] = await Promise.all([
+    const [run, issue, jobs, gate] = await Promise.all([
       db.read('stats/queue'), db.read('stats/mailIssue'),
       db.query('deliveries', { by: 'due', ascending: true, limit: 101 }),
+      db.read('stats/queueGate'),
     ]);
     const now = Date.now();
     const lastRun = run.data?.at ?? null;
     const oldest = jobs.length ? Math.min(...jobs.map(({ data }) => data.queuedAt ?? data.due)) : null;
     return {
-      lastRun, stale: !lastRun || now - lastRun > 90 * 60000,
+      lastSource: gate.data?.source || null, lastRun, stale: !lastRun || now - lastRun > 90 * 60000,
       lastIssue: issue.data?.at ?? null, review: run.data?.review ?? null,
       queued: jobs.length, partial: jobs.length > 100, oldest,
       stalled: oldest !== null && now - oldest > 60 * 60000,

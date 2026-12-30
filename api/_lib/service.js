@@ -4,6 +4,7 @@ const { tickets } = require('./tickets');
 const { partnerships } = require('./partnerships');
 const { filmReport } = require('./film-metrics');
 const { queue } = require('./queue');
+const { runQueue } = require('./queue-run');
 const { outcomes } = require('./outcomes');
 
 const cookieName = '__Host-rl-support';
@@ -58,7 +59,8 @@ function service(db, send) {
       const bearer = headers.authorization?.match(/^Bearer ([\w-]{43})$/)?.[1];
       if (!bearer || !equal(digest(bearer), (await db.read('config/auth')).data?.cronHash))
         fail(401, 'Unauthorized.');
-      const [result] = await Promise.all([mail.sweep(), leads.purge()]);
+      const source = headers['x-rl-queue-trigger'] === 'workflow_dispatch' ? 'manual' : 'github';
+      const result = await runQueue(db, mail, leads, source);
       return { body: result };
     }
     const host = headers.host;

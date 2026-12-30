@@ -58,6 +58,7 @@ function createService({ configured = false, send, key = adminKey } = {}) {
         origin: 'https://www.renderlogic.in',
         'content-type': 'application/json',
         'x-vercel-forwarded-for': '192.0.2.12',
+        ...(path === '/queue' ? { 'x-rl-queue-trigger': 'workflow_dispatch' } : {}),
         ...headers,
       },
       body,

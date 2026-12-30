@@ -108,7 +108,10 @@ async function sendMail(config, message) {
 
   if (!response.ok) {
     response.body?.cancel().catch(() => {});
-    throw mailError('Zoho did not accept the email.', response.status === 429 || response.status >= 500);
+    // A server or gateway timeout can follow a successful handoff. Only a
+    // definite rate-limit rejection is safe to repeat without an idempotency key.
+    if (response.status === 408 || response.status >= 500) throw uncertain();
+    throw mailError('Zoho did not accept the email.', response.status === 429);
   }
 
   let result;

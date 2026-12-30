@@ -1,0 +1,10 @@
+{
+  "name": "renderlogic-site",
+  "private": true,
+  "dependencies": {
+    "@vercel/schedules": "0.1.0"
+  },
+  "overrides": {
+    "@vercel/oidc": "3.5.0"
+  }
+}
