@@ -102,9 +102,12 @@ test('all public pages have valid JSON-LD with a context and typed entities', ()
     }
 });
 
-test('each public page loads the shared analytics script exactly once', () => {
+test('each public page loads the shared analytics script exactly once, after the consent script', () => {
     const bad = [];
     for (const [path, { scripts }] of pages) {
+        const order = scripts.map(s => s.src).filter(src => ['/visit.js', '/analytics.js', '/visit-alerts.js', '/support-form.js',
+            '/film-making/partnerships/discovery.js', '/film-making/partnerships/form.js'].includes(src));
+        if (order[0] !== '/visit.js' || order.lastIndexOf('/visit.js') !== 0) bad.push(path + ' needs /visit.js once and first');
         const count = scripts.filter(({ src }) => {
             if (!src) return false;
             const url = new URL(src, origin + path);
@@ -223,7 +226,7 @@ test('the software directory matches the published catalogue and keeps the demo 
     const products = graph.find(entry => entry['@type'] === 'ItemList').itemListElement;
     const destinations = tags.filter(t => t['data-cta']?.endsWith('_product')).map(t => new URL(t.href, origin).href);
     assert.deepEqual(destinations, products.map(item => item.url));
-    assert.equal(tags.find(t => t['data-cta'] === 'shotops_enquiry').href, '/contact/?type=demo&product=rl-shotops');
+    assert.equal(tags.find(t => t['data-cta'] === 'shotops_enquiry').href, '/contact/?type=demo&product=rl-shotops#project');
     assert.match(tags.find(t => t['data-cta'] === 'rl_guides_download').href, /^\/downloads\/RL-Guides-.*\.pkg$/);
     assert.ok(tags.filter(t => t.tag === 'a').every(t => t.href), 'Each link needs a crawlable destination');
     const screens = tags.filter(t => t.class?.split(' ').includes('app-view'));
@@ -240,7 +243,7 @@ test('film partnerships use a private form, direct contacts and a separate studi
     assert.ok(!scripts.some(t => t.src?.includes('visit-alerts')));
     const links = tags.filter(t => t.tag === 'a').map(t => t.href);
     assert.ok(links.includes('https://www.achuvijayan.com/film-partnerships/'));
-    assert.ok(links.includes('/contact/?type=film'));
+    assert.ok(links.includes('/film-making/brief/#project'));
     assert.ok(links.includes('tel:+919447127173'));
     assert.ok(links.some(link => link.startsWith('https://wa.me/919447127173?text=')));
 });
@@ -255,21 +258,220 @@ test('live-action work is credited and ad production, editing and finishing brie
     assert.match(films.markup, /id="brand-films"[^]*?Dr. Joy’s Medstore[^]*?Beylim Content Factory[^]*?id="campaigns-heading"/);
     assert.match(ads.markup, /directed and edited by Achu Vijayan[^]*?Beylim Content Factory/);
     const briefs = [
-        [ads, 'ad_film_brief', 'film', 'brand-films'],
-        [ads, 'ad_production_request', 'film', 'brand-films'],
-        [ads, 'ad_editing_request', 'film', 'editing'],
-        [ads, 'ad_finishing_request', 'vfx', 'finishing'],
-        [films, 'brand_film_brief', 'film', 'brand-films'],
-        [films, 'brand_film_finishing', 'vfx', 'finishing'],
-        [pages.get('/film-making/editing/'), 'editing_brief', 'film', 'editing'],
-        [pages.get('/film-making/colour-grading-vfx/'), 'finishing_brief', 'vfx', 'finishing']
+        [ads, 'ad_film_brief', 'brand-films'],
+        [ads, 'ad_production_request', 'brand-films'],
+        [ads, 'ad_editing_request', 'editing'],
+        [ads, 'ad_finishing_request', 'finishing'],
+        [films, 'brand_film_brief', 'brand-films'],
+        [films, 'brand_film_finishing', 'finishing'],
+        [pages.get('/film-making/editing/'), 'editing_brief', 'editing'],
+        [pages.get('/film-making/colour-grading-vfx/'), 'finishing_brief', 'finishing']
     ];
-    for (const [page, cta, category, source] of briefs) {
+    for (const [page, cta, source] of briefs) {
         const link = page.tags.find(t => t.tag === 'a' && t['data-cta'] === cta);
         assert.ok(link, cta);
         const url = new URL(link.href, origin);
-        assert.equal(url.origin + url.pathname + url.hash, origin + '/contact/#project', cta);
-        assert.equal(url.searchParams.get('type'), category, cta);
-        assert.equal(url.searchParams.get('source'), source, cta);
+        assert.equal(url.origin + url.pathname + url.hash, origin + '/film-making/brief/#project', cta);
+        assert.equal(url.searchParams.get('service'), source, cta);
+        assert.equal(url.searchParams.has('source'), false, cta + ' must not use a tracking tag for a service');
+    }
+});
+
+const visible = page => page.markup.replace(/<head\b.*?<\/head>/is, '').replace(/<style\b.*?<\/style>/gis, '')
+    .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+
+test('film and finishing briefs have their own desk from every link through to the form', () => {
+    const brief = pages.get('/film-making/brief/');
+    const contact = pages.get('/contact/');
+    assert.equal(brief.tags.find(t => t['data-ticket-form'])['data-desk'], 'film');
+    assert.equal(contact.tags.find(t => t['data-ticket-form'])['data-desk'], undefined);
+    assert.doesNotMatch(visible(brief), /ticket|\bwithin \d|\b\d+ hours|working days?/i, 'support wording or an unapproved reply time');
+    assert.ok(contact.tags.some(t => t.href === '/film-making/brief/'));
+    for (const [path, { tags }] of pages) for (const { href } of tags)
+        assert.doesNotMatch(href || '', /\/contact\/\?type=(?:film|vfx)/, path);
+    // The live portfolio still links to the earlier address. Both forms of it must keep working.
+    const { redirects } = JSON.parse(read('/vercel.json'));
+    for (const source of ['/contact', '/contact/']) for (const value of ['film', 'vfx']) {
+        const rule = redirects.find(r => r.source === source && r.has?.[0].key === 'type' && r.has[0].value === value);
+        assert.equal(rule?.destination, '/film-making/brief/', source + ' ' + value);
+        assert.equal(rule.permanent, false);
+    }
+    const form = read('/support-form.js');
+    assert.match(form, /location\.replace\('\/film-making\/brief\/' \+ location\.search \+ '#project'\)/);
+    assert.doesNotMatch(form.slice(form.indexOf('const services'), form.indexOf('const products')), /[₹$€£]|\bINR|\bUSD|\bAED/, 'invented rate');
+});
+
+test('the homepage leads with films and commercials and leaves software help and affiliate terms to Software Lab', () => {
+    const home = pages.get('/');
+    const actions = home.markup.match(/<div class="cinema-actions">.*?<\/div>/s)[0];
+    assert.match(actions, /data-watch="Ru5KXsxRIRk"[^]*?\/film-making\/ad-films\/[^]*?class="quiet" href="\/software-lab\/"/);
+    assert.doesNotMatch(visible(home), /affiliate|commission|support center|npm install|media kit/i);
+    const help = pages.get('/software-lab/help/');
+    const text = visible(help);
+    for (const id of ['documentation', 'support', 'affiliate', 'mediakit']) {
+        assert.ok(help.ids.has(id), id);
+        assert.match(read('/script.js'), new RegExp(id + ": '/software-lab/help/'"));
+    }
+    // No rate, payout or dashboard is promised anywhere until the owner confirms a programme.
+    for (const [path, page] of pages)
+        assert.doesNotMatch(visible(page) + page.tags.map(t => t.content || '').join(' '), /\b20 ?%|commission(?:s|ed)?\b.{0,20}(?:recurring|rate)|recurring|payout|partner link|affiliate programme|real-time/i, path);
+    assert.match(text, /Referral enquiries.*agree the terms with you in writing before you start/);
+    assert.ok(help.tags.some(t => t['data-cta'] === 'help_referral_enquiry' && t.href === '/contact/?type=general#project'));
+});
+
+test('contact routes put film work first, keep software support close, and carry the right label', () => {
+    const find = (path, cta) => pages.get(path).tags.find(t => t.tag === 'a' && t['data-cta'] === cta);
+    // The homepage's first button is a brief. General contact and software support stay on the page.
+    assert.equal(find('/', 'home_brief').href, '/film-making/brief/');
+    assert.match(find('/', 'home_brief').class, /cinema-contact/);
+    assert.equal(find('/', 'home_contact').href, '/contact/');
+    assert.equal(find('/', 'home_support').href, '/contact/?type=support#project');
+    const contact = pages.get('/contact/'), hrefs = contact.tags.filter(t => t.tag === 'a').map(t => t.href);
+    const main = contact.markup.slice(contact.markup.indexOf('<main'));
+    assert.ok(main.indexOf('contact_film_brief') < main.indexOf('id="project"'), 'film work comes before the form');
+    assert.ok(hrefs.includes('/film-making/partnerships/') && hrefs.includes('#project') && hrefs.includes('/software-lab/help/'));
+    // Help asks for support, with no product chosen for the visitor.
+    const help = pages.get('/software-lab/help/');
+    assert.equal(help.tags.find(t => t.class?.includes('btn-nav')).href, '/contact/?type=support#project');
+    assert.equal(help.tags.find(t => t.class?.includes('btn-nav'))['data-cta'], 'help_contact');
+    assert.ok(!help.tags.some(t => /rl[_-]records/.test((t.href || '') + (t['data-cta'] || ''))));
+    // Every software or general link with a purpose lands on the form itself. A label names the page it is on.
+    for (const [path, { tags }] of pages) for (const t of tags.filter(t => t.tag === 'a' && /^\/contact\/\?/.test(t.href || ''))) {
+        assert.match(t.href, /^\/contact\/\?type=(support|demo|development|general)(&product=[a-z-]+)?#project$/, path);
+        const product = path.match(/^\/software-lab\/(rl-[a-z-]+)\/$/)?.[1];
+        if (product && t.href.includes('product=')) assert.ok(t.href.includes('product=' + product), path + ' → ' + t.href);
+    }
+});
+
+test('the brief page promises only what the page can show, whatever happens to the email', () => {
+    const text = visible(pages.get('/film-making/brief/'));
+    assert.match(text, /Your reference appears on this page as soon as the brief is saved\. The page also says whether a confirmation email went out\./);
+    assert.doesNotMatch(text, /reference[^.]*by email|and by email/i);
+});
+
+test('Cathay Pacific appears only where it did before the audit', () => {
+    const where = [...pages].filter(([, { markup, scripts }]) => /cathay/i.test(markup + scripts.map(s => s.body))).map(([path]) => path);
+    assert.deepEqual(where.sort(), ['/film-making/', '/film-making/partnerships/']);
+    assert.match(pages.get('/film-making/').markup, /Cathay Pacific — Student Fare<span class="metadata">1:07<\/span>/);
+    assert.match(pages.get('/film-making/partnerships/').markup, /<span>Cathay Pacific · AI film<\/span>/);
+});
+
+test('personal roles are kept apart from the companies in the official trailers', () => {
+    for (const path of ['/film-making/', '/about/'])
+        assert.match(visible(pages.get(path)), /These are Achu’s own roles, not the full credits\..*Iris Pixel for visual effects on Vichithram and Iris Studio on Charles Enterprises/, path);
+    assert.match(pages.get('/film-making/vichithram/').markup, /<dt>Visual effects studio<\/dt><dd>Iris Pixel<\/dd>/);
+});
+
+test('an old homepage address is forwarded after the visit is read and before anything counts it', () => {
+    const order = pages.get('/').scripts.map(s => s.src).filter(Boolean);
+    assert.deepEqual(order.slice(0, 4), ['/visit.js', '/script.js', '/analytics.js', '/visit-alerts.js']);
+    assert.equal(order.filter(src => src === '/script.js').length, 1);
+    const contact = pages.get('/contact/').scripts.map(s => s.src).filter(Boolean);
+    assert.ok(contact.indexOf('/support-form.js') < contact.indexOf('/analytics.js'), 'the older film links are forwarded first too');
+});
+
+test('a named enquiry says what is saved with it, beside the consent box', () => {
+    const { markup } = pages.get('/film-making/partnerships/');
+    const form = markup.match(/<form id="partnership-form".*?<\/form>/s)[0];
+    assert.match(form, /remembers how you arrived, such as Google or Achu’s portfolio, we save that word with your name and enquiry[^]*name="consent"/);
+    assert.match(markup, /<input type="checkbox" data-privacy> Don’t count my visit or save how I arrived/);
+    assert.match(markup, /Nothing loads from YouTube until you press play\./);
+    assert.ok(!pages.get('/film-making/partnerships/').tags.some(t => /ytimg|youtube-nocookie/.test(t.src || '')));
+    assert.match(read('/support-form.js'), /we save that word with your brief/);
+});
+
+// Width and height from a PNG, JPEG or WebP header.
+function imageSize(data) {
+    if (data.toString('latin1', 1, 4) === 'PNG') return [data.readUInt32BE(16), data.readUInt32BE(20)];
+    if (data.toString('latin1', 8, 12) === 'WEBP') {
+        const kind = data.toString('latin1', 12, 16);
+        if (kind === 'VP8X') return [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1];
+        if (kind === 'VP8L') { const bits = data.readUInt32LE(21); return [(bits & 0x3fff) + 1, (bits >> 14 & 0x3fff) + 1]; }
+        return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
+    }
+    for (let at = 2; at < data.length; at += 2 + data.readUInt16BE(at + 2))
+        if (data[at] === 0xff && data[at + 1] >= 0xc0 && data[at + 1] <= 0xc3) return [data.readUInt16BE(at + 7), data.readUInt16BE(at + 5)];
+}
+test('every declared preview size matches its picture', () => {
+    const real = url => imageSize(readFileSync(join(root, decodeURIComponent(new URL(url, origin).pathname))));
+    for (const [path, { tags, scripts }] of pages) {
+        const meta = name => tags.find(t => t.tag === 'meta' && t.property === name)?.content;
+        if (meta('og:image')) assert.deepEqual([meta('og:image:width'), meta('og:image:height')], real(meta('og:image')).map(String), path);
+        for (const { body } of scripts.filter(s => s.type === 'application/ld+json')) JSON.parse(body, function (key, value) {
+            if (value?.['@type'] === 'ImageObject' && value.width) assert.deepEqual([value.width, value.height], real(value.url), path + ' structured data');
+            return value;
+        });
+    }
+    assert.deepEqual(real('/assets/home.png'), [1320, 780]);
+});
+
+test('one trading name is used until the registered company name is confirmed', () => {
+    for (const [path, { markup, scripts }] of pages) {
+        assert.doesNotMatch(markup + scripts.map(s => s.body).join(' '), /private limited|"legalName"/i, path);
+    }
+});
+
+test('producer credits, release dates and company history match the approved wording on every page', () => {
+    const table = path => pages.get(path).markup.match(/<table\b.*?<\/table>/s)[0].replace(/<[^>]+>/g, '|').replace(/\|+/g, '|');
+    const films = table('/film-making/'), about = table('/about/');
+    assert.match(films, /\|2022\|Vichithram\|Director, editor, producer, VFX\|/);
+    assert.match(films, /\|2023\|Charles Enterprises\|Editor, producer, VFX\|/);
+    assert.match(films, /\|2022\|Mukundan Unni Associates\|Co-producer\|/);
+    assert.match(films, /\|2027\|Boom Bang\|/);
+    assert.match(about, /Vichithram\|2022\|Director, editor, producer, VFX/);
+    assert.match(about, /Charles Enterprises\|2023\|Editor, producer, VFX/);
+    assert.match(about, /Boom Bang\|2027\|/);
+    assert.equal(pages.get('/').tags.find(t => t['data-film'] === 'boom-bang')['data-year'], 'Upcoming · 2027');
+    assert.match(pages.get('/film-making/').markup, /Boom Bang<\/span>\s*<span class="credit">Upcoming · 2027 · Visual effects/);
+    assert.match(pages.get('/film-making/colour-grading-vfx/').markup, /Boom Bang<\/span> Malayalam · Upcoming · 2027/);
+    for (const [path, page] of pages) assert.doesNotMatch(visible(page), /Nov(?:ember)? 2026/, path);
+});
+
+test('verified trailers and viewing pages agree across the site and never attach to Aattam', () => {
+    const keys = ['data-trailer', 'data-trailer-label', 'data-view-name', 'data-view-url'];
+    const pick = tag => Object.fromEntries(keys.filter(key => tag[key]).map(key => [key, tag[key]]));
+    const home = Object.fromEntries(pages.get('/').tags.filter(t => t['data-film']).map(t => [t['data-film'], pick(t)]));
+    const films = Object.fromEntries(pages.get('/film-making/').tags.filter(t => t['data-synopsis'])
+        .map(t => [t.href.split('/').pop().replace('.webp', ''), pick(t)]));
+    assert.deepEqual(films, home);
+    for (const slug of ['aattam', 'boom-bang', 'house-for-sale']) assert.deepEqual(home[slug], {}, slug);
+    for (const [slug, links] of Object.entries(home)) {
+        if (links['data-trailer']) assert.match(links['data-trailer'], /^[\w-]{11}$/, slug);
+        assert.equal(Boolean(links['data-view-name']), Boolean(links['data-view-url']), slug);
+    }
+    const story = pages.get('/film-making/vichithram/');
+    assert.ok(story.tags.some(t => t['data-watch'] === 'Ru5KXsxRIRk'));
+    assert.ok(story.tags.some(t => t.href === home.vichithram['data-view-url']));
+    for (const [path, { tags, scripts }] of pages) {
+        for (const tag of tags.filter(t => t['data-watch'])) {
+            assert.equal(tag.href, 'https://www.youtube.com/watch?v=' + tag['data-watch'], path + ' needs a working plain link');
+            assert.ok(tag['data-title'], path);
+            assert.ok(scripts.some(s => s.src === '/watch.js'), path + ' needs the player');
+        }
+    }
+});
+
+test('the ad page shows one approved client, credits the co-director and separates companies from personal roles', () => {
+    const { markup } = pages.get('/film-making/ad-films/');
+    const jobs = [...markup.matchAll(/<article class="job">(.*?)<\/article>/gs)].map(([, body]) => body);
+    assert.equal(jobs.length, 1);
+    assert.match(markup, /<h2 id="work-heading">Two films, <em>one client\.<\/em><\/h2>/);
+    assert.deepEqual([...new Set([...jobs[0].matchAll(/data-watch="([^"]+)"/g)].map(([, id]) => id))].sort(), ['CgLIa42pw70', 'xxp5gB2fTbI']);
+    const facts = [...jobs[0].matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/g)].map(([, key, value]) => [key, value]);
+    assert.deepEqual(facts, [['Achu’s role', 'Director and editor'], ['Co-director', 'Suraj Raj'], ['Production', 'Beylim Content Factory'],
+        ['Agency', 'Joymovie Productions'], ['Cinematography', 'Kannan Patteri'], ['Visual effects', 'Iris Studio'], ['Colour', 'Joyner Thomas']]);
+    assert.match(pages.get('/film-making/').markup, /Dr\. Joy’s Medstore<\/h3>\s*<p class="copy">Directed and edited by Achu Vijayan\.<br>Co-directed by Suraj Raj\. Produced by Beylim Content Factory\./);
+    // Neither has the owner's approval for this page. Their earlier listings elsewhere are untouched.
+    assert.doesNotMatch(markup, /cathay|td3I1mamYR4|pappai|VFSJlloIPgc|three jobs/i);
+    assert.doesNotMatch(markup, /300\+|testimonial|award-winning/i);
+    assert.match(markup, /This is a framing study, not a client job\./);
+});
+
+test('the published build includes the player and withholds stock files named after clients', () => {
+    const build = read('/build-static.cjs');
+    for (const file of ['visit.js', 'watch.js', 'watch.css', 'script.js', 'support-form.js']) assert.ok(build.includes("'" + file + "'"), file);
+    for (const file of ['allwyn.jpg', 'breeze.jpg', 'sc_banca.jpg']) {
+        assert.ok(build.includes("'" + file + "'"), file);
+        for (const [path, { markup, scripts }] of pages) assert.ok(!(markup + scripts.map(s => s.body)).includes(file), path);
     }
 });

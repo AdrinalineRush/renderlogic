@@ -7,6 +7,7 @@ h1 { font-size: clamp(58px,6.17vw,112px); line-height: .99; margin: 0 0 .35em -.
 .invitation .copy, .aside .copy { max-width: 39ch; }
 .invitation .actions { margin-block: clamp(25px,2.3vw,48px) .45em; }
 .invitation .text-link, .sequence a, .direct { font-size: clamp(15px,1.07vw,19px); }
+.also { display: flex; flex-wrap: wrap; gap: 0 26px; }
 .invitation img { width: 100%; border-radius: 6px; }
 .caption, .paths, .paths a, .direct, .check, .counter { display: flex; align-items: center; }
 .caption, .paths { justify-content: space-between; gap: 14px; }
@@ -53,7 +54,9 @@ input:not([type=checkbox]), select, textarea {
 textarea { resize: vertical; }
 .wide { grid-column: 1/-1; }
 .check, .counter { align-items: flex-start; gap: .7rem; cursor: pointer; font-weight: 440; }
-.counter { margin-bottom: 1.5rem; width: fit-content; }
+.counter { margin-bottom: .4rem; width: fit-content; }
+.video-note { margin: 0 0 1.5rem; }
+#saved-source { border: 0; padding-top: 0; }
 input[type=checkbox] { flex: 0 0 18px; height: 18px; width: 18px; margin: 2px 0 0; accent-color: var(--accent); }
 fieldset .fine { margin: 0; padding-top: 1.25em; border-top: 1px solid var(--line); }
 .problem:not(:empty) { margin-top: 18px; color: #9b3009; }
@@ -92,6 +95,6 @@ form button:disabled { cursor: wait; opacity: .68; }
 }
 @media (max-width: 418px) {
     .invitation .pill { width: 100%; }
-    .invitation .text-link { margin-inline: auto; }
+    .also { justify-content: center; }
     .caption { flex-wrap: wrap; }
 }

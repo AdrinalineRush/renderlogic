@@ -1,81 +1,34 @@
-// Public pages only. No admin traffic, preview deployments or free-text form data.
+// Google Analytics, Vercel and Web Vitals for public pages on the live site. No admin traffic, preview
+// deployments or free-text form data. visit.js decides whether a visit may be counted.
 (() => {
-    // Partnership traffic uses the separate first-party aggregate counter.
-    if (document.body?.dataset?.filmSite === 'studio') return;
-    if (location.hostname !== 'www.renderlogic.in' || window.rlTrack) return;
-    const canonical = document.querySelector('link[rel="canonical"]')?.href;
-    if (!canonical || !canonical.startsWith(location.origin + '/') || /^\/(admin|api)(?:\/|$)/.test(location.pathname)) return;
-    const params = new URLSearchParams(location.search);
-    const privateVisit = params.getAll('counts').includes('off');
-    const entryKey = 'rl-entry-v1';
-    function disabled() {
-        if (privateVisit) return true;
-        if (navigator.globalPrivacyControl || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) return true;
-        try { return localStorage.getItem('rl-visit-alerts-opt-out') === '1'; } catch { return true; }
-    }
-    if (disabled()) {
-        if (privateVisit) {
-            for (const a of document.querySelectorAll?.('a[href]') || []) {
-                const target = new URL(a.href);
-                if (target.origin !== location.origin || target.pathname === location.pathname && target.hash && !target.search) continue;
-                if (!target.pathname.endsWith('/')) continue;
-                for (const key of [...target.searchParams.keys()]) {
-                    if (key === 'source' || key.startsWith('utm_')) target.searchParams.delete(key);
-                }
-                target.searchParams.set('counts', 'off');
-                a.href = target.href;
-            }
-        }
-        try { sessionStorage.removeItem(entryKey); } catch {}
-        return;
-    }
-    // Tab-local, expiring channel only. Never persist the URL, person or a tracking ID.
-    const channels = ['google','bing','linkedin','instagram','referral','event','whatsapp',
-        'portfolio','studio','justdial','maps','other'];
-    function entrySource() {
-        const tag = params.get('utm_source')?.toLowerCase();
-        if (channels.includes(tag)) return tag;
-        if (['achu-commercials','achu-portfolio'].includes(params.get('source'))) return 'portfolio';
-        if (!document.referrer) return '';
-        let url;
-        try { url = new URL(document.referrer); } catch { return ''; }
-        if (!['http:', 'https:'].includes(url.protocol)) return '';
-        const matches = domain => url.hostname === domain || url.hostname.endsWith('.' + domain);
-        if (matches('renderlogic.in')) return '';
-        const domains = { 'google.com':'google', 'google.co.in':'google', 'bing.com':'bing',
-            'instagram.com':'instagram', 'linkedin.com':'linkedin', 'achuvijayan.com':'portfolio',
-            'whatsapp.com':'whatsapp', 'justdial.com':'justdial' };
-        for (const [host, channel] of Object.entries(domains)) if (matches(host)) return channel;
-        return 'referral';
-    }
-    function validEntry(entry) {
-        return channels.includes(entry?.source) && Number.isFinite(entry.at) &&
-            Date.now() - entry.at >= 0 && Date.now() - entry.at < 1800000;
-    }
-    const incoming = entrySource();
-    let entry = incoming ? { source: incoming, at: Date.now() } : null;
-    try {
-        if (incoming) sessionStorage.setItem(entryKey, JSON.stringify(entry));
-        else if (document.referrer && new URL(document.referrer).origin === location.origin) {
-            const prior = JSON.parse(sessionStorage.getItem(entryKey));
-            if (validEntry(prior)) entry = prior;
-            else sessionStorage.removeItem(entryKey);
-        } else sessionStorage.removeItem(entryKey);
-    } catch { /* A blocked session store must never prevent a brief. */ }
-    window.rlBriefAttribution = () => {
-        if (disabled()) return {};
-        const routes = new Map([['brand-films','brand_films'], ['editing','editing'],
-            ['finishing','finishing'], ['achu-commercials','brand_films'], ['achu-portfolio','achu-portfolio']]);
-        const nowParams = new URLSearchParams(location.search);
-        const route = nowParams.get('source');
-        const campaign = nowParams.get('utm_campaign');
+    const visit = window.rlVisit;
+    if (!visit || window.rlBriefAttribution) return;
+    const params = () => new URLSearchParams(location.search);
+    // What may travel with a film brief, worked out when it is sent. `service` is what the visitor finally
+    // asked for. A portfolio link keeps its own name, so the record shows both the channel that began the
+    // visit and the page that sent the brief.
+    window.rlBriefAttribution = service => {
+        if (visit.optedOut()) return {};
+        const portfolio = ['achu-commercials','achu-portfolio'];
+        const services = new Map([['brand-films','brand_films'], ['editing','editing'], ['finishing','finishing'],
+            ['film','film_making']]);
+        const route = params().get('source');
+        const campaign = params().get('utm_campaign');
         const allowed = ['brand_films','film_making','editing','finishing','post_production','film_partnerships'];
         return {
-            source: validEntry(entry) ? entry.source : 'unknown',
-            campaign: allowed.includes(campaign) ? campaign : (routes.get(route) || 'unknown')
+            source: visit.current(),
+            campaign: portfolio.includes(route) ? route
+                : services.get(service) || (allowed.includes(campaign) ? campaign : services.get(route) || 'unknown')
         };
     };
+    const canonical = document.querySelector('link[rel="canonical"]')?.href;
+    if (!visit.counts() || !canonical?.startsWith(location.origin + '/') || /^\/(admin|api)(?:\/|$)/.test(location.pathname)) return;
+    // Partnership traffic uses the separate first-party aggregate counter.
+    if (document.body?.dataset?.filmSite === 'studio') return;
     const measurement = 'G-XNH281S53R';
+    // Google's script reads this switch before everything it sends, including its own automatic events.
+    // Asking afresh each time stops it at once, even when the choice was made in another tab.
+    Object.defineProperty(window, 'ga-disable-' + measurement, { configurable: true, get: visit.optedOut });
     const load = src => {
         const script = document.createElement('script');
         script.async = true;
@@ -83,13 +36,21 @@
         script.src = src;
         document.head.append(script);
     };
-    // Preserve campaign attribution without sending arbitrary query strings or fragments.
+    // The only campaign words that may reach Google or Vercel. Anything else in a link is dropped, because a
+    // reference, a phone number or a name can look like a tag. Add a word here before using it in a new link.
+    const words = {
+        utm_source: [...visit.channels, 'youtube'],
+        utm_medium: ['referral', 'organic_social'],
+        utm_campaign: ['brand_films', 'film_making', 'editing', 'finishing', 'post_production', 'film_partnerships',
+            'aaram_breakdown', 'resolve_safe_zones', 'vichithram_edit'],
+        utm_content: ['profile', 'featured', 'bio'],
+    };
     const url = new URL(canonical);
     url.search = '';
     url.hash = '';
-    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) {
-        const value = params.get(key);
-        if (value && /^[a-z0-9_-]{1,64}$/i.test(value)) url.searchParams.set(key, value);
+    for (const [key, allowed] of Object.entries(words)) {
+        const value = params().get(key)?.toLowerCase();
+        if (allowed.includes(value)) url.searchParams.set(key, value);
     }
     let referrer;
     try { if (document.referrer) referrer = new URL(document.referrer); } catch {}
@@ -103,10 +64,10 @@
         allow_ad_personalization_signals: false
     });
     window.rlTrack = (name, data) => {
-        if (!disabled()) window.gtag('event', name, { send_to: measurement, ...data });
+        if (!visit.optedOut()) window.gtag('event', name, { send_to: measurement, ...data });
     };
     window.vaq ||= [];
-    window.vaq.push(['beforeSend', event => disabled() ? null : { ...event, url: url.href }]);
+    window.vaq.push(['beforeSend', event => visit.optedOut() ? null : { ...event, url: url.href }]);
     load('/_vercel/insights/script.js');
     load('https://www.googletagmanager.com/gtag/js?id=' + measurement);
 
@@ -116,8 +77,10 @@
         const track = window.rlTrack;
         const cta = item.dataset.cta;
         if (cta) track('cta_click', { cta_name: cta });
-        if (item.protocol === 'mailto:' || item.protocol === 'tel:') {
-            track('contact_click', { contact_method: item.protocol === 'tel:' ? 'phone' : 'email' });
+        if (item.protocol === 'mailto:' || item.protocol === 'tel:' || item.hostname === 'wa.me') {
+            track('contact_click', { contact_method: { 'tel:': 'phone', 'mailto:': 'email' }[item.protocol] || 'whatsapp' });
+        } else if (item.dataset.watch) {
+            track('film_watch', { video: item.dataset.watch });
         } else if (item.pathname?.startsWith('/downloads/') && item.hasAttribute('download')) {
             track('download_click', { file_name: item.pathname.split('/').pop() });
         } else if (item.pathname === '/aaram/' || item.pathname === '/software-lab/rl-shotops/experience/') {

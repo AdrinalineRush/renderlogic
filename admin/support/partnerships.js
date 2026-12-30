@@ -5,7 +5,7 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
   const stages = {
     new: 'New enquiry', qualified: 'Qualified', scheduled: 'Discussion scheduled',
     held: 'Discussion held', reviewed: 'Project reviewed', proposal: 'Proposal in progress',
-    agreed: 'Partnership agreed', signed: 'Commitment signed', funded: 'Funds received', closed: 'Closed',
+    diligence: 'In due diligence', agreed: 'Partnership agreed', signed: 'Commitment signed', funded: 'Funds received', closed: 'Closed',
   };
   const roles = { first: 'First-time producer', producer: 'Established producer', finance: 'Financing partner', other: 'Other' };
   const sources = {
@@ -41,7 +41,7 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
     for (const [value, label] of Object.entries(choices)) select.add(new Option(label, value));
   }
   fill(filter, stages);
-  fill(stage, Object.fromEntries(Object.entries(stages).filter(([key]) => !['held','reviewed','signed','funded'].includes(key))));
+  fill(stage, Object.fromEntries(Object.entries(stages).filter(([key]) => !['held','reviewed','diligence','signed','funded'].includes(key))));
   filter.add(new Option('Direct service enquiries', 'service'));
   fill(source, sources);
   fill(field('source'), sources);
@@ -93,7 +93,7 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
     syncButtons();
     leads = [];
     filter.value = search.value = '';
-    for (const id of ['lead-list', 'lead-count', 'lead-rollup', 'lead-intake-counts', 'film-metrics', 'register-status']) byId(id).replaceChildren();
+    for (const id of ['lead-list', 'lead-count', 'lead-rollup', 'lead-intake-counts', 'film-metrics', 'film-metrics-portfolio', 'register-status']) byId(id).replaceChildren();
     for (const cell of byId('lead-totals').querySelectorAll('dd')) cell.textContent = '—';
     panel.querySelector('details').open = false;
     panel.removeAttribute('aria-busy');
@@ -147,6 +147,7 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
   async function loadTraffic(attempt) {
     const summary = byId('film-metrics');
     summary.textContent = 'Loading website activity…';
+    byId('film-metrics-portfolio').textContent = '';
     try {
       const { days } = await request('/admin/film-metrics');
       if (epoch !== attempt) return;
@@ -154,6 +155,12 @@ function createPartnershipRegister({ byId, el, request, notice, timeAt }) {
       summary.textContent = [
         countLabel(total('views'), 'page view'), countLabel(total('whatsapp'), 'WhatsApp click'),
         countLabel(total('calls'), 'phone click'), countLabel(total('starts'), 'form start'),
+      ].join(' · ');
+      // Shown apart from the line above, which still covers the two partnership pages only.
+      byId('film-metrics-portfolio').textContent = 'Producer guides · ' + [
+        countLabel(total('guideViews'), 'view'), countLabel(total('guideCalls'), 'phone click'),
+      ].join(' · ') + '   /   Portfolio homepage · ' + [
+        countLabel(total('homeWhatsapp'), 'WhatsApp click'), countLabel(total('homeEmails'), 'email click'),
       ].join(' · ');
     } catch {
       if (epoch === attempt) summary.textContent = 'Website activity unavailable.';

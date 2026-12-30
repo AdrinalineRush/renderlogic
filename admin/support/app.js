@@ -3,7 +3,7 @@
 const byId = (id) => document.getElementById(id);
 const statuses = { open: 'Open', in_progress: 'In progress', waiting: 'Waiting', resolved: 'Resolved', closed: 'Closed' };
 const priorities = { low: 'Low', normal: 'Normal', high: 'High', urgent: 'Urgent' };
-const categories = { support: 'Software support', demo: 'Demo request', film: 'Film', vfx: 'VFX', development: 'Development', general: 'General' };
+const categories = { support: 'Software support', demo: 'Demo request', film: 'Film brief', vfx: 'Colour and VFX brief', development: 'Development', general: 'General' };
 const mailStates = { sent: 'sent', queued: 'queued', uncertain: 'acceptance unknown. Check Zoho before resending.', failed: 'failed', disabled: 'unavailable' };
 const pageSize = 30;
 const narrow = matchMedia('(max-width: 840px)');
@@ -264,6 +264,7 @@ function makeRow(item) {
   if (['film', 'vfx'].includes(item.category)) flags.push('Outcome · ' + (item.stage || 'new') + (item.followUp?.alias ? ' · ' + item.followUp.alias : ''));
   if (item.emailStatus === 'uncertain') flags.push('Check confirmation in Zoho');
   if (item.emailStatus === 'failed') flags.push('Confirmation failed');
+  if (item.replyIssueAt) flags.push('Check the last reply in the history');
   if (flags.length) button.append(el('span',item.priority === 'urgent' ? 'flag urgent' : 'flag', flags.join(' · ')));
   button.addEventListener('click', () => {
     if (saving) return;

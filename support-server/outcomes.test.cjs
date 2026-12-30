@@ -131,6 +131,47 @@ test('partnership reporting excludes synthetic entries, distinguishes milestones
   assert.deepEqual(await view(request, headers), []);
 });
 
+test('due diligence is its own partnership stage and expiry is announced without changing it', async t => {
+  let now = Date.parse('2026-12-30T06:00:00Z');
+  const day = 86400000;
+  t.mock.method(Date, 'now', () => now);
+  const { request, db } = createService();
+  const headers = await login(request);
+  await request('POST', '/partnerships', { body: partnership({ source: 'referral' }) });
+  await request('POST', '/tickets', { body: ticket() });
+  const lead = async () => (await view(request, headers)).find(row => row.category === 'partnership');
+  const outcome = async values => request('PATCH', '/admin/partnerships/' + (await lead()).id, {
+    headers, body: { updatedAt: (await lead()).updatedAt, outcome: step({ alias: 'P-001', owner: 'duet', due: '2027-06-01', ...values }) },
+  });
+  assert.equal((await lead()).expiresOn, '2027-03-30');
+  assert.deepEqual((await lead()).flags, ['unplanned']);
+  assert.equal((await outcome({ stage: 'diligence' })).status, 200);
+  const current = await lead();
+  assert.equal(current.stage, 'diligence');
+  assert.equal(current.milestones.diligence, current.updatedAt);
+  assert.equal(current.milestones.signed, undefined);
+  assert.equal(current.milestones.funded, undefined);
+  // A finishing or production brief has no diligence stage and no automatic expiry.
+  const brief = (await view(request, headers)).find(row => row.category === 'film');
+  assert.equal(brief.expiresOn, undefined);
+  assert.equal((await request('PATCH', '/admin/tickets/' + brief.id, {
+    headers, body: { updatedAt: brief.updatedAt, outcome: step({ stage: 'diligence' }) } })).status, 400);
+  const { data: { expires } } = await db.read('partnerships/' + current.id);
+  assert.equal(expires, Date.parse(current.updatedAt) + 90 * day);
+  now += 77 * day;
+  Object.assign(headers, await login(request));
+  assert.deepEqual((await lead()).flags, ['expiring']);
+  assert.equal((await db.read('partnerships/' + current.id)).data.expires, expires, 'viewing never extends a record');
+  // The daily scan's causes are unchanged. Only the open brief above is reported.
+  await sweep(request);
+  const { body: { review } } = await health(request, headers);
+  assert.deepEqual([review.overdue, review.duplicates], [0, 0]);
+  assert.equal(Object.hasOwn(review, 'expiring'), false);
+  now = expires;
+  Object.assign(headers, await login(request)); // Sessions last eight hours.
+  assert.equal(await lead(), undefined);
+});
+
 test('manual services require consent, separate WhatsApp and phone from clicks, flag overlaps and overdue work', async () => {
   const { request, mail } = createService({ configured: true });
   const headers = await login(request);
@@ -174,6 +215,43 @@ test('queue alerts once on an uncertain delivery, never returns payload or resen
   now += 91 * 60000;
   assert.equal((await health(request, headers)).body.stale, true);
   assert.equal(mail.length, 1);
+});
+
+test('a reply that fails after a good confirmation is counted until a later reply gets through', async () => {
+  let fate = 'sent';
+  const { request } = createService({ configured: true, send: async () => {
+    if (fate === 'sent') return true;
+    throw Object.assign(Error('Secret provider response'), { uncertain: fate === 'uncertain', retryable: fate === 'queued' });
+  } });
+  const headers = await login(request);
+  const { body: { id, emailStatus } } = await request('POST', '/tickets', { body: ticket() });
+  assert.equal(emailStatus, 'sent');
+  const counted = async () => (await view(request, headers))[0].flags.includes('delivery');
+  const listed = async () => (await request('GET', '/admin/tickets', { headers })).body.tickets[0];
+  async function reply(result) {
+    fate = result;
+    const { updatedAt } = await listed();
+    const { status, body } = await request('PATCH', '/admin/tickets/' + id, { headers, body: { reply: 'Private reply text', updatedAt } });
+    assert.equal(status, 200);
+    assert.equal(body.events.at(-1).emailStatus, result);
+    assert.equal(body.ticket.emailStatus, 'sent', 'the confirmation itself did arrive');
+    return body;
+  }
+  assert.equal(await counted(), false);
+  for (const failure of ['failed', 'uncertain']) {
+    const { ticket: open, events } = await reply(failure);
+    assert.equal(await counted(), true, failure);
+    assert.equal((await listed()).replyIssueAt, events.at(-1).createdAt, 'only a time is kept');
+    // The mark never makes an open ticket look changed, and other work on it keeps the mark.
+    const saved = await request('PATCH', '/admin/tickets/' + id, { headers, body: { priority: failure === 'failed' ? 'high' : 'low', updatedAt: open.updatedAt } });
+    assert.equal(saved.status, 200);
+    assert.equal(await counted(), true);
+    await reply('sent');
+    assert.equal(await counted(), false, 'a later reply that goes through clears it');
+    assert.equal('replyIssueAt' in await listed(), false);
+  }
+  await reply('queued');
+  assert.equal(await counted(), false, 'waiting is not a failure');
 });
 
 test('a delivery overdue behind 120 other jobs is found using ascending due order', async () => {

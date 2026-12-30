@@ -33,6 +33,29 @@ h2 + .copy { margin-top: 20px; }
 @media (prefers-reduced-motion: no-preference) {
     .viewfinder::after { transition: width .38s cubic-bezier(.16,.7,.25,1); }
 }
+/* Real work, cropped to the scope frame it was finished in. */
+.spot-frame { display: block; min-width: 0; }
+.spot-frame img { width: 100%; aspect-ratio: 2.39; object-fit: cover; border-radius: 8px; background: #141a19; transition: opacity .2s; }
+.spot-frame:hover img { opacity: .84; }
+.spot-label { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 12px; font-size: clamp(15px, 1.05vw, 18px); font-weight: 520; }
+.spot-label .metadata { white-space: nowrap; }
+.spot-label [aria-hidden] { margin-left: .5em; color: var(--accent); }
+.spot-frame:hover .spot-label { color: var(--accent); }
+.spot-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; margin-top: -14px; border-block: 1px solid var(--line); font-size: clamp(15px, 1.05vw, 18px); font-weight: 520; }
+.spot-row [aria-hidden] { margin-left: .5em; color: var(--accent); }
+.spot-row:hover { color: var(--accent); }
+.work-head { align-items: end; }
+.work-head .copy { margin: 0; }
+.job { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 92px); align-items: start; margin-top: clamp(34px, 4vw, 74px); padding-top: clamp(28px, 3vw, 54px); border-top: 1px solid var(--line); }
+.job-films { display: grid; gap: 26px; }
+.job-facts > p:not(.metadata) { margin-top: 12px; color: var(--mute); font-size: clamp(16px, 1.15vw, 20px); line-height: 1.55; max-width: 44ch; }
+.job-facts h3 { margin-top: 10px; }
+.job dl { margin: 22px 0 0; border-bottom: 1px solid var(--line); }
+.job dl div { display: grid; grid-template-columns: minmax(8.4em, 1fr) 1.7fr; gap: 16px; padding-block: 11px; border-top: 1px solid var(--line); font-size: clamp(15px, 1.05vw, 18px); }
+.job dt { color: var(--mute); }
+.job dd { margin: 0; font-weight: 500; }
+.job dl div:first-child dd { color: var(--accent); }
+.work-more { margin-top: clamp(22px, 2.4vw, 42px); padding-top: 14px; border-top: 1px solid var(--line); }
 .reel-links a:not(.text-link), .answers summary {
     display: flex;
     align-items: center;
@@ -60,7 +83,9 @@ h2 + .copy { margin-top: 20px; }
 .answers { border-bottom: 1px solid var(--line); }
 .pair:has(.answers) { align-items: start; }
 @media (max-width: 830px) {
-    .intro, .pair, .cuts { grid-template-columns: 1fr; gap: 32px; }
+    .intro, .pair, .cuts, .job { grid-template-columns: 1fr; gap: 32px; }
+    .work-head { gap: 14px; }
+    .job { gap: 24px; }
     .intro h1 { font-size: clamp(62px, 14vw, 90px); }
     .intro .actions { gap: 6px 16px; }
     .preview p, .cuts p, .answers p { max-width: 56ch; }

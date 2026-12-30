@@ -49,7 +49,7 @@
         <div class="brand"><img src="/assets/logo-mark-white.png" alt="" width="32" height="32">RenderLogic</div>
         <h1 id="inbox-title">Support inbox</h1>
         <div id="desk-switch" role="group" aria-label="Choose register" hidden>
-          <button id="ticket-inbox" aria-controls="tickets" aria-pressed="true">Support tickets</button>
+          <button id="ticket-inbox" aria-controls="tickets" aria-pressed="true">Briefs and tickets</button>
           <button id="open-partnerships" aria-controls="partnerships" aria-pressed="false">Film partnerships</button>
           <button id="open-outcomes" aria-controls="outcomes" aria-haspopup="dialog">Outcomes</button>
         </div>
@@ -137,6 +137,7 @@
             </dl>
             <p id="lead-intake-counts"></p>
             <p id="film-metrics"></p>
+            <p id="film-metrics-portfolio"></p>
             <details>
               <summary>Weekly activity by source</summary>
               <table aria-label="Seven-day activity by discovery source">
@@ -234,7 +235,7 @@
       <p id="outcome-issues" class="lead-caption"></p>
       <div class="lead-fields">
         <label>Find an enquiry<input type="search" id="outcome-search" placeholder="Ticket or agent ID" autocomplete="off"></label>
-        <label>Show<select id="outcome-filter"><option value="">All enquiries</option><option value="priority">Ready for personal review</option><option value="overdue">Overdue</option><option value="unreviewed">New over 24 hours</option><option value="unplanned">Missing next step</option><option value="duplicate">Shared agent IDs</option><option value="delivery">Delivery concerns</option></select></label>
+        <label>Show<select id="outcome-filter"><option value="">All enquiries</option><option value="priority">Ready for personal review</option><option value="overdue">Overdue</option><option value="unreviewed">New over 24 hours</option><option value="unplanned">Missing next step</option><option value="duplicate">Shared agent IDs</option><option value="expiring">Expires within 14 days</option><option value="delivery">Delivery concerns</option></select></label>
       </div>
       <div id="outcome-rows"></div>
     </section>
@@ -246,13 +247,13 @@
         <label>Recorded stage<select name="stage"></select></label>
         <label>Discovery source<select name="source"></select></label>
         <label>Agent ID (optional)<input name="alias" placeholder="S-D01-01 or P-001" maxlength="10" autocapitalize="characters" spellcheck="false"></label>
-        <label>Owner<select name="owner"><option value="">Unassigned</option><option value="achu">Achu</option><option value="duet">Duet</option><option value="dots">Dots</option></select></label>
+        <label>Owner<select name="owner"><option value="">Unassigned</option><option value="achu">Achu</option><option value="duet">Duet</option><option value="dots">Machan (Dots)</option></select></label>
         <label>Next action<select name="action"><option value="">No action set</option><option value="verify">Verify fit</option><option value="respond">Prepare response</option><option value="approve">Seek approval</option><option value="brief">Clarify brief</option><option value="meet">Arrange meeting</option><option value="review">Review project</option><option value="proposal">Prepare proposal</option><option value="check">Check outcome</option></select></label>
         <label>Due date in India<input name="due" type="date"></label>
       </div>
       <details id="priority-details">
         <summary>Evidence and priority · <span id="priority-value" aria-live="polite"></span></summary>
-        <p class="lead-caption">Use recent evidence of an open project. A dated indirect signal earns half the points. Leave assumptions unknown. The score only guides review.</p>
+        <p class="lead-caption">Scored by hand, for recorded enquiries only. Keep researched names in the private tracker until someone replies. Use recent evidence of an open project. A dated indirect signal earns half the points. Leave assumptions unknown. The score only guides review.</p>
         <div id="priority-fields" class="lead-fields"></div>
         <p class="lead-caption" id="priority-explanation"></p>
       </details>

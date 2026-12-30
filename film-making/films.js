@@ -46,6 +46,10 @@
         const slug = film.getAttribute('href').split('/').pop().split('.')[0];
         const link = section.querySelector('.stories a[href="/film-making/' + slug + '/"]');
         story.replaceChildren();
+        const watch = document.createElement('div');
+        watch.className = 'film-watch';
+        watch.append(...(window.rlWatchLinks?.(film.dataset, viewer.querySelector('#film-name').textContent) || []));
+        story.append(watch);
         if (link) story.append(link.cloneNode(true));
         if (slug === 'aattam') {
             const article = document.createElement('a');

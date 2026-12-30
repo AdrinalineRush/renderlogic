@@ -36,11 +36,11 @@ function createOutcomeReport({ byId, el, request, notice, canOpen, showPartners,
   const types = { partnership: 'Partnership', film: 'Production or editing', vfx: 'Colour and VFX' };
   const common = { new: 'New enquiry', qualified: 'Qualified', scheduled: 'Meeting booked', held: 'Meeting held' };
   const partner = { ...common, reviewed: 'Project reviewed', proposal: 'Proposal in progress',
-    agreed: 'Partnership agreed', signed: 'Commitment signed', funded: 'Funds received', closed: 'Closed' };
+    diligence: 'In due diligence', agreed: 'Partnership agreed', signed: 'Commitment signed', funded: 'Funds received', closed: 'Closed' };
   const service = { ...common, brief: 'Usable brief received', proposal: 'Proposal sent',
     signed: 'Job signed', paid: 'Payment received', closed: 'Closed' };
   const warnings = { unplanned: 'No next step', overdue: 'Overdue', unreviewed: 'New over 24h',
-    duplicate: 'Shared ID', delivery: 'Check delivery' };
+    duplicate: 'Shared ID', delivery: 'Check delivery', expiring: 'Expires within 14 days' };
   const day = 86400000;
   const date = ms => new Date(ms).toISOString().slice(0, 10);
   const indiaDate = stamp => date(Date.parse(stamp) + 330 * 60000);
@@ -232,7 +232,8 @@ function createOutcomeReport({ byId, el, request, notice, canOpen, showPartners,
     selector('reference').textContent = types[row.category] + ' · ' + row.id;
     selector('history').textContent = ['Original source · ' + (allSources[row.websiteSource] || 'Unknown'),
       'Campaign · ' + row.campaign, ...Object.entries(row.milestones).map(([key, stamp]) =>
-        stages[key] + ' · ' + indiaDate(stamp))].join('   /   ');
+        stages[key] + ' · ' + indiaDate(stamp)),
+      row.expiresOn && 'Deleted automatically · ' + row.expiresOn + ' unless the stage or source changes'].filter(Boolean).join('   /   ');
     dialog.scrollTop = 0;
     control('stage').focus({ preventScroll: true });
   }

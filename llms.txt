@@ -6,6 +6,7 @@
 - [RenderLogic](https://www.renderlogic.in/)
 - [Film work and credits](https://www.renderlogic.in/film-making/)
 - [Ad film production and international agency briefs](https://www.renderlogic.in/film-making/ad-films/)
+- [Send a film or commercial brief](https://www.renderlogic.in/film-making/brief/)
 - [Film production partnerships](https://www.renderlogic.in/film-making/partnerships/)
 - [Film editing](https://www.renderlogic.in/film-making/editing/)
 - [Colour grading and visual effects](https://www.renderlogic.in/film-making/colour-grading-vfx/)
@@ -24,6 +25,7 @@
 - [RL Color Grade](https://www.renderlogic.in/software-lab/rl-color-grade/)
 - [RL Upscale](https://www.renderlogic.in/software-lab/rl-upscale/)
 - [HeyLipi](https://www.heylipi.com/)
+- [Software help, referral enquiries and media kit](https://www.renderlogic.in/software-lab/help/)
 
 ## Journal
 - [All articles](https://www.renderlogic.in/blog/)
@@ -34,5 +36,5 @@
 - [Grading psychological thrillers](https://www.renderlogic.in/blog/color-grading-psychological-thrillers/)
 
 ## Contact
-- [Studio enquiries and support](https://www.renderlogic.in/contact/)
+- [Software support and general enquiries](https://www.renderlogic.in/contact/)
 - [Canonical sitemap](https://www.renderlogic.in/sitemap.xml)

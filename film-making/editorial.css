@@ -49,3 +49,14 @@
 @media (max-width: 760px) {
     .film-reels { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Credits and viewing links on a film story. */
+.films-editorial .seo-actions { align-items: center; }
+.films-editorial .seo-actions .btn { gap: .55em; }
+.films-editorial .film-jump { padding: .7rem .4rem; font-weight: 600; }
+.film-credits { max-width: 72ch; margin: 1.9rem 0 0; border-bottom: 1px solid var(--rl-rule); }
+.film-credits div { display: grid; grid-template-columns: minmax(9.5rem, 1fr) 2.4fr; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--rl-rule); }
+.film-credits dt { color: var(--rl-muted); }
+.film-credits dd { margin: 0; color: var(--rl-paper); }
+.films-editorial .film-story .film-source { margin-top: 1rem; font-size: .94rem; }
+@media (max-width: 480px) { .film-credits div { grid-template-columns: 1fr; gap: .1rem; } }

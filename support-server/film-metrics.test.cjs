@@ -102,6 +102,30 @@ test('concurrent counts retain no address, agent, identifier, referrer or event 
   assert.match(result.headers['cache-control'], /private, no-store/);
 });
 
+test('guide and homepage contacts belong to the portfolio and never mix with partnership page counts', async t => {
+  t.mock.method(Date, 'now', () => midnight + 300);
+  const { send, db, request } = setup();
+  const own = { headers: { origin: portfolio } };
+  const data = event => ({ site: 'portfolio', source: 'google', event });
+  for (const event of ['guideViews', 'guideCalls', 'homeWhatsapp', 'homeEmails'])
+    assert.equal((await send({ data: { ...page, event } })).code, 400, 'studio cannot send ' + event);
+  assert.deepEqual(await db.query('filmMetrics'), []);
+  for (const event of ['guideViews', 'guideViews', 'homeWhatsapp', 'views'])
+    assert.equal((await send({ ...own, data: data(event) })).code, 204);
+  const { body } = await request('GET', report, { headers: await login(request) });
+  assert.deepEqual(body.days, [{ date: '2026-12-30', site: 'portfolio', source: 'google',
+    views: 1, whatsapp: 0, calls: 0, starts: 0, guideViews: 2, homeWhatsapp: 1 }]);
+  // A group first written by the earlier release has none of the newer counters.
+  const path = 'filmMetrics/2026-12-30-portfolio-bing';
+  await db.commit([{ path, version: null, data: { date: '2026-12-30', site: 'portfolio', source: 'bing',
+    views: 3, whatsapp: 0, calls: 0, starts: 0, expires: midnight + 90 * day } }]);
+  assert.equal((await send({ ...own, data: { ...data('homeEmails'), source: 'bing' } })).code, 204);
+  const { data: row } = await db.read(path);
+  assert.equal(row.homeEmails, 1);
+  assert.equal(row.views, 3);
+  assert.equal(row.expires, midnight + 90 * day);
+});
+
 test('the report covers the last seven India dates and the existing cron expires older groups', async t => {
   let now = midnight - 7 * day;
   t.mock.method(Date, 'now', () => now);

@@ -8,6 +8,8 @@ const origin = 'https://www.renderlogic.in';
 const measurement = 'G-XNH281S53R';
 const source = readFileSync(new URL('../analytics.js', import.meta.url), 'utf8');
 const script = new Script(source, { filename: 'analytics.js' });
+// Every page loads visit.js first. It decides consent and the channel. tests/visit.test.mjs covers its rules.
+const visit = new Script(readFileSync(new URL('../visit.js', import.meta.url), 'utf8'), { filename: 'visit.js' });
 const clone = value => structuredClone(value); // Normalize objects created in the VM.
 
 function page(options = {}) {
@@ -16,17 +18,23 @@ function page(options = {}) {
     const scripts = [], listeners = [];
     const storage = new Map();
     if (options.optOut) storage.set('rl-visit-alerts-opt-out', '1');
+    let watched = false; // Only listeners that analytics.js adds are of interest here.
     const document = {
+        links: [], visibilityState: 'visible', querySelectorAll: () => [],
         referrer: options.referrer ?? '',
+        body: { dataset: options.filmSite ? { filmSite: options.filmSite } : {} },
         querySelector: selector => selector === 'link[rel="canonical"]' && canonical ? { href: canonical } : null,
         createElement: tag => ({ tag }),
         head: { append: element => scripts.push(element) },
-        addEventListener: (type, fn) => { if (type === 'click') listeners.push(fn); }
+        addEventListener: (type, fn) => { if (watched && type === 'click') listeners.push(fn); }
     };
     const context = createContext({
         document, location, URL, URLSearchParams, metrics: options.metrics, sessionStorage: options.session,
         navigator: options.navigator ?? {},
         doNotTrack: options.doNotTrack,
+        performance: { getEntriesByType: () => [{ type: 'navigate' }] },
+        history: { state: null, replaceState: (state, title, url) => { location.href = url; } },
+        setTimeout: () => 0, clearTimeout() {}, addEventListener() {},
         localStorage: {
             getItem(key) {
                 if (options.storageBlocked) throw new Error('Storage unavailable');
@@ -35,11 +43,15 @@ function page(options = {}) {
         }
     });
     context.window = context;
-    const run = () => (options.script ?? script).runInContext(context);
+    const run = () => {
+        watched = false; visit.runInContext(context);
+        watched = true; (options.script ?? script).runInContext(context);
+    };
+    if (options.before) options.before(context);
     run();
-    function click({ href, cta, download = false } = {}) {
+    function click({ href, cta, watch, download = false } = {}) {
         const element = href ? new URL(href, location) : {};
-        element.dataset = cta ? { cta } : {};
+        element.dataset = { ...(cta && { cta }), ...(watch && { watch }) };
         element.hasAttribute = attr => download && attr === 'download';
         element.textContent = 'Private link text';
         const target = {
@@ -97,15 +109,14 @@ test('a second script execution cannot duplicate configuration, scripts or deleg
     assert.equal(p.commands('event').length, 1);
 });
 
-test('Google and Vercel use the canonical path and only well-formed campaign values', () => {
+test('Google and Vercel get the canonical path and only known campaign words', () => {
     const p = page({
         path: '/contact/?name=Private&email=user%40example.org&product=rl-shotops&type=demo' +
-            '&utm_source=LinkedIn&utm_medium=social&utm_campaign=shot_ops-01&utm_content=user%40example.org' +
-            '&utm_term=' + 'x'.repeat(65) + '#private',
+            '&utm_source=LinkedIn&utm_medium=organic_social&utm_campaign=film_partnerships&utm_content=profile#private',
         canonical: origin + '/contact/?token=private#private',
         referrer: 'https://example.org/private/path?email=user%40example.org#private'
     });
-    const url = origin + '/contact/?utm_source=LinkedIn&utm_medium=social&utm_campaign=shot_ops-01';
+    const url = origin + '/contact/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=film_partnerships&utm_content=profile';
     assert.deepEqual(p.commands('config'), [['config', measurement, {
         page_location: url, page_referrer: 'https://example.org/',
         allow_google_signals: false, allow_ad_personalization_signals: false
@@ -115,6 +126,37 @@ test('Google and Vercel use the canonical path and only well-formed campaign val
     const internal = page({ referrer: origin + '/blog/?private=yes#details' });
     assert.equal(internal.commands('config')[0][2].page_referrer, origin + '/blog/');
     assert.equal(page().commands('config')[0][2].page_referrer, '');
+});
+
+test('a reference, phone number or name that looks like a campaign tag never reaches Google or Vercel', () => {
+    for (const [key, value] of [
+        ['utm_content', 'RL-1234567890ABCDEF'], ['utm_term', '15550000000'], ['utm_campaign', 'FP-1234567890ABCDEF'], ['utm_medium', '919447127173'],
+        ['utm_source', 'achu_vijayan'], ['utm_term', 'brand_films'], ['utm_campaign', '__proto__'], ['utm_campaign', 'constructor'], ['utm_content', 'user@example.org'],
+        ['utm_id', 'S-D03-02'], ['utm_age', '12'], ['utm_campaign', 'brand_films RL-1234567890ABCDEF'], ['source', 'RL-1234567890ABCDEF']
+    ]) {
+        // Alone, and beside a tag that is allowed through.
+        for (const [before, expected] of [['', ''], ['utm_medium=referral&', '?utm_medium=referral']]) {
+            const p = page({ path: '/contact/?' + before + key + '=' + encodeURIComponent(value) });
+            assert.equal(p.commands('config')[0][2].page_location, origin + '/contact/' + expected, key + '=' + value);
+            assert.equal(p.beforeSend()({ type: 'pageview', url: p.context.location.href }).url, origin + '/contact/' + expected);
+            p.click({ cta: 'home_contact' });
+            const reported = JSON.stringify([...p.commands('config'), ...p.commands('event')]);
+            assert.ok(!reported.includes(value), key + '=' + value);
+        }
+    }
+});
+
+test('every campaign link in use still reaches the reports whole', () => {
+    const documented = [...readFileSync(new URL('../SEO-OPERATIONS.md', import.meta.url), 'utf8').matchAll(/\?(utm_source=[^)\s]+)/g)].map(([, query]) => query);
+    assert.equal(documented.length, 3);
+    for (const query of [...documented, 'utm_source=portfolio&utm_medium=referral&utm_campaign=brand_films',
+        ...['linkedin&utm_medium=organic_social&utm_campaign=film_partnerships&utm_content=profile', 'linkedin&utm_medium=organic_social&utm_campaign=film_partnerships&utm_content=featured',
+            'instagram&utm_medium=organic_social&utm_campaign=film_partnerships&utm_content=bio'].map(rest => 'utm_source=' + rest)])
+        assert.equal(page({ path: '/contact/?' + query }).commands('config')[0][2].page_location, origin + '/contact/?' + query);
+});
+
+test('a page that only passes someone on is not counted', () => {
+    assertInactive({ path: '/', before: context => { context.passingOn = true; } });
 });
 
 test('delegated actions report intent without link text, phone numbers, email addresses or form values', () => {
@@ -151,6 +193,20 @@ test('opting out on an open page suppresses subsequent events from both provider
     p.context.rlTrack('support_ticket', { product: 'RL Guides' });
     assert.deepEqual(p.commands('event'), []);
     assert.equal(p.beforeSend()({ type: 'pageview', url: origin }), null);
+});
+
+test('Google’s own switch follows the choice as it stands, including one made in another tab', () => {
+    const p = page(), off = () => p.context['ga-disable-' + measurement];
+    assert.equal(off(), false);
+    p.storage.set('rl-visit-alerts-opt-out', '1'); // No event, no reload. The next read already says no.
+    assert.equal(off(), true);
+    p.storage.delete('rl-visit-alerts-opt-out');
+    assert.equal(off(), false);
+});
+
+test('without visit.js nothing is counted and no brief carries a source', () => {
+    const p = page({ before: context => { context.rlVisit = null; Object.defineProperty(context, 'rlVisit', { value: undefined, writable: false }); } });
+    assert.deepEqual([p.scripts, p.listeners, p.context.rlTrack, p.context.rlBriefAttribution], [[], [], undefined, undefined]);
 });
 
 test('Web Vitals callbacks share only rounded aggregates, never DOM attribution', async () => {
@@ -193,4 +249,60 @@ test('only short-lived known source tags and service categories can accompany a 
     data.set(key,JSON.stringify({source:'instagram',at:Date.now()}));
     assertInactive({path:'/contact/?type=vfx&counts=off', session});
     assert.equal(data.has(key),false);
+    // Long after the page loaded, the answer is worked out again.
+    let now = 1_800_000_000_000;
+    const slow = page({path:'/film-making/brief/?utm_source=google&service=editing', before: c => { c.Date = class extends Date { static now() { return now; } }; }});
+    assert.deepEqual(clone(slow.context.rlBriefAttribution('editing')), { source:'google', campaign:'editing' });
+    now += 1800000;
+    assert.deepEqual(clone(slow.context.rlBriefAttribution('editing')), { source:'unknown', campaign:'editing' });
+});
+
+test('the portfolio is a step in a visit and never replaces the channel that began it', () => {
+    const store = () => {
+        const data = new Map();
+        return { getItem: k => data.get(k) ?? null, setItem: (k,v) => data.set(k,v), removeItem: k => data.delete(k), data };
+    };
+    const from = 'https://www.achuvijayan.com/';
+    let session = store();
+    page({ path:'/', referrer:'https://www.google.com/search?q=private', session });
+    assert.equal(page({ path:'/film-making/', referrer:from, session }).context.rlBriefAttribution().source, 'google');
+    assert.equal(page({ path:'/film-making/brief/?utm_source=portfolio&source=achu-commercials', referrer:from, session })
+        .context.rlBriefAttribution('brand-films').source, 'google');
+    session = store();
+    assert.equal(page({ path:'/film-making/brief/?source=achu-portfolio', referrer:from, session }).context.rlBriefAttribution().source, 'portfolio');
+    // The portfolio passes on what it knows about how the visit began.
+    session = store();
+    const passed = page({ path:'/film-making/brief/?type=film&source=achu-commercials&utm_source=linkedin&utm_medium=referral&utm_campaign=brand_films', referrer:from, session });
+    assert.deepEqual(clone(passed.context.rlBriefAttribution('brand-films')), { source:'linkedin', campaign:'achu-commercials' });
+    // A later direct visit in the same tab starts again.
+    assert.equal(page({ path:'/', session }).context.rlBriefAttribution().source, 'unknown');
+    assert.equal(session.data.size, 0);
+});
+
+test('a brief records the service finally chosen, and only from a fixed list', () => {
+    const brief = page({ path:'/film-making/brief/?source=brand-films' }).context.rlBriefAttribution;
+    assert.equal(brief('finishing').campaign, 'finishing');
+    assert.equal(brief('film').campaign, 'film_making');
+    assert.equal(brief().campaign, 'brand_films');
+    for (const value of ['__proto__', 'Private text', {}, null]) assert.equal(brief(value).campaign, 'brand_films');
+});
+
+test('the partnership page keeps its channel without loading an analytics provider, and automation is never counted', () => {
+    const session = { getItem: () => JSON.stringify({ source:'google', at:Date.now() }), setItem() {}, removeItem() {} };
+    const partnership = page({ path:'/film-making/partnerships/', filmSite:'studio', referrer:origin + '/', session });
+    assert.equal(partnership.context.rlBriefAttribution().source, 'google');
+    assert.deepEqual(partnership.scripts, []);
+    assert.deepEqual(partnership.listeners, []);
+    assert.equal(partnership.context.rlTrack, undefined);
+    assertInactive({ navigator: { webdriver: true } });
+});
+
+test('a film played in place is a view, and WhatsApp is a contact, never an outbound click', () => {
+    const p = page();
+    p.click({ href:'https://www.youtube.com/watch?v=Ru5KXsxRIRk', watch:'Ru5KXsxRIRk' });
+    p.click({ href:'https://wa.me/919447127173?text=private' });
+    assert.deepEqual(p.commands('event'), [
+        ['event', 'film_watch', { send_to: measurement, video: 'Ru5KXsxRIRk' }],
+        ['event', 'contact_click', { send_to: measurement, contact_method: 'whatsapp' }]
+    ]);
 });

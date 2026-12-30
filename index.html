@@ -12,7 +12,7 @@
     
     <!-- SEO Meta Tags -->
     <meta name="description" content="Ad film production, feature editing, colour grading and VFX in Kerala, India. Explore Achu Vijayan’s work and RenderLogic’s software for filmmakers.">
-    <meta name="author" content="RenderLogic Media &amp; Technologies Private Limited">
+    <meta name="author" content="RenderLogic">
     <meta name="application-name" content="RenderLogic">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -48,7 +48,6 @@
           "@id": "https://www.renderlogic.in/#organization",
           "name": "RenderLogic",
           "alternateName": "RenderLogic Studio",
-          "legalName": "RenderLogic Media & Technologies Private Limited",
           "url": "https://www.renderlogic.in/",
           "logo": {
             "@type": "ImageObject",
@@ -77,14 +76,12 @@
               "telephone": "+919447127173",
               "email": "contact@renderlogic.in",
               "contactType": "film and media enquiries",
-              "areaServed": "IN",
               "availableLanguage": ["en", "ml"]
             },
             {
               "@type": "ContactPoint",
               "telephone": "+919072223369",
-              "contactType": "sales",
-              "areaServed": "IN"
+              "contactType": "sales"
             }
           ],
           "hasOfferCatalog": {
@@ -186,6 +183,7 @@
     <link rel="preload" href="/assets/fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="/watch.css">
     <noscript><style>
         .transport, .film-controls, .reel-browser, .cinema-menu { display: none; }
         .film-fan { pointer-events: none; }
@@ -193,69 +191,13 @@
         .cinema-header { flex-wrap: wrap; }
         #cinema-nav { position: static; display: flex; flex-wrap: wrap; padding: 0; gap: 16px; width: auto; background: transparent; border: 0; box-shadow: none; }
     </style></noscript>
+    <script defer src="/visit.js"></script>
+    <script defer src="/script.js"></script>
     <script defer src="/analytics.js"></script>
     <script defer src="/visit-alerts.js" data-report></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-
-    <!-- Resource navigation -->
-    <header class="header" id="main-header">
-        <div class="container nav-container">
-            <a href="/" class="logo" id="header-logo" aria-label="RenderLogic home" data-tab-target="tab-home">
-                <img src="assets/logo-day.png" alt="" width="256" height="256" class="logo-mark-img logo-mark-day" />
-                <img src="assets/logo-night.png" alt="" width="256" height="256" class="logo-mark-img logo-mark-night" />
-                <span class="logo-render">Render</span><span class="logo-logic">Logic</span>
-            </a>
-            
-            <!-- Mobile Menu Toggle -->
-            <button class="mobile-nav-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            
-            <nav class="nav" id="navigation-bar" aria-label="Primary navigation">
-                <a href="/" class="nav-link active" data-tab-target="tab-home">Home</a>
-                <a href="/film-making/" class="nav-link">Film Making</a>
-                <a href="/software-lab/" class="nav-link">Software Lab</a>
-                <a href="/about/" class="nav-link">Leadership &amp; Team</a>
-                
-                <!-- Resources Dropdown -->
-                <div class="nav-dropdown" id="resources-dropdown">
-                    <button type="button" class="nav-link" id="nav-resources-trigger" aria-haspopup="true" aria-expanded="false">Resources <span class="arrow-icon" aria-hidden="true">▼</span></button>
-                    <div class="dropdown-menu glass-card">
-                        <a href="#documentation" class="dropdown-item" data-tab-target="tab-documentation">
-                            <h5>Documentation</h5>
-                            <p>Quickstart setup, shortcuts, and dictionary.</p>
-                        </a>
-                        <a href="#support" class="dropdown-item" data-tab-target="tab-support">
-                            <h5>Help Center</h5>
-                            <p>Frequently asked questions and guides.</p>
-                        </a>
-                        <a href="/blog/" class="dropdown-item">
-                            <h5>Blog</h5>
-                            <p>Latest updates, tutorials, and features.</p>
-                        </a>
-                        <a href="#affiliate" class="dropdown-item" data-tab-target="tab-affiliate">
-                            <h5>Affiliate Program</h5>
-                            <p>Earn recurring partner commissions.</p>
-                        </a>
-                        <a href="#mediakit" class="dropdown-item" data-tab-target="tab-mediakit">
-                            <h5>Media Kit</h5>
-                            <p>Official logos and transparent assets.</p>
-                        </a>
-                    </div>
-                </div>
-                
-                <button class="theme-toggle" id="theme-toggle-btn" type="button" aria-label="Toggle dark mode" title="Toggle light / dark">
-                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-                </button>
-                <a href="/contact/?type=general" class="btn btn-nav">Get In Touch</a>
-            </nav>
-        </div>
-    </header>
 
     <main class="main-content-area" id="main-content">
 
@@ -271,8 +213,9 @@
                         <a href="/software-lab/">Software Lab</a>
                         <a href="/about/">Studio</a>
                         <a href="/blog/">Journal</a>
+                        <a href="/contact/" data-cta="home_contact">Contact</a>
                     </nav>
-                    <a class="cinema-contact" href="/contact/?type=general" data-cta="home_contact">Get in touch <span aria-hidden="true">↗</span></a>
+                    <a class="cinema-contact" href="/film-making/brief/" data-cta="home_brief">Send a brief <span aria-hidden="true">↗</span></a>
                 </header>
 
                 <div class="screen">
@@ -281,44 +224,45 @@
                         <h1 id="home-heading">We make films<br>and the tools<br><em>behind them.</em></h1>
                         <p class="studio-note"><a href="/film-making/ad-films/" data-cta="home_ad_films">Ad films</a>, feature editing, colour and VFX. Independent software built in the edit suite.</p>
                         <div class="cinema-actions">
-                            <a href="/film-making/" data-cta="home_films">Explore films <span aria-hidden="true">↗</span></a>
-                            <a href="/software-lab/" data-cta="home_lab">Software Lab <span aria-hidden="true">↗</span></a>
+                            <a href="https://www.youtube.com/watch?v=Ru5KXsxRIRk" data-watch="Ru5KXsxRIRk" data-title="Vichithram, official trailer" data-cta="home_watch_vichithram">Watch Vichithram <span aria-hidden="true">▷</span></a>
+                            <a href="/film-making/ad-films/" data-cta="home_commercials">Commercials <span aria-hidden="true">↗</span></a>
+                            <a class="quiet" href="/software-lab/" data-cta="home_lab">Software Lab <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
 
                     <section class="film-showcase" aria-label="Selected films" aria-roledescription="carousel">
                         <div class="film-fan">
-                            <button type="button" data-tone="#36594b" data-synopsis="Achu Vijayan directed and edited this Malayalam mystery. A family returns to an ancestral home, where a sound or a glance can change the meaning of an earlier scene." data-film="vichithram" data-year="2022" data-role="Direction &amp; editing">
+                            <button type="button" data-tone="#36594b" data-synopsis="Achu Vijayan directed and edited this Malayalam mystery. A family returns to an ancestral home, where a sound or a glance can change the meaning of an earlier scene." data-trailer="Ru5KXsxRIRk" data-view-name="Prime Video" data-view-url="https://www.primevideo.com/detail/0ILE4HVE72S6IE90SP7DZH8FNG" data-film="vichithram" data-year="2022" data-role="Direction &amp; editing">
                                 <img src="/assets/homepage/vichithram.webp" alt="Vichithram" width="576" height="1024" draggable="false" decoding="async" fetchpriority="high">
                             </button>
-                            <button type="button" data-tone="#704a31" data-synopsis="Editing and visual effects for a Malayalam comedy drama about a son, his mother and a stolen idol." data-film="charles-enterprises" data-year="2023" data-role="Editing &amp; VFX">
+                            <button type="button" data-tone="#704a31" data-synopsis="Editing and visual effects for a Malayalam comedy drama about a son, his mother and a stolen idol." data-trailer="jUuA3Ytn0LU" data-view-name="Prime Video" data-view-url="https://www.primevideo.com/detail/0HPZTWWJRF36ZL3XJQ9DW011IO" data-film="charles-enterprises" data-year="2023" data-role="Editing &amp; VFX">
                                 <img src="/assets/homepage/charles-enterprises.webp" alt="Charles Enterprises" width="768" height="1024" draggable="false" decoding="async">
                             </button>
-                            <button type="button" data-tone="#4d4544" data-synopsis="The team tracked 188 visual effects shots across seven reels, including screen replacements, cleanups and fire effects. Explore the production inside RL ShotOps." data-film="aaram" data-year="2026" data-role="Visual effects">
+                            <button type="button" data-tone="#4d4544" data-synopsis="The team tracked 188 visual effects shots across seven reels, including screen replacements, cleanups and fire effects. Explore the production inside RL ShotOps." data-trailer="tfdNl0kmywU" data-view-name="SonyLIV" data-view-url="https://www.sonyliv.com/movies/aaram-1090557920" data-film="aaram" data-year="2026" data-role="Visual effects">
                                 <img src="/assets/homepage/aaram.webp" alt="Aaram" width="458" height="669" draggable="false" decoding="async">
                             </button>
-                            <button type="button" data-tone="#415a6e" data-synopsis="Achu Vijayan edited Uday Ananthan’s Malayalam feature starring Mammootty and Huma Qureshi." data-film="white" data-year="2016" data-role="Editing">
+                            <button type="button" data-tone="#415a6e" data-synopsis="Achu Vijayan edited Uday Ananthan’s Malayalam feature starring Mammootty and Huma Qureshi." data-trailer="Xns7U46liLY" data-film="white" data-year="2016" data-role="Editing">
                                 <img data-src="/assets/homepage/white.webp" alt="White" width="768" height="1024" draggable="false" decoding="async">
                             </button>
                             <button type="button" data-tone="#583a33" data-synopsis="Editing and visual effects for a Telugu feature directed by HariPrasad, with cinematography by Arjun Balakrishnan." data-film="house-for-sale" data-year="2027" data-role="Editing &amp; VFX">
                                 <img data-src="/assets/homepage/house-for-sale.webp" alt="House For Sale" width="768" height="1024" draggable="false" decoding="async">
                             </button>
-                            <button type="button" data-tone="#6f3922" data-synopsis="Action enhancement and digital compositing for Junaid Muhammed’s Malayalam action film." data-film="boom-bang" data-year="2026" data-role="Visual effects">
+                            <button type="button" data-tone="#6f3922" data-synopsis="Action enhancement and digital compositing for Junaid Muhammed’s Malayalam action film." data-film="boom-bang" data-year="Upcoming · 2027" data-role="Visual effects">
                                 <img data-src="/assets/homepage/boom-bang.webp" alt="Boom Bang" width="768" height="1024" draggable="false" decoding="async">
                             </button>
-                            <button type="button" data-tone="#525438" data-synopsis="Editing and visual effects for Omar Lulu’s Malayalam romantic comedy set in a school." data-film="oru-adaar-love" data-year="2019" data-role="Editing &amp; VFX">
+                            <button type="button" data-tone="#525438" data-synopsis="Editing and visual effects for Omar Lulu’s Malayalam romantic comedy set in a school." data-trailer="pC2yUlN2kMU" data-trailer-label="Teaser" data-film="oru-adaar-love" data-year="2019" data-role="Editing &amp; VFX">
                                 <img data-src="/assets/homepage/oru-adaar-love.webp" alt="Oru Adaar Love" width="768" height="1024" draggable="false" decoding="async">
                             </button>
-                            <button type="button" data-tone="#68402c" data-synopsis="Editorial assembly and visual effects for Arvind Sridhar’s Tamil comedy starring Bharath and Premgi Amaren." data-film="simba" data-year="2019" data-role="Editing &amp; VFX">
+                            <button type="button" data-tone="#68402c" data-synopsis="Editorial assembly and visual effects for Arvind Sridhar’s Tamil comedy starring Bharath and Premgi Amaren." data-trailer="5MldVWYebik" data-film="simba" data-year="2019" data-role="Editing &amp; VFX">
                                 <img data-src="/assets/homepage/simba.webp" alt="Simba" width="750" height="1024" draggable="false" decoding="async">
                             </button>
-                            <button type="button" data-tone="#405260" data-synopsis="Achu Vijayan edited this Malayalam mystery directed by Arjun Prabhakaran and Gokul Ramakrishnan." data-film="32aam-adhyayam" data-year="2015" data-role="Editing">
+                            <button type="button" data-tone="#405260" data-synopsis="Achu Vijayan edited this Malayalam mystery directed by Arjun Prabhakaran and Gokul Ramakrishnan." data-trailer="1rjQZghCDyo" data-film="32aam-adhyayam" data-year="2015" data-role="Editing">
                                 <img data-src="/assets/homepage/32aam-adhyayam.webp" alt="32aam Adhyayam 23am Vaakyam" width="682" height="1024" draggable="false" decoding="async">
                             </button>
-                            <button type="button" data-tone="#53433b" data-synopsis="On-set spot editing for the Malayalam crime film that marked Dulquer Salmaan’s feature debut." data-film="second-show" data-year="2012" data-role="Spot editing">
+                            <button type="button" data-tone="#53433b" data-synopsis="On-set spot editing for the Malayalam crime film that marked Dulquer Salmaan’s feature debut." data-trailer="sa2FFbIdzhM" data-film="second-show" data-year="2012" data-role="Spot editing">
                                 <img data-src="/assets/homepage/second-show.webp" alt="Second Show" width="258" height="387" draggable="false" decoding="async">
                             </button>
-                            <button type="button" data-tone="#5c4533" data-synopsis="Achu Vijayan co-produced this Malayalam dark comedy starring Vineeth Sreenivasan." data-film="mukundan-unni" data-year="2022" data-role="Co-production">
+                            <button type="button" data-tone="#5c4533" data-synopsis="Achu Vijayan co-produced this Malayalam dark comedy starring Vineeth Sreenivasan." data-trailer="4tzzEsI_qUA" data-view-name="JioHotstar" data-view-url="https://www.hotstar.com/in/movies/mukundan-unni-associates/1260128229" data-film="mukundan-unni" data-year="2022" data-role="Co-production">
                                 <img src="/assets/homepage/mukundan-unni.webp" alt="Mukundan Unni Associates" width="261" height="382" draggable="false" decoding="async">
                             </button>
                             <button type="button" data-tone="#62482b" data-synopsis="Joy Movie Productions produced Aattam while Achu Vijayan was one of the company’s two designated partners." data-film="aattam" data-year="2024" data-role="Joy Movie Productions">
@@ -351,7 +295,8 @@
                         <span class="film-role"></span>
                         <h2 id="film-detail-title"></h2>
                         <p></p>
-                        <a href="/film-making/" data-cta="film_details">All film work ↗</a>
+                        <div class="film-watch"></div>
+                        <a class="film-story" href="/film-making/" data-cta="film_details">All film work ↗</a>
                     </div>
                 </div>
             </dialog>
@@ -394,134 +339,29 @@
                     <a href="/software-lab/rl-shotops/experience/">Follow a VFX breakdown</a>
                     <a href="/blog/davinci-resolve-safe-zones/">Frame vertical video in DaVinci Resolve</a>
                     <a href="/software-lab/">All software</a>
+                    <a href="/contact/?type=support#project" data-cta="home_support">Software support</a>
                 </div>
             </section>
             <div class="home-close">
                 <h2>Have a project in mind?</h2>
-                <a class="cinema-contact" href="/contact/?type=general" data-cta="home_project">Talk to the studio <span aria-hidden="true">↗</span></a>
+                <a class="cinema-contact" href="/film-making/brief/" data-cta="home_project">Send a brief <span aria-hidden="true">↗</span></a>
             </div>
         </section>
-
-        <section id="tab-documentation" class="tab-content">
-            <div class="container">
-                <div class="support-hero text-center">
-                    <span class="badge">Docs</span>
-                    <h2 class="section-title">Documentation & Developer Guide</h2>
-                    <p class="section-subtitle">Guides for configuring local speech recognition models, hotkeys, and custom templates.</p>
-                </div>
-                
-                <div class="faq-row-grid" style="display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 800px; margin: 0 auto;">
-                    <div class="faq-card glass-card">
-                        <h4>Local Application Quickstart</h4>
-                        <p>To run Lipi locally, clone the repository, run <code>npm install</code>, and start in development mode using <code>npm start</code>. Native bindings (like uiohook-napi and smart-whisper) compile automatically on systems with standard C++ build tools (Xcode CLI on macOS or Visual Studio Build Tools on Windows). Pre-built binaries are available at <a href="https://www.heylipi.com" target="_blank" rel="noopener">heylipi.com</a>.</p>
-                    </div>
-                    <div class="faq-card glass-card">
-                        <h4>Hotkeys & Shortcuts Configuration</h4>
-                        <p>The default dictation hotkey is mapped to <code>Ctrl + Space</code> (or double-press Fn on Apple Silicon). You can configure hotkeys in the app settings panel which stores the raw keycodes in your local <code>config.json</code> under the application data directory.</p>
-                    </div>
-                    <div class="faq-card glass-card">
-                        <h4>Local Custom Dictionary</h4>
-                        <p>Improve word recognition for regional slang and technical terms (e.g. video formats, camera models). Create a file named <code>custom-dictionary.json</code> inside the application folder and add key-value pairs representing custom pronunciations and transcript outputs.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ==========================================
-             TAB 6: HELP CENTER (Support Center)
-             ========================================== -->
-        <section id="tab-support" class="tab-content">
-            <div class="container">
-                <div class="support-hero text-center">
-                    <span class="badge">Help & FAQ</span>
-                    <h2 class="section-title">Support Center</h2>
-                    <p class="section-subtitle">Find resources, setup guides, and troubleshooting steps for RenderLogic software products.</p>
-                    <a class="btn btn-primary" href="/contact/?type=support">Open a support ticket</a>
-                </div>
-                
-                <div class="support-faq-wrapper">
-                    <div class="faq-card glass-card">
-                        <h4>How do I authorize accessibility permissions for Lipi on macOS?</h4>
-                        <p>Lipi uses local keyboard simulation to paste transcribed text directly into active windows. On macOS, this requires Accessibility permissions. Open <strong>System Settings → Privacy &amp; Security → Accessibility</strong>, add <strong>Lipi</strong>, and toggle the switch to enabled.</p>
-                    </div>
-                    <div class="faq-card glass-card">
-                        <h4>Is my voice data shared with any external servers?</h4>
-                        <p>Lipi is designed to process voice transcription on your local machine, with on-device speech recognition and text cleanup.</p>
-                    </div>
-                    <div class="faq-card glass-card">
-                        <h4>How do I configure the dictionary replacement values?</h4>
-                        <p>Open the app UI, navigate to the <strong>Dictionary</strong> tab, and enter the misheard term and the correct target word. The local database will immediately intercept subsequent matching dictations and replace them seamlessly.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <section id="tab-affiliate" class="tab-content">
-            <div class="container">
-                <div class="support-hero text-center">
-                    <span class="badge badge-accent">Partner Program</span>
-                    <h2 class="section-title">RenderLogic Affiliate</h2>
-                    <p class="section-subtitle">Partner with us and earn recurring commissions on software licenses and client referrals.</p>
-                </div>
-                
-                <div class="affiliate-details glass-card" style="max-width: 800px; margin: 0 auto; padding: 40px;">
-                    <h3>Earn 20% Recurring Commission</h3>
-                    <p class="section-desc" style="margin-top: 14px;">Recommend our local AI tools (like Lipi) or refer post-production clients to our Film Making studio. For every active subscription, license key purchase, or signed film/commercial editorial contract, you earn a 20% recurring monthly payout.</p>
-                    
-                    <div class="bullet-card" style="margin-top: 30px; border: 1px solid var(--border-color); border-radius: 8px; padding: 20px;">
-                        <h4>How it works:</h4>
-                        <p style="margin-top: 8px; color: var(--text-muted);">1. Sign up for a free affiliate partner link through our support dashboard.<br>2. Share your link with creators, editors, film producers, and directors.<br>3. Track your payouts, traffic analytics, and active contracts in real-time.<br>4. Receive monthly automatic payouts via Stripe or bank transfer.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ==========================================
-             TAB 9: MEDIA KIT
-             ========================================== -->
-        <section id="tab-mediakit" class="tab-content">
-            <div class="container">
-                <div class="support-hero text-center">
-                    <span class="badge">Brand Assets</span>
-                    <h2 class="section-title">Media Kit & Branding</h2>
-                    <p class="section-subtitle">RenderLogic logo and colour references for press use.</p>
-                </div>
-                
-                <div class="mediakit-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 800px; margin: 0 auto;">
-                    <div class="roadmap-card glass-card">
-                        <h4>Official Logos</h4>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">Download the RenderLogic logo as a transparent PNG.</p>
-                        <a href="/assets/logo.png" class="btn btn-secondary btn-sm" download="renderlogic-logo.png">Download primary logo</a>
-                    </div>
-                    <div class="roadmap-card glass-card">
-                        <h4>Brand Color Guide</h4>
-                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">Crimson (Brand): <code>#e01e41</code><br>Violet-Magenta: <code>#a02bb0</code><br>Signal Teal: <code>#0d9488</code><br>Off-White / Obsidian: <code>#fcfbfa</code> / <code>#0a0a0b</code></p>
-                        <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-brand-colors" data-copy-text="#e01e41, #a02bb0, #0d9488, #fcfbfa, #0a0a0b">Copy color specs</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
     </main>
 
     <!-- Footer -->
     <footer class="footer" role="contentinfo">
         <div class="container footer-container">
-            <p>&copy; 2026 RENDERLOGIC PRIVATE LIMITED. All rights reserved.</p>
+            <p>&copy; 2026 RenderLogic. All rights reserved.</p>
             <div class="footer-links">
-                <a href="/film-making/">Film Making</a>
+                <a href="/film-making/">Film work</a>
+                <a href="/film-making/ad-films/">Ad films</a>
+                <a href="/film-making/brief/">Send a brief</a>
+                <a href="/film-making/partnerships/">Film partnerships</a>
                 <a href="/software-lab/">Software Lab</a>
-                <a href="/about/">About</a>
-                <a href="/blog/">Blog</a>
-                <a href="#documentation" data-tab-target="tab-documentation">Documentation</a>
-                <a href="#support" data-tab-target="tab-support">Help Center</a>
-                <a href="#affiliate" data-tab-target="tab-affiliate">Affiliate Program</a>
-                <a href="#mediakit" data-tab-target="tab-mediakit">Media Kit</a>
-                <a href="/contact/?type=general">Contact</a>
+                <a href="/about/">Studio</a>
+                <a href="/blog/">Journal</a>
+                <a href="/contact/">Contact</a>
                 <a href="https://www.instagram.com/achuvijayan/" target="_blank" rel="me noopener">Instagram</a>
                 <a href="https://www.linkedin.com/in/achuvijayan/" target="_blank" rel="me noopener">LinkedIn</a>
             </div>
@@ -529,7 +369,7 @@
     </footer>
 
     <!-- Interactive Logic -->
-    <script src="/script.js" defer></script>
+    <script src="/watch.js" defer></script>
     <script src="/home.js" defer></script>
 </body>
 </html>

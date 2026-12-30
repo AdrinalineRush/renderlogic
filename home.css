@@ -6,7 +6,6 @@
 }
 
 body:has(#tab-home.active) { background: #0b0e0e; --text-muted: #adb6b1; }
-body:has(#tab-home.active) #main-header { display: none; }
 .main-content-area:has(#tab-home.active) { padding: 0; }
 #tab-home {
     --accent: #d5fe48;
@@ -41,6 +40,7 @@ body:has(#tab-home.active) #main-header { display: none; }
 .cinema {
     position: relative;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     min-height: min(100svh, 1140px);
     isolation: isolate;
@@ -148,6 +148,11 @@ body:has(#tab-home.active) #main-header { display: none; }
 .cinema-actions a { padding: 1.05em 1.45em; }
 .cinema-actions a:first-child, .home-close .cinema-contact { background: var(--accent); border-color: transparent; color: #121610; }
 .cinema-actions a:first-child:hover, .home-close .cinema-contact:hover { background: #e4ff8b; }
+/* Films and commercials lead. The software stays one step away. */
+.cinema-actions { flex-wrap: wrap; }
+.cinema-actions a { white-space: nowrap; }
+.cinema-actions a.quiet { padding-inline: .4em; border-color: transparent; font-weight: 500; }
+.cinema-actions a.quiet:hover { background: none; border-color: transparent; color: var(--accent); }
 .film-showcase { min-width: 0; position: relative; }
 .film-fan {
     position: relative;
@@ -258,6 +263,9 @@ body:has(#tab-home.active) #main-header { display: none; }
 .film-detail-body p { font-size: 17px; line-height: 1.6; color: #d1d7d8; margin-bottom: 24px; }
 .film-detail-body a { text-decoration: underline; text-underline-offset: .25em; }
 .film-detail-body a, .story .slate { color: var(--accent); }
+.film-detail-body .film-watch { margin-bottom: 6px; }
+.film-detail-body .film-watch a { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; color: #fff; }
+.film-detail-body .film-watch span { color: var(--accent); }
 .case-strip, .home-index {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -299,6 +307,10 @@ body:has(#tab-home.active) .footer a:hover { color: #d6fd40; }
 .footer-container { flex-direction: column; gap: 24px; text-align: center; }
 .footer-links { justify-content: center; flex-wrap: wrap; }
 
+@media (max-width: 1240px) {
+    .cinema-actions { gap: 10px; }
+    .cinema-actions a { gap: .8em; padding: 1em 1.15em; }
+}
 @media (max-width: 980px) {
     #tab-home { --gutter: 4vw; }
     #home-heading { font-size: 6.29vw; }
@@ -336,7 +348,7 @@ body:has(#tab-home.active) .footer a:hover { color: #d6fd40; }
     #home-heading { margin: .31em 0 .39em; font-size: min(11.95vw, 7.25svh,76px); line-height: 1.01; }
     .cinema-intro .studio-note { margin: auto; font-size: clamp(14px,3.75vw,17px); line-height: 1.45; }
     .cinema-actions { margin-top: 23px; font-size: clamp(13px,3.55vw,16px); }
-    .cinema-actions a { gap: .75em; padding-inline: 1.35em; }
+    .cinema-actions a { gap: .75em; padding-inline: 1.2em; }
     .film-fan { margin-block: 0 calc(var(--poster-height)*.20); }
     .film-controls { width: min(96%,380px); }
     .transport { min-height: 74px; gap: 12px; }
@@ -357,87 +369,4 @@ body:has(#tab-home.active) .footer a:hover { color: #d6fd40; }
 }
 @media (prefers-reduced-motion: reduce) {
     #tab-home *, .cinema::before { transition: none; }
-}
-/* Retain the existing resource content, using the cinema palette beyond the home screen. */
-body:has(:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit).active) {
-    --text-main: #f3f7f0;
-    --text-muted: #b1c0b8;
-    --border-color: #2b3b37;
-    --bg-card: #0e1b1a;
-    --bg-glass: #0e1b1a;
-    --bg-subtle: #071112;
-    --primary: #d6fd40;
-    background: #071112;
-    color: var(--text-main);
-}
-body:has(:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit).active) .bg-glow-container { display: none; }
-body:has(:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit).active) :is(.header,.footer) {
-    background: #071112;
-    border-color: var(--border-color);
-}
-:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit) .container {
-    max-width: 1150px;
-}
-:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit) .support-hero {
-    margin: 0 0 clamp(28px, 5vw, 65px);
-    text-align: left;
-    padding: clamp(24px, 6vw, 85px) 0 0;
-}
-:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit) .section-title {
-    font-family: 'Barlow Condensed', 'Outfit', sans-serif;
-    font-size: clamp(3rem, 7.5vw, 7.25rem);
-    font-weight: 600;
-    letter-spacing: -.025em;
-    line-height: .96;
-    color: var(--text-main);
-    -webkit-text-fill-color: currentColor;
-    background: none;
-    margin: .24em 0;
-}
-:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit) .section-subtitle {
-    margin: 0;
-    max-width: 66ch;
-    color: var(--text-muted);
-}
-:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit) .badge {
-    border: 0;
-    background: none;
-    color: var(--primary);
-    padding: 0;
-    font: 650 .76rem/1.4 ui-monospace, monospace;
-    text-transform: uppercase;
-    letter-spacing: .13em;
-}
-:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit) .glass-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    box-shadow: none;
-    border-radius: 12px;
-    transform: none;
-    min-width: 0;
-}
-#tab-mediakit .mediakit-grid, #tab-documentation .faq-row-grid, #tab-affiliate .affiliate-details {
-    margin-inline: 0 !important;
-}
-@media (max-width: 640px) {
-    #tab-mediakit .mediakit-grid { grid-template-columns: 1fr !important; }
-}
-
-body:has(:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit).active) #main-header .logo :is(.logo-render,.logo-logic) {
-    color: var(--text-main);
-    -webkit-text-fill-color: currentColor;
-    background: none;
-}
-body:has(:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit).active) #main-header .logo-mark-img {
-    content: url('/assets/logo-mark-white.png');
-    object-fit: contain;
-}
-body:has(:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit).active) #main-header .nav-link {
-    color: var(--text-muted);
-}
-body:has(:is(#tab-documentation,#tab-support,#tab-affiliate,#tab-mediakit).active) #main-header .btn-nav {
-    background: #d6fd40;
-    color: #10170b;
-    border: 1px solid #d6fd40;
-    box-shadow: none;
 }

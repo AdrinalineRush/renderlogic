@@ -81,7 +81,9 @@ test('provider test inbox receives only the fixed internal reference and private
   } });
   assert.equal(service.status, 201);
   assert.equal(inbox.length, 3);
-  assert.match(inbox[2].subject, /film services enquiry/);
+  assert.match(inbox[2].subject, /We received your brief/);
+  assert.equal(inbox[2].from.name, 'RenderLogic');
+  assert.doesNotMatch(inbox[2].subject + inbox[2].textbody, /ticket|support/i);
   assert.equal(inbox[2].to[0].email_address.address, body.contact);
   assert.equal((await db.query('partnerships')).length, 1);
   assert.equal((await db.query('tickets')).length, 1);

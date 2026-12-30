@@ -16,6 +16,54 @@
   },
   "redirects": [
     {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "query",
+          "key": "type",
+          "value": "film"
+        }
+      ],
+      "destination": "/film-making/brief/",
+      "permanent": false
+    },
+    {
+      "source": "/contact/",
+      "has": [
+        {
+          "type": "query",
+          "key": "type",
+          "value": "film"
+        }
+      ],
+      "destination": "/film-making/brief/",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "query",
+          "key": "type",
+          "value": "vfx"
+        }
+      ],
+      "destination": "/film-making/brief/",
+      "permanent": false
+    },
+    {
+      "source": "/contact/",
+      "has": [
+        {
+          "type": "query",
+          "key": "type",
+          "value": "vfx"
+        }
+      ],
+      "destination": "/film-making/brief/",
+      "permanent": false
+    },
+    {
       "source": "/boom",
       "destination": "/boom/",
       "permanent": false

@@ -5,7 +5,10 @@ const origins = new Map([
   ['https://www.achuvijayan.com', 'portfolio'],
   ['https://www.renderlogic.in', 'studio'],
 ]);
+// The first four describe the partnership page on each site. The rest belong to the portfolio
+// alone and stay separate, so opening a guide never looks like a partnership page view.
 const events = ['views', 'whatsapp', 'calls', 'starts'];
+const portfolioEvents = ['guideViews', 'guideCalls', 'homeWhatsapp', 'homeEmails'];
 const day = 86400000;
 const offset = 330 * 60000;
 const dateIST = (now) => new Date(now + offset).toISOString().slice(0, 10);
@@ -58,7 +61,8 @@ function filmEvents(db) {
       return finish(400);
     }
     if (
-      !data || data.site !== site || !events.includes(data.event) ||
+      !data || data.site !== site ||
+      !(events.includes(data.event) || (site === 'portfolio' && portfolioEvents.includes(data.event))) ||
       !filmSources.includes(data.source) || Object.keys(data).length !== 3
     )
       return finish(400);
@@ -73,7 +77,7 @@ function filmEvents(db) {
       await retry(async () => {
         const row = await db.read(path);
         row.data ??= { date, site, source, views: 0, whatsapp: 0, calls: 0, starts: 0, expires };
-        row.data[event]++;
+        row.data[event] = (row.data[event] || 0) + 1;
         await db.commit([row]);
       });
       return finish(204);
@@ -93,8 +97,12 @@ async function filmReport(db) {
   });
   const days = rows
     .filter(({ data }) => data.date >= first && data.date <= last && data.expires > now)
-    .map(({ data: { date, site, source, views, whatsapp, calls, starts } }) =>
-      ({ date, site, source, views, whatsapp, calls, starts }));
+    .map(({ data }) => {
+      const { date, site, source, views, whatsapp, calls, starts } = data;
+      const day = { date, site, source, views, whatsapp, calls, starts };
+      for (const key of portfolioEvents) if (data[key]) day[key] = data[key];
+      return day;
+    });
   return { days };
 }
 module.exports = { filmEvents, filmReport };

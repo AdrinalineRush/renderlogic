@@ -176,7 +176,7 @@
     function showFilm() {
         const current = posters[wrap(selected)];
         playback(false);
-        const link = dialog.querySelector('a');
+        const link = dialog.querySelector('.film-story');
         const id = current.dataset.film;
         const routes = {
             vichithram: ['/film-making/vichithram/', 'Inside Vichithram'],
@@ -190,13 +190,14 @@
         dialog.querySelector('h2').textContent = title.textContent;
         dialog.querySelector('.film-role').textContent = role.textContent;
         dialog.querySelector('p').textContent = current.dataset.synopsis;
+        dialog.querySelector('.film-watch').replaceChildren(...(window.rlWatchLinks?.(current.dataset, title.textContent) || []));
         window.rlTrack?.('film_view', { film: id });
         dialog.showModal();
         dialog.scrollTop = 0;
     }
 
     title.addEventListener('click', showFilm);
-    dialog.querySelector('a').addEventListener('click', () => dialog.close());
+    dialog.querySelector('.film-story').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
         if (event.target === dialog) dialog.close();
     });

@@ -1,6 +1,7 @@
 'use strict';
 
 const sender = { name: 'RenderLogic Support', address: 'contact@renderlogic.in' };
+const studio = { ...sender, name: 'RenderLogic' };
 const tokenPrefix = 'Zoho-enczapikey';
 
 function mailError(message, retryable = false, uncertain = false) {
@@ -29,7 +30,8 @@ function normalizeConfig(config) {
 }
 
 function buildMessage(message) {
-  const { kind, to, id, body } = message || {};
+  const { kind, to, id, body, category } = message || {};
+  const brief = ['film', 'vfx'].includes(category) && ['confirmation', 'reply'].includes(kind);
   let subject, textbody;
   if (kind === 'test') {
     subject = 'RenderLogic Support email test';
@@ -57,25 +59,25 @@ function buildMessage(message) {
       throw mailError('Invalid support email details.');
     }
     if (kind === 'confirmation') {
-      subject = '[' + id + (message.category === 'film'
-        ? '] We received your film services enquiry'
-        : '] We received your support request');
-      textbody =
-        'Thanks for contacting RenderLogic. Your ticket ID is ' +
-        id +
-        '.\n\nOur team will review your request and reply by email. Please keep the ticket ID in the subject if you follow up.\n\nRenderLogic Support';
+      subject = '[' + id + (brief ? '] We received your brief' : '] We received your support request');
+      textbody = brief
+        ? 'Thank you for sending your brief to RenderLogic. Your reference is ' + id +
+          ".\n\nWe'll review it and reply by email. If your shoot or delivery date is close, call +91 94471 27173 and quote this reference." +
+          '\n\nPlease keep the reference in the subject if you write again.\n\nRenderLogic'
+        : 'Thanks for contacting RenderLogic. Your ticket ID is ' + id +
+          '.\n\nOur team will review your request and reply by email. Please keep the ticket ID in the subject if you follow up.\n\nRenderLogic Support';
     } else {
       if (typeof body !== 'string' || !body.trim() || body.length > 4000) {
         throw mailError('Invalid support reply.');
       }
-      subject = '[' + id + '] A reply from RenderLogic Support';
+      subject = '[' + id + (brief ? '] RenderLogic: about your brief' : '] A reply from RenderLogic Support');
       textbody = body;
     }
   }
 
   return {
-    from: sender,
-    reply_to: [sender],
+    from: brief ? studio : sender,
+    reply_to: [brief ? studio : sender],
     to: [{ email_address: { address: ['test', 'partnership'].includes(kind) ? sender.address : to } }],
     subject,
     textbody,

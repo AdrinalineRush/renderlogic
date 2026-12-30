@@ -1,0 +1,26 @@
+/* The film player. Footage keeps cinema contrast in both themes. */
+dialog.watch {
+    width: min(96vw, calc((100svh - 130px) * 16 / 9));
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #f4f6f2;
+}
+dialog.watch::backdrop { background: #050706f0; backdrop-filter: blur(8px); }
+.watch-bar { display: flex; align-items: center; gap: 22px; min-height: 56px; font: 500 15px/1.35 Inter, system-ui, sans-serif; letter-spacing: -.01em; }
+.watch-bar p { margin: 0; flex: 1; min-width: 0; color: #f4f6f2; font-size: inherit; }
+.watch-bar a { display: inline-flex; align-items: center; min-height: 44px; color: #cdd4d0; text-decoration: underline; text-underline-offset: .25em; white-space: nowrap; }
+.watch-bar a:hover { color: #d5fe48; }
+.watch-bar button { flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid #ffffff54; border-radius: 50%; background: #101514; color: #f4f6f2; font: 400 24px/1 Inter, sans-serif; cursor: pointer; }
+.watch-bar button:hover { background: #d5fe48; color: #101514; }
+.watch-bar :focus-visible { outline: 2px solid #d5fe48; outline-offset: 3px; }
+.watch-stage { aspect-ratio: 16 / 9; background: #000; }
+.watch-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+.film-watch { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.film-watch:empty { display: none; }
+@media (max-width: 480px) { .watch-bar { gap: 14px; font-size: 14px; } }

@@ -53,7 +53,8 @@
         const payload = JSON.stringify(data);
         if (pending?.payload !== payload) pending = { payload, id:crypto.randomUUID() };
         data.requestId = pending.id;
-        data.source = document.body.dataset.source || 'unknown';
+        // Asked at the moment of sending, so a change of mind or an old visit never travels with it.
+        data.source = window.rlVisit?.current() || 'unknown';
         group.disabled = send.disabled = true;
         receipt.textContent = 'Sending your enquiry…';
         const controller = new AbortController();
@@ -71,10 +72,12 @@
             const result = await response.json();
             if (!/^FP-[A-F0-9]{16}$/.test(result?.id)) throw Error();
             pending = null;
+            const reply = { call:'by phone', whatsapp:'on WhatsApp', email:'by email' }[data.method];
             form.reset();
             form.hidden = true;
             document.querySelector('#guidance').hidden = true;
-            receipt.textContent = 'Thank you. Your enquiry was received. Reference ' + result.id + '.';
+            receipt.textContent = 'Thank you. Your enquiry was received. Reference ' + result.id +
+                '. We’ll reply ' + reply + ', the way you chose. No automatic email is sent, so please keep this reference. If it’s urgent, call Achu on +91 94471 27173.';
             receipt.focus();
         } catch {
             receipt.textContent = '';

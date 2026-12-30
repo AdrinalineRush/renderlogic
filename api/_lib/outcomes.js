@@ -9,7 +9,8 @@ const channels = [...filmSources, ...routes];
 const campaigns = [...routes, 'brand_films', 'film_making', 'post_production', 'film_partnerships'];
 const service = item => ['film', 'vfx'].includes(item.category);
 const synthetic = item => item.contact?.toLowerCase() === 'partnership-check@renderlogic.invalid';
-const partnerStages = ['new', 'qualified', 'scheduled', 'held', 'reviewed', 'proposal', 'agreed', 'signed', 'funded', 'closed'];
+const partnerStages = ['new', 'qualified', 'scheduled', 'held', 'reviewed', 'proposal', 'diligence', 'agreed', 'signed', 'funded', 'closed'];
+const expiryNotice = 14 * day;
 const serviceStages = ['new', 'qualified', 'scheduled', 'held', 'brief', 'proposal', 'signed', 'paid', 'closed'];
 const stageList = item => service(item) ? serviceStages : partnerStages;
 
@@ -70,7 +71,7 @@ function setOutcome(item, values, at) {
 // financial amounts, database versions, consent details, message history or hashes here.
 function project(item, now) {
   const { id, createdAt, updatedAt, source = 'unknown', campaign = 'unknown', stage = 'new',
-    category = 'partnership', followUp = {}, emailStatus, websiteSource } = item;
+    category = 'partnership', followUp = {}, emailStatus, replyIssueAt, websiteSource } = item;
   const { alias = '', owner = '', action = '', due = '' } = followUp;
   const milestones = { new: createdAt };
   for (const key of stageList(item)) {
@@ -83,9 +84,14 @@ function project(item, now) {
   if (active && !due) flags.push('unplanned');
   if (active && stage === 'new' && (!item.status || item.status === 'open') &&
       !item.lastReplyAt && !action && now - Date.parse(createdAt) > day) flags.push('unreviewed');
-  if (['uncertain', 'failed'].includes(emailStatus)) flags.push('delivery');
+  // The first confirmation, or any later reply that hasn't been followed by one that went through.
+  if (['uncertain', 'failed'].includes(emailStatus) || replyIssueAt) flags.push('delivery');
+  // Retention is unchanged. This only warns the owner to note a contact-free outcome first,
+  // and it is not one of the causes that dailyReview counts.
+  if (item.expires && stage !== 'closed' && item.expires - now < expiryNotice) flags.push('expiring');
   return { id, category, source, websiteSource, campaign, stage, updatedAt, alias, owner, action,
-    due, milestones, flags, evidence: item.evidence, assessedAt: item.assessedAt };
+    due, milestones, flags, evidence: item.evidence, assessedAt: item.assessedAt,
+    ...(item.expires ? { expiresOn: dateIST(item.expires) } : {}) };
 }
 
 async function outcomes(db, limit = 1000) {

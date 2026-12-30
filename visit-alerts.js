@@ -1,15 +1,11 @@
+// The privacy box on every page, and a private visit alert on the pages that ask for one with data-report.
+// visit.js decides whether a visit may be counted. Without it, nothing here reports anything.
 (() => {
   const report = document.currentScript.hasAttribute('data-report');
+  const visit = window.rlVisit;
+  if (!visit) return;
   const endpoint='https://rl-visit-alerts.achuvijayan.workers.dev/visit';
-  const opt='rl-visit-alerts-opt-out';
   const tab='rl-visit-alerts-tab-v1';
-  let firstInTab=false;
-  const privateVisit=new URLSearchParams(location.search).getAll('counts').includes('off');
-  function disabled() {
-    if(privateVisit) return true;
-    if(navigator.globalPrivacyControl===true || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) return true;
-    try{return localStorage.getItem(opt)==='1';}catch{return true;}
-  }
   function setup() {
     const el=document.createElement('details');
     el.style.cssText='color:var(--text-muted,#adb6b1);font:12px/1.5 system-ui,sans-serif;padding:12px 20px;max-width:60em;margin:auto;';
@@ -19,20 +15,22 @@
     summary.textContent='Traffic privacy';
     el.append(summary);
     const para=document.createElement('p');
-    para.textContent='We use Google Analytics and Vercel to measure page views, site speed and interactions such as demo requests. Traffic reports exclude ticket text, names and email addresses. For film and finishing briefs we may keep a referral category in this tab for up to 30 minutes and save it with the brief alongside its campaign category.' +
+    para.textContent='We use Google Analytics and Vercel to measure page views, site speed and interactions such as demo requests. Traffic reports exclude ticket text, names and email addresses. This tab may remember how you arrived, such as Google or LinkedIn, for up to 30 minutes. We save that word with a film brief or partnership enquiry, and a brief also keeps a campaign category. A link to Achu’s portfolio passes the word on, with how many minutes ago you arrived.' +
+      (document.querySelector('img[src*="i.ytimg.com"]') ? ' The film pictures on this page load from YouTube’s image server. YouTube’s player loads only when you press play. The box below does not change that.' :
+        document.querySelector('[data-watch],[data-trailer]') ? ' Films on this page play from YouTube. Nothing loads from YouTube until you press play.' : '') +
       (report ? ' For this page, a private Telegram alert may include the time, page, approximate location and device type estimated by Cloudflare.' : '') +
-      ' We respect Do Not Track and Global Privacy Control. This setting takes effect on reload.';
+      ' We respect Do Not Track and Global Privacy Control. Turning reporting off works straight away, in every tab you have open here. Turning it back on starts with the next page.';
     el.append(para);
     const label=document.createElement('label'), checkbox=document.createElement('input');
-    checkbox.type='checkbox';checkbox.checked=disabled();
-    if(privateVisit || navigator.globalPrivacyControl===true || ['1','yes'].includes(String(navigator.doNotTrack || window.doNotTrack).toLowerCase())) checkbox.disabled=true;
+    checkbox.type='checkbox';checkbox.dataset.privacy='';
     label.append(checkbox,' Disable traffic reporting on this browser');
     el.append(label);
-    checkbox.addEventListener('change',()=>{try{if(checkbox.checked){localStorage.setItem(opt,'1');sessionStorage.removeItem('rl-entry-v1');}else localStorage.removeItem(opt);window['ga-disable-G-XNH281S53R']=checkbox.checked;}catch{}});
     document.body.append(el);
+    visit.current(); // Shows the present choice in the box.
   }
   function record() {
-    if (!report || location.hostname !== 'www.renderlogic.in' || disabled() || document.visibilityState!=='visible') return;
+    if (!report || !visit.counts() || document.visibilityState!=='visible') return;
+    let firstInTab;
     try{
       firstInTab=sessionStorage.getItem(tab)!=='1';
       sessionStorage.setItem(tab,'1');

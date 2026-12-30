@@ -1,0 +1,61 @@
+/* The film desk. It shares the form engine with software support but none of its wording or routes. */
+:root {
+    --font-heading: Inter, system-ui, sans-serif;
+    --font-body: Inter, system-ui, sans-serif;
+    --font-mono: var(--mono);
+}
+.trail { padding-top: 24px; }
+.trail a:hover { color: var(--accent); }
+.desk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    gap: clamp(28px, 3vw, 56px) clamp(32px, 6vw, 108px);
+    align-items: start;
+    padding-block: clamp(28px, 3vw, 58px) var(--section);
+}
+h1 { margin: 0 0 .28em -.04em; font-size: clamp(52px, 6.2vw, 112px); line-height: .98; }
+.desk-intro .copy { max-width: 38ch; }
+.desk .ticket-panel {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    --paper: #fff;
+    --field: #fbfcf7;
+    --ink: #111714;
+    --muted: #525d56;
+    --edge: #7e887f;
+    --rule: #11171429;
+    --signal: #456300;
+    border-radius: 12px;
+    scroll-margin-top: 20px;
+}
+.dark .desk .ticket-panel {
+    --paper: #101514;
+    --field: #0b0e0e;
+    --ink: #f4f6f2;
+    --muted: #b2b9b6;
+    --edge: #6d7672;
+    --rule: #ffffff26;
+    --signal: #d5fe48;
+}
+.desk .ticket-panel label { font-size: 15px; font-weight: 500; }
+.desk .ticket-panel p { font-size: 15px; }
+.brief-extra { margin-top: 1.5rem; padding-top: 1.35rem; border-top: 1px solid var(--rule); }
+.ticket-panel .brief-extra-title { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 1rem; color: var(--ink); font-weight: 550; }
+.brief-extra-title span { color: var(--muted); font-weight: 440; }
+.desk-next h2 { font-size: clamp(30px, 2.6vw, 48px); }
+.desk-next ol { margin: 22px 0 0; padding: 0; list-style: none; counter-reset: step; max-width: 46ch; }
+.desk-next li { display: grid; grid-template-columns: 2.4em 1fr; padding-block: 15px; border-top: 1px solid var(--line); color: var(--mute); line-height: 1.5; counter-increment: step; }
+.desk-next li::before { content: counter(step); color: var(--accent); font: 500 14px/1.7 var(--mono); }
+.desk-direct { display: flex; flex-wrap: wrap; gap: 0 28px; padding-top: 14px; border-top: 1px solid var(--line); max-width: 46ch; }
+.desk-other { margin-top: 12px; color: var(--mute); font-size: 15px; line-height: 1.6; max-width: 46ch; }
+.desk-other a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.desk-other a:hover { color: var(--accent); }
+@media (max-width: 940px) {
+    .desk-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+    .desk .ticket-panel { grid-area: auto; }
+    .desk-intro .copy, .desk-next ol, .desk-direct, .desk-other { max-width: 60ch; }
+}
+@media (max-width: 480px) {
+    .desk .ticket-panel { padding: 20px 16px; }
+}

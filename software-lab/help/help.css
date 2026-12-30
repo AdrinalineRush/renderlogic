@@ -1,0 +1,9 @@
+/* Software documentation, support answers, affiliate terms and brand files. */
+.rl-help section { scroll-margin-top: 95px; }
+.rl-help .seo-hero h1 { font-size: clamp(3rem, 6.4vw, 6.4rem); letter-spacing: -.07em; line-height: .95; }
+.rl-help .seo-section > h3 { margin-top: 1.6rem; }
+.rl-help ol { max-width: 68ch; margin: .8rem 0 0; padding-left: 1.4rem; }
+.rl-help ol li + li { margin-top: .6rem; }
+.rl-help code { overflow-wrap: anywhere; }
+.rl-help .seo-card p + p { margin-top: 1rem; }
+.rl-help .seo-card a:not(.btn), .rl-help .seo-section > p a { text-decoration: underline; text-underline-offset: .23em; }

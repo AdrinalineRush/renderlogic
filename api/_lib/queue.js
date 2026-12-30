@@ -57,7 +57,8 @@ function queue(db, send) {
         } else {
           mail = { to: ticket.data.email, id, kind: confirmation ? 'confirmation' : 'reply' };
           if (!confirmation) mail.body = entry.data.body;
-          else if (ticket.data.category === 'film') mail.category = 'film';
+          // Wording only. A film or finishing brief is never described as a support ticket.
+          if (['film', 'vfx'].includes(ticket.data.category)) mail.category = ticket.data.category;
         }
         try {
           if (await send(config, mail)) status = 'sent';
@@ -83,6 +84,17 @@ function queue(db, send) {
           if (u.data?.emailStatus !== 'queued') continue;
           u.data.emailStatus = result;
           changes.push(u);
+        }
+        // The ticket's own status only describes the first confirmation. Mark a reply that may not have
+        // arrived, until a later reply is accepted. The mark is that reply's time and nothing else.
+        const [entry, ticket] = refs;
+        if (!partnership && !confirmation && entry?.data && ticket?.data?.id === id) {
+          const at = entry.data.createdAt || new Date().toISOString();
+          const { replyIssueAt: marked = '', ...rest } = ticket.data;
+          if (['failed', 'uncertain'].includes(entry.data.emailStatus) && at > marked)
+            changes.push({ ...ticket, data: { ...rest, replyIssueAt: at } });
+          else if (entry.data.emailStatus === 'sent' && marked && at > marked)
+            changes.push({ ...ticket, data: rest });
         }
         if (result === 'uncertain' || result === 'failed') {
           // A private, payload-free marker survives removal of the delivery job.

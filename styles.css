@@ -103,7 +103,6 @@ html.dark {
 }
 
 html {
-    scroll-behavior: smooth;
     background-color: var(--bg-dark);
     color: var(--text-main);
     font-family: var(--font-body);
@@ -1867,7 +1866,9 @@ html.dark .lipi-window-showcase {
         gap: 30px;
         padding: 40px;
         z-index: 105;
-        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        /* Closed means closed for the keyboard and screen readers too. */
+        visibility: hidden;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.4s;
     }
     
     .nav-dropdown {
@@ -1911,6 +1912,8 @@ html.dark .lipi-window-showcase {
     
     .nav.active {
         right: 0;
+        visibility: visible;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
     }
     
     .mobile-nav-active .mobile-nav-toggle span:nth-child(1) {
@@ -2253,3 +2256,5 @@ html.dark .role-badge.spoteditor {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

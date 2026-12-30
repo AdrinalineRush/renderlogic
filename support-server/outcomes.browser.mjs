@@ -3,13 +3,13 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-const pw = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+import { launch } from './browser-harness.mjs';
 const { createService, adminKey } = createRequire(import.meta.url)('./fixture.cjs');
 const site = 'https://www.renderlogic.in';
 const root = path.resolve(import.meta.dirname, '..');
 
 async function verify(engine, width) {
-  const browser = await pw[engine].launch();
+  const { browser, close } = await launch(engine);
   const { request, mail } = createService({ configured: true });
   const failures = [];
   try {
@@ -91,10 +91,18 @@ async function verify(engine, width) {
     await loc('#close-outcomes').click();
     await loc('#open-partnerships').click();
     await loc('#lead-list button').waitFor();
+    // Guide and homepage contacts have their own line, apart from the partnership pages.
+    await loc('#film-metrics-portfolio').filter({ hasText: 'Producer guides · 0 views' }).waitFor();
+    assert.match(await loc('#film-metrics-portfolio').textContent(), /Portfolio homepage · 0 WhatsApp clicks · 0 email clicks/);
+    assert.doesNotMatch(await loc('#film-metrics').textContent(), /guide|homepage/i);
     await loc('#open-outcomes').click();
     await loc('#outcome-rows button').waitFor();
     assert.match(await loc('#outcome-rows').textContent(), new RegExp(fp.body.id));
     await loc('#outcome-rows button').click();
+    assert.match(await loc('#outcome-history').textContent(), /Deleted automatically · 20\d\d-\d\d-\d\d unless the stage or source changes/);
+    assert.equal(await outcome('stage').locator('option[value=diligence]').textContent(), 'In due diligence');
+    assert.equal(await outcome('owner').locator('option[value=dots]').textContent(), 'Machan (Dots)');
+    assert.equal(await loc('#outcome-filter option[value=expiring]').count(), 1);
     await outcome('stage').selectOption('signed');
     await outcome('confirmed').waitFor();
     await loc('#save-outcome').click();
@@ -129,7 +137,7 @@ async function verify(engine, width) {
   } catch (error) {
     console.error(engine, width, failures);
     throw error;
-  } finally { await browser.close(); }
+  } finally { await close(); }
 }
 for (const [engine, width] of [['chromium', 320], ['firefox', 1440], ['webkit', 390]]) {
   if (!process.env.TEST_ENGINES || process.env.TEST_ENGINES.split(',').includes(engine)) await verify(engine, width);

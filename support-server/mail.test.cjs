@@ -78,6 +78,31 @@ test('confirmation includes only the ticket ID in fixed copy and uses an allowli
   assert.equal(requests.length, 3);
 });
 
+test('film and finishing briefs use brief wording while software support keeps its ticket wording', async t => {
+  const requests = mockProvider(t);
+  for (const category of ['film', 'vfx']) {
+    await sendMail(config, { ...ticket, category, body: 'private detail' });
+    const { payload } = requests.at(-1);
+    assert.equal(payload.subject, '[' + ticket.id + '] We received your brief');
+    assert.deepEqual(payload.from, { ...sender, name: 'RenderLogic' });
+    assert.deepEqual(payload.reply_to, [payload.from]);
+    assert.ok(payload.textbody.includes('reference is ' + ticket.id));
+    assert.doesNotMatch(payload.textbody, /ticket|support|private detail|within \d|hours|working day/i);
+    await sendMail(config, { ...ticket, category, kind: 'reply', body: 'A personal reply.' });
+    assert.equal(requests.at(-1).payload.subject, '[' + ticket.id + '] RenderLogic: about your brief');
+    assert.equal(requests.at(-1).payload.textbody, 'A personal reply.');
+  }
+  for (const category of [undefined, 'support', 'demo', 'film\r\nBcc: x', ['film']]) {
+    await sendMail(config, { ...ticket, category });
+    assert.match(requests.at(-1).payload.subject, /support request/);
+    assert.deepEqual(requests.at(-1).payload.from, sender);
+  }
+  // A category can never change what an internal message says or who receives it.
+  await sendMail(config, { kind: 'test', category: 'film' });
+  assert.deepEqual(requests.at(-1).payload.from, sender);
+  assert.deepEqual(requests.at(-1).payload.to, [{ email_address: { address: sender.address } }]);
+});
+
 test('test mode can only send fixed copy to the RenderLogic mailbox', async t => {
   const requests = mockProvider(t);
   await sendMail(config, { ...ticket, kind: 'test', body: 'private detail' });
