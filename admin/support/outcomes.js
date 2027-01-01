@@ -104,7 +104,7 @@ function createOutcomeReport({ byId, el, request, notice, canOpen, showPartners,
       const time = stamp => new Date(stamp).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
       selector('health').textContent = [
         'Last queue check · ' + (health.lastRun ? time(health.lastRun) + ' IST' : 'unknown') +
-          ({ github: ' · GitHub', standby: ' · Vercel standby', manual: ' · Manual' }[health.lastSource] || ''),
+          ({ vercel: ' · Vercel primary', github: ' · GitHub backup', standby: ' · Vercel (legacy)', manual: ' · Manual' }[health.lastSource] || ''),
         'Pending · ' + health.queued + (health.partial ? '+' : ''),
         health.lastIssue && 'Last delivery issue · ' + time(health.lastIssue) + ' IST',
         audit && 'Daily snapshot · ' + audit.date + ' · ' + audit.result,

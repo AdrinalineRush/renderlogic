@@ -10,7 +10,12 @@ const root = path.resolve(import.meta.dirname, '..');
 
 async function verify(engine, width) {
   const { browser, close } = await launch(engine);
-  const { request, mail } = createService({ configured: true });
+  const { request, mail, db } = createService({ configured: true });
+  const gate = 'stats/queueGate';
+  await db.commit([
+    { path: gate, version: null, data: { source: 'vercel' } },
+    { path: 'stats/queue', version: null, data: { at: Date.now() } },
+  ]);
   const failures = [];
   try {
     const context = await browser.newContext({ viewport: { width, height: 820 }, serviceWorkers: 'block' });
@@ -58,6 +63,7 @@ async function verify(engine, width) {
     await loc('#rows button').first().waitFor();
     await loc('#open-outcomes').click();
     await loc('#outcome-rows button').waitFor();
+    await loc('#outcome-health').filter({ hasText: 'Vercel primary' }).waitFor();
     await fit();
     assert.match(await loc('#outcome-rows').textContent(), new RegExp(fixture.body.id));
     assert.doesNotMatch(await loc('#outcome-rows').textContent(), /Fake Partner|example.test/);
@@ -89,6 +95,7 @@ async function verify(engine, width) {
     await loc('#outcome-period').selectOption('fixed');
     assert.match(await loc('#outcome-totals').textContent(), /Usable brief received00/);
     await loc('#close-outcomes').click();
+    await db.commit([{ ...(await db.read(gate)), data: { source: 'github' } }]);
     await loc('#open-partnerships').click();
     await loc('#lead-list button').waitFor();
     // Guide and homepage contacts have their own line, apart from the partnership pages.
@@ -97,6 +104,7 @@ async function verify(engine, width) {
     assert.doesNotMatch(await loc('#film-metrics').textContent(), /guide|homepage/i);
     await loc('#open-outcomes').click();
     await loc('#outcome-rows button').waitFor();
+    await loc('#outcome-health').filter({ hasText: 'GitHub backup' }).waitFor();
     assert.match(await loc('#outcome-rows').textContent(), new RegExp(fp.body.id));
     await loc('#outcome-rows button').click();
     assert.match(await loc('#outcome-history').textContent(), /Deleted automatically · 20\d\d-\d\d-\d\d unless the stage or source changes/);
@@ -139,6 +147,6 @@ async function verify(engine, width) {
     throw error;
   } finally { await close(); }
 }
-for (const [engine, width] of [['chromium', 320], ['firefox', 1440], ['webkit', 390]]) {
+for (const [engine, width] of [['chromium', 320], ['chromium', 1440], ['firefox', 1440], ['webkit', 390]]) {
   if (!process.env.TEST_ENGINES || process.env.TEST_ENGINES.split(',').includes(engine)) await verify(engine, width);
 }
